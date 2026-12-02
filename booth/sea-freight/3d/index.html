@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>展位 3D</title>
+  <script type="module" crossorigin src="../../assets/seaFreight3d-ChIC9Cz1.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/i18n-B61fq7QR.js">
+  <link rel="modulepreload" crossorigin href="../../assets/wiring-BUQc74zx.js">
+  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-DaaPJ2LN.css">
+</head>
+<body>
+  <main>
+    <header>
+      <nav>
+        <a id="plan-link" href="../"><span class="back-arrow" aria-hidden="true">←</span>迪拜海运展平面图</a>
+        <select id="language" aria-label="语言"></select>
+      </nav>
+      <div class="title-row">
+        <div class="identity">
+          <p class="mode"><span>展位 3D</span><span id="size" dir="ltr"></span></p>
+          <h1 id="scene-title"></h1>
+        </div>
+        <div class="toolbar">
+          <div class="view-group" role="group" aria-label="视角">
+            <button type="button" data-view="overview">鸟瞰剖视</button>
+            <button type="button" data-view="entrance">入口视角</button>
+            <button type="button" data-view="top">俯视</button>
+          </div>
+          <div class="zoom-group">
+            <button type="button" id="zoom-out" title="缩小" aria-label="缩小">−</button>
+            <button type="button" id="zoom-in" title="放大" aria-label="放大">+</button>
+            <button type="button" id="fit-view">适合窗口</button>
+          </div>
+          <div id="wiring-controls" hidden></div>
+          <button id="quality-high" type="button" aria-pressed="false" hidden>高保真</button>
+        </div>
+        <div class="actions">
+          <input id="scene-file" type="file" accept=".json,application/json" hidden>
+          <button id="open-scene" type="button">打开方案</button>
+          <button id="export-png" class="primary" type="button" disabled>导出 PNG</button>
+        </div>
+      </div>
+    </header>
+    <section class="drawing" aria-label="三维展位场景">
+      <div id="wiring-panel" class="wiring-panel" hidden>
+        <div class="wiring-fields">
+          <label><span>线缆类型</span><select id="wiring-type"></select></label>
+          <label><span>追踪线路</span><select id="wiring-route"></select></label>
+        </div>
+        <div id="wiring-endpoints" class="wiring-endpoints" aria-live="polite" hidden>
+          <span><b>A</b> <span id="wiring-source"></span></span>
+          <span><b>B</b> <span id="wiring-target"></span></span>
+        </div>
+        <div class="wiring-key">
+          <span class="wiring-solid">明线</span><span class="wiring-dashed">暗线</span>
+          <span id="wiring-reference">沿用空运方案的参考走线，海运展位的设备位置和端口待确认。</span>
+        </div>
+      </div>
+      <div id="stage">
+        <canvas id="scene" tabindex="0" aria-label="三维展位场景"></canvas>
+        <p id="renderer-status" role="status" hidden></p>
+      </div>
+    </section>
+    <footer><span id="help">拖动旋转 · 滚轮缩放 · 右键平移</span><output id="picked-name" aria-live="polite">点击物件查看名称</output><span id="height-note"></span></footer>
+    <p id="file-status" role="status" hidden></p>
+  </main>
+</body>
+</html>

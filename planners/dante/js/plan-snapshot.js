@@ -112,10 +112,12 @@
     function encodeSnapshot(snapshot) { return '#plan=' + encodeURIComponent(JSON.stringify(validateSnapshot(snapshot))); }
     function decodeSnapshot(hash) {
         if (!hash) return null;
-        if (!hash.startsWith('#plan=')) fail();
+        const ref=globalThis.QnexHandoff?.referenced(hash);
+        if (!ref && (!hash.startsWith('#plan=') || hash.length>1500000)) fail();
         let data;
-        try { data = JSON.parse(decodeURIComponent(hash.slice(6))); } catch { fail(); }
+        try { data = JSON.parse(ref ? QnexHandoff.read(hash,'dante-plan') : decodeURIComponent(hash.slice(6))); } catch { fail(); }
         return validateSnapshot(data);
     }
-    Object.assign(App, { validateSnapshot, snapshotFromState, encodeSnapshot, decodeSnapshot });
+    function shareSnapshot(snapshot) {return QnexHandoff.share('dante-plan',JSON.stringify(validateSnapshot(snapshot)));}
+    Object.assign(App, { shareSnapshot, validateSnapshot, snapshotFromState, encodeSnapshot, decodeSnapshot });
 })(window.AISpeech = window.AISpeech || {});

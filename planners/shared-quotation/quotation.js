@@ -1,4 +1,4 @@
-/* Browser-only preliminary quotations. Prices are intentionally zero. */
+/* Shared browser quotation exporter for planner proposals and priced engineering BOMs. */
 (function () {
     const runtimeBase=new URL('.',document.currentScript.src);
     async function capture3D(plan) {
@@ -65,8 +65,40 @@
     function scenarioDetail(model,recording=false) {
         return `1. Teaching: Present lesson content using the selected room displays and audio equipment.${recording?' Capture lessons with the selected LCS cameras and microphones.':''}\n\n2. Hybrid learning: Connect compatible room cameras and microphones to the meeting computer for remote participation.\n\n3. Centralized control: ${model} brings connected room devices under Q-NEX Console / App control.\n\n4. Cascading control: Extend coordinated control to compatible displays and room equipment through the deployed control connections.`;
     }
+    // Round monetary amounts per line, then apply the project discount and tax.
+    const money = amount => {
+        if (!Number.isFinite(amount) || Math.abs(amount)*100 > Number.MAX_SAFE_INTEGER) throw new Error('Amount exceeds supported precision');
+        // Excel uses 15 significant digits. Shift the decimal before rounding a half-cent.
+        const [digits,exponent='0']=Number(amount.toPrecision(15)).toString().split('e');
+        return Math.round(Number(digits+'e'+(Number(exponent)+2)))/100;
+    };
+    function pricedTotals({lines,discountPercent,taxPercent}) {
+        const amounts=lines.map(l=>l.quantity==null || l.unitPrice==null ? null : money(l.quantity*l.unitPrice));
+        const subtotal=money(amounts.reduce((sum,n)=>sum+(n ?? 0),0));
+        const discount=money(subtotal*discountPercent/100);
+        const tax=money((subtotal-discount)*taxPercent/100);
+        return {amounts,subtotal,discount,tax,total:money(subtotal-discount+tax),pending:amounts.filter(n=>n===null).length};
+    }
+    function addSchedules(wb,tables) {
+        for (const {title,headers,rows} of tables) {
+            const sheet=wb.addWorksheet(title);
+            sheet.addRow(headers);
+            sheet.addRows(rows);
+            sheet.getRow(1).font={bold:true};
+            headers.forEach((header,i)=>{
+                sheet.getColumn(i+1).width=Math.min(62,Math.max(15,header.length*2+2,...rows.slice(0,100).map(row=>String(row[i] ?? '').length+3)));
+                sheet.getColumn(i+1).alignment={vertical:'middle',wrapText:true};
+            });
+            sheet.autoFilter={from:{row:1,column:1},to:{row:1,column:headers.length}};
+        }
+    }
     async function exportPlan(plan) {
-        if (!plan || ![plan.width,plan.depth].every(n=>Number.isFinite(n)&&n>0) || plan.lines.some(l=>!Number.isFinite(l.quantity)||l.quantity<0)) throw new Error('Invalid plan');
+        const engineering=plan?.engineering;
+        if (!plan || ![plan.width,plan.depth].every(n=>Number.isFinite(n)&&n>0) ||
+            plan.lines.some(l=>!(engineering && l.quantity===null) && (!Number.isFinite(l.quantity)||l.quantity<0))) throw new Error('Invalid plan');
+        const currency=engineering?.currency || 'USD';
+        const format=engineering?'#,##0.00':'$#,##0.00';
+        const totals=engineering && pricedTotals({...engineering,lines:plan.lines});
         const proposalTitle = plan.projectTitle || plan.title;
         const wb = new ExcelJS.Workbook(); wb.calcProperties.fullCalcOnLoad = true;
         const ws = wb.addWorksheet(plan.title.slice(0,31), {views:[{state:'normal',showGridLines:false}]});
@@ -76,32 +108,58 @@
         ws.mergeCells('A7:C8'); ws.mergeCells('D7:G8'); ws.mergeCells('A9:C9');
         ['IQ HOLDING (HK) LIMITED','IQ & Q-NEX Smart Education Solutions','6th Building, Pioneer Park I, Fuzhou High-technology Base, Shangjie Town, Minhou County, Fuzhou, China','TEL: 86-591-38202660   FAX: 86-591-38203003   WEB: WWW.IQBOARD.NET',`Quotation Proposal: ${proposalTitle}`,`Solution Description\n${plan.summary}`].forEach((v,i)=>ws.getCell(i+1,1).value=v);
         ws.getCell('A7').value=plan.detail;
-        const image=await capture3D(plan);
-        const columnPx=c=>Math.floor(ws.getColumn(c).width*7+5);
-        const left=columnPx(1)+columnPx(2)+columnPx(3);
-        const top=[1,2,3,4,5,6].reduce((sum,r)=>sum+ws.getRow(r).height*4/3,0);
-        insertFittedImage(wb,ws,image,{x:left+12,y:top+12,width:[4,5,6,7].reduce((sum,c)=>sum+columnPx(c),0)-24,height:320*4/3-24});
+        if (engineering) {
+            ws.getCell('D7').value=plan.scope;
+            ws.getRow(7).height=32;ws.getRow(8).height=32;
+        } else {
+            const image=await capture3D(plan);
+            const columnPx=c=>Math.floor(ws.getColumn(c).width*7+5);
+            const left=columnPx(1)+columnPx(2)+columnPx(3);
+            const top=[1,2,3,4,5,6].reduce((sum,r)=>sum+ws.getRow(r).height*4/3,0);
+            insertFittedImage(wb,ws,image,{x:left+12,y:top+12,width:[4,5,6,7].reduce((sum,c)=>sum+columnPx(c),0)-24,height:320*4/3-24});
+        }
         [[1,'Model / Product'],[4,'Unit Price\n(USD/unit)'],[5,'Qty per Each Room'],[6,'Quantity for Rooms'],[7,'Sub Total\n(USD)']].forEach(([c,v])=>ws.getCell(9,c).value=v);
-        const lines=plan.lines.filter(l=>l.quantity>0);
+        if (engineering) {
+            ws.getCell('D9').value='Unit price ('+currency+')';ws.getCell('E9').value='Order quantity';
+            ws.getCell('F9').value='Unit';ws.getCell('G9').value='Subtotal ('+currency+')';
+        }
+        const lines=engineering?plan.lines:plan.lines.filter(l=>l.quantity>0);
         const missing=[];
         for(let i=0;i<lines.length;i++) {
             const l=lines[i],r=10+i; ws.getRow(r).height=82;
-            [l.model,null,l.description,0,l.quantity,l.perRoom?1:null,{formula:`D${r}*E${r}${l.perRoom?'*F'+r:''}`,result:0}].forEach((v,c)=>ws.getCell(r,c+1).value=v);
-            const asset=window.QUOTATION_IMAGES?.[l.model];
+            const amount=engineering ? {formula:`IF(COUNT(D${r}:E${r})=2,ROUND(D${r}*E${r},2),"")`,result:totals.amounts[i] ?? ''} :
+                {formula:`D${r}*E${r}${l.perRoom?'*F'+r:''}`,result:0};
+            [l.model,null,l.description,engineering?l.unitPrice:0,l.quantity,engineering?l.unit:(l.perRoom?1:null),amount].forEach((v,c)=>ws.getCell(r,c+1).value=v);
+            const asset=window.QUOTATION_IMAGES?.[engineering?l.imageKey:l.model];
             if(asset) {
                 const pic=new Image(); pic.src=asset; await pic.decode();
                 const s=Math.min(215/pic.width,94/pic.height), width=pic.width*s,height=pic.height*s;
                 const id=wb.addImage({base64:asset,extension:'png'});
                 const left=(240-width)/2,top=(109-height)/2;
                 ws.addImage(id,{tl:{nativeCol:1,nativeColOff:Math.round(left*9525),nativeRow:r-1,nativeRowOff:Math.round(top*9525)},br:{nativeCol:1,nativeColOff:Math.round((left+width)*9525),nativeRow:r-1,nativeRowOff:Math.round((top+height)*9525)},editAs:'oneCell'});
-            } else { missing.push(l.model); ws.getCell(r,3).value+=' Product image pending.'; }
-            ws.getCell(r,4).numFmt='$#,##0.00'; ws.getCell(r,7).numFmt='$#,##0.00';
+            } else if (!engineering || l.imageKey) { missing.push(l.model); ws.getCell(r,3).value+=' Product image pending.'; }
+            ws.getCell(r,4).numFmt=format; ws.getCell(r,7).numFmt=format;
             ws.getCell(r,4).font={color:{argb:'FF0000FF'}};
         }
         const total=10+lines.length; ws.mergeCells(total,1,total,6); ws.getCell(total,1).value='Amount:';
-        ws.getCell(total,7).value={formula:lines.length?`SUM(G10:G${total-1})`:'0',result:0}; ws.getCell(total,7).numFmt='$#,##0.00';
-        ws.mergeCells(total+1,1,total+1,7); ws.getRow(total+1).height=140 + (plan.notes || []).reduce((height,note)=>height + Math.max(18,Math.ceil(note.length/150)*18),0);
-        ws.getCell(total+1,1).value=`Notes:\n• Preliminary configuration; prices are zero for salesperson completion.\n• EXW unless otherwise agreed. Cables, brackets, installation and certificates excluded unless listed.\n• Standard warranty: 1 year; confirm final terms before issue. Force majeure may affect the quotation.\n• Product images pending: ${missing.join(', ')||'none'}.${(plan.notes || []).map(note=>'\n• '+note).join('')}`;
+        ws.getCell(total,7).value={formula:lines.length?`SUM(G10:G${total-1})`:'0',result:totals?.subtotal ?? 0}; ws.getCell(total,7).numFmt=format;
+        let notesRow=total+1;
+        if (engineering) {
+            ws.getCell(total,1).value='Priced subtotal ('+currency+')';
+            const discount=total+1,tax=total+2,grand=total+3;
+            for (const [r,label,rate,formula,result] of [
+                [discount,'Discount',engineering.discountPercent,`ROUND(G${total}*F${discount},2)`,totals.discount],
+                [tax,'Tax',engineering.taxPercent,`ROUND((G${total}-G${discount})*F${tax},2)`,totals.tax],
+                [grand,'Priced total ('+currency+')',null,`G${total}-G${discount}+G${tax}`,totals.total]]) {
+                ws.mergeCells(r,1,r,5);ws.getCell(r,1).value=label;
+                if (rate!==null) {ws.getCell(r,6).value=rate/100;ws.getCell(r,6).numFmt='0.##%';}
+                ws.getCell(r,7).value={formula,result};ws.getCell(r,7).numFmt=format;
+            }
+            notesRow=grand+1;
+            addSchedules(wb,engineering.tables);
+        }
+        ws.mergeCells(notesRow,1,notesRow,7); ws.getRow(notesRow).height=140 + (plan.notes || []).reduce((height,note)=>height + Math.max(18,Math.ceil(note.length/150)*18),0);
+        ws.getCell(notesRow,1).value=engineering ? plan.notes.join('\n') : `Notes:\n• Preliminary configuration; prices are zero for salesperson completion.\n• EXW unless otherwise agreed. Cables, brackets, installation and certificates excluded unless listed.\n• Standard warranty: 1 year; confirm final terms before issue. Force majeure may affect the quotation.\n• Product images pending: ${missing.join(', ')||'none'}.${(plan.notes || []).map(note=>'\n• '+note).join('')}`;
         ws.eachRow(row=>row.eachCell({includeEmpty:true},cell=>{cell.alignment={vertical:'middle',wrapText:true};cell.border={bottom:{style:'thin',color:{argb:'FFCBD5E1'}}};}));
         for(let r=1;r<=5;r++)ws.getCell(r,1).alignment={horizontal:'center',vertical:'middle',wrapText:true};
         ws.getRow(9).font={bold:true}; ws.getRow(9).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFDCE6F1'}};
@@ -117,5 +175,5 @@
         if(button.disabled)return;const t=words(document.documentElement.lang);button.disabled=true;button.textContent=t[1];
         try { await exportPlan(plan);button.textContent=t[0]; } catch(e) {console.error(e);button.textContent=t[2];} finally{button.disabled=false;}
     }
-    window.Quotation={line,words,exportPlan,download,qnexModels,qnexLines,scenarioDetail};
+    window.Quotation={line,words,pricedTotals,exportPlan,download,qnexModels,qnexLines,scenarioDetail};
 })();

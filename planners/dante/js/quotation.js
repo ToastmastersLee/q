@@ -28,7 +28,7 @@
         }
         const snapshot = App.snapshotFromState(s, 'en');
         return { sceneKind: 'dante', ifpCount: s.showIFP ? e.ifpCount : 0, qnexModel: e.qnexModel,
-            sceneHash: () => App.encodeSnapshot(snapshot), title: s.tracking ? (hall.small ? 'Small Lecture Hall' : 'Large Lecture Hall')+' · Student Voice Tracking'+(hall.small && s.tracking.count !== hall.defaultCount ? ' (Trial)' : '') : 'Dante Classroom', width: s.roomLength, depth: s.roomWidth,
+            sceneHash: () => App.shareSnapshot(snapshot), title: s.tracking ? (hall.small ? 'Small Lecture Hall' : 'Large Lecture Hall')+' · Student Voice Tracking'+(hall.small && s.tracking.count !== hall.defaultCount ? ' (Trial)' : '') : 'Dante Classroom', width: s.roomLength, depth: s.roomWidth,
             lines: lines.filter(l => l.quantity > 0), summary: s.tracking ? `Student voice tracking with ${s.tracking.count} CV870 close-up cameras, one independent CV210 panorama and an AIVIS-MT200 controller.` : `Teaching, hybrid learning and unified classroom control with ${e.qnexModel} and Dante audio.`,
             detail: Quotation.scenarioDetail(e.qnexModel, e.lcsEnabled) };
     };

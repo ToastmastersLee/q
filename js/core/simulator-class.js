@@ -28,7 +28,8 @@
                 hdmi: true,
                 audio: true,
                 usb: true,
-                wireless: true
+                wireless: true,
+                cloudControl: true
             };
             this.isSidebarCollapsed = false;
             this.isScenariosCollapsed = true;

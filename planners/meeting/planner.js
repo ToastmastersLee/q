@@ -108,7 +108,8 @@
     const url = new URL('three-demo/index.html', location.href);
     url.searchParams.set('lang', M.lang);
     url.searchParams.set('v', '20261118-tabs');
-    url.hash = 'plan=' + encodeURIComponent(JSON.stringify(s));
+    try {url.hash=QnexHandoff.share('meeting-plan',JSON.stringify(s));}
+    catch {$('#error').textContent=M.t('snapshot');return;}
     window.open(url, '_blank', 'noopener');
   };
   fields();

@@ -98,7 +98,7 @@
                 const snapshot = state.smart ? null : App.snapshotFromState(state, language);
                 const target = new URL('../../demos/dante/index.html', window.location.href);
                 if (state.smart) { target.searchParams.set('room',App.smartRoom.key); target.searchParams.set('lang',language); }
-                else target.hash = App.encodeSnapshot(snapshot);
+                else target.hash = App.shareSnapshot(snapshot);
                 message.hidden = true;
                 window.open(target.href, '_blank', 'noopener');
             } catch (failure) {

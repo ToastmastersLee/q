@@ -5,14 +5,6 @@
  */
 
 :root {
-    /* Standard Q-NEX Wiring Specifications (Universal across both themes) */
-    --color-lan: #0074D9;
-    --color-hdmi: #FF4136;
-    --color-audio: #2ECC40;
-    --color-rs232: #B10DC9;
-    --color-relay: #FF851B;
-    --color-wireless: #0284c7;
-
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }

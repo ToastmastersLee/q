@@ -55,8 +55,8 @@ window.I18N_DATA.ja = {
         test_btn_prefix: '🚀 診断送信：', test_btn_suffix: '自己診断', ping_success: '正常に応答しました（RTT: 4.2ms）'
     },
     legend: {
-        title: '配線の色分け規則', filter_hint: '表示するレイヤーを選択', lan: '🟦 LAN / イーサネット',
-        hdmi: '🔴 HDMI / 映像信号', audio: '🟢 音声 / スピーカーケーブル',
+        title: '配線の色分け規則', filter_hint: '表示するレイヤーを選択', lan: '{medium} · イーサネット',
+        hdmi: '{medium} · 映像信号', audio: '{medium} · 音声 / スピーカーケーブル',
         usb: "USB", wireless: '📶 無線 / 4G / UHFマイク（破線）'
     },
     tour: { step_badge: 'ステップ', prev_btn: '← 前へ', next_btn: '次へ →', finish_btn: '研修を終了 🎉', close_btn: '✕ 閉じる' }

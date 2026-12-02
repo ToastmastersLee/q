@@ -55,8 +55,8 @@ window.I18N_DATA.mn = {
         test_btn_prefix: '🚀 Илгээх:', test_btn_suffix: 'өөрийн оношилгоо', ping_success: 'Төхөөрөмж хэвийн хариулав (RTT: 4.2ms)'
     },
     legend: {
-        title: 'ХОЛБОЛТЫН ӨНГӨНИЙ СТАНДАРТ', filter_hint: 'Давхаргыг шүүх', lan: '🟦 LAN / Ethernet',
-        hdmi: '🔴 HDMI / Видео', audio: '🟢 Аудио / Чанга яригчийн кабель',
+        title: 'ХОЛБОЛТЫН ӨНГӨНИЙ СТАНДАРТ', filter_hint: 'Давхаргыг шүүх', lan: '{medium}',
+        hdmi: '{medium} · Видео', audio: '{medium} · Аудио / Чанга яригчийн кабель',
         usb: "USB", wireless: '📶 Утасгүй / 4G / UHF микрофон (тасархай)'
     },
     tour: { step_badge: 'Алхам', prev_btn: '← Өмнөх', next_btn: 'Дараах →', finish_btn: 'Сургалт дуусгах 🎉', close_btn: '✕ Хаах' }

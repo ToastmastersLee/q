@@ -104,6 +104,8 @@ main.workspace {
     letter-spacing: 0.3px;
 }
 
+.theme-dark .cable-wireless { filter: drop-shadow(0 0 1px #fff); }
+
 /* Cable Labels */
 .cable-label-hdmi {
     display: none !important;

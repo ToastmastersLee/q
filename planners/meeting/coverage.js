@@ -26,13 +26,13 @@ window.MeetingCoverage = (() => {
   }
   // Intersect the four optical half-spaces with the six room half-spaces.
   // Each plane is n.p <= k. Sorting its vertices gives the clipped mesh faces.
-  function frustum(room, settings, anchor = mount(room)) {
+  function frustum(room, settings, anchor = mount(room), lensDepth = 0.2575 * 0.55) {
     const pan = rad(settings.pan),
       tilt = rad(settings.tilt);
     const forward = [Math.sin(pan) * Math.cos(tilt), Math.sin(tilt), Math.cos(pan) * Math.cos(tilt)];
     const right = [Math.cos(pan), 0, -Math.sin(pan)],
       up = cross(forward, right);
-    const origin = add([anchor.x, anchor.y + 0.21 * 0.55, anchor.z], forward, 0.2575 * 0.55);
+    const origin = add([anchor.x, anchor.y + 0.21 * 0.55, anchor.z], forward, lensDepth);
     const [horizontal, vertical] = optics[settings.lens].map((a) => Math.tan(rad(a) / 2));
     const planes = [
       [[1, 0, 0], room.width],

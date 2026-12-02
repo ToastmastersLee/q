@@ -55,8 +55,8 @@ window.I18N_DATA.ar = {
         test_btn_prefix: '🚀 إرسال', test_btn_suffix: 'فحص ذاتي', ping_success: 'استجابة الجهاز طبيعية (RTT: 4.2ms)'
     },
     legend: {
-        title: 'معايير ألوان التوصيل', filter_hint: 'تصفية الطبقات', lan: '🟦 LAN / إيثرنت',
-        hdmi: '🔴 HDMI / فيديو', audio: '🟢 صوت / كابل مكبر الصوت',
+        title: 'معايير ألوان التوصيل', filter_hint: 'تصفية الطبقات', lan: '{medium} · إيثرنت',
+        hdmi: '{medium} · فيديو', audio: '{medium} · صوت / كابل مكبر الصوت',
         usb: "USB", wireless: '📶 لاسلكي / 4G / ميكروفون UHF (خط متقطع)'
     },
     tour: { step_badge: 'الخطوة', prev_btn: 'السابق', next_btn: 'التالي', finish_btn: 'إنهاء التدريب 🎉', close_btn: '✕ إغلاق' }

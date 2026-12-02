@@ -142,10 +142,11 @@
             const title = document.getElementById('legend-title');
             if (title) title.childNodes[0].textContent = `${translations.legend.title} `;
             setText('legend-filter-hint', translations.legend.filter_hint);
-            setText('legend-label-lan', translations.legend.lan);
-            setText('legend-label-hdmi', translations.legend.hdmi);
-            setText('legend-label-audio', translations.legend.audio);
-            setText('legend-label-usb', translations.legend.usb);
+            const {cables} = globalThis.QnexWiring;
+            for (const type of ['lan', 'hdmi', 'audio']) {
+                setText('legend-label-' + type, translations.legend[type].replace('{medium}', cables[type].label));
+            }
+            setText('legend-label-usb', cables.usb.label);
             setText('legend-label-wireless', translations.legend.wireless);
         },
 

@@ -56,8 +56,8 @@ window.I18N_DATA.ko = {
         test_btn_prefix: '🚀 진단 전송:', test_btn_suffix: '자체 점검', ping_success: '장치 응답 정상 (RTT: 4.2ms)'
     },
     legend: {
-        title: '배선 색상 규격', filter_hint: '표시할 계층 선택', lan: '🟦 LAN / 이더넷',
-        hdmi: '🔴 HDMI / 영상 신호', audio: '🟢 오디오 / 스피커 케이블',
+        title: '배선 색상 규격', filter_hint: '표시할 계층 선택', lan: '{medium} · 이더넷',
+        hdmi: '{medium} · 영상 신호', audio: '{medium} · 오디오 / 스피커 케이블',
         usb: "USB", wireless: '📶 무선 / 4G / UHF 마이크 (점선)'
     },
     tour: { step_badge: '단계', prev_btn: '← 이전', next_btn: '다음 →', finish_btn: '교육 완료 🎉', close_btn: '✕ 닫기' }

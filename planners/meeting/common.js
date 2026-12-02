@@ -40,7 +40,14 @@ const sidebarCopy = {
   fr: ["Configuration", "Couverture", "Affichage", "Dimensions de la table", "Réinitialiser les appareils sur table"],
   ar: ["الإعداد", "التغطية", "العرض", "أبعاد الطاولة", "إعادة ضبط أجهزة الطاولة"],
 };
-function t(k){if(sidebarKeys.includes(k))return sidebarCopy[lang][sidebarKeys.indexOf(k)];if(k==='camera')return 'CV810 Gen 2';let i=keys.indexOf(k);return i<0?((editorKeys.includes(k)?editorCopy[lang][editorKeys.indexOf(k)]:null)||(k==='s350Count'?quantityCopy[lang]:null)||(k==='penCount'?penCopy[lang]:null)||(k==='smartpen'?'IQ SmartPen':null)||(uiExtra[lang]||uiExtra.en)[k]||qualityCopy[lang][qualityKeys.indexOf(k)]||(extra[lang]||extra.en)[extraKeys.indexOf(k)]||k):(texts[lang]||texts.en)[i]||k} function setLang(l){lang=langs.includes(l)?l:'en'; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr'; document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t)); document.title=t('title'); const sel=document.querySelector('#language');if(sel)sel.value=lang;}
+const tableEndLabels={en:'From the end of the table',zh:'桌尾正视',ko:'테이블 끝에서 정면',mn:'Ширээний үзүүрээс урагш',ja:'テーブル端から正面',es:'Desde la cabecera',fr:'Depuis le bout de table',ar:'من طرف الطاولة'};
+const windowViewLabels={
+    en:['Window wall','Along the window wall'],zh:['窗景正视','窗柱斜视'],
+    ko:['창 정면','창 기둥 사선 보기'],mn:['Цонхны урдаас','Цонхны баганын ташуу өнцөг'],
+    ja:['窓の正面','窓柱の斜め方向'],es:['Ventanal de frente','Pilares en perspectiva'],
+    fr:['Baie de face','Piliers en perspective'],ar:['واجهة النوافذ','منظر مائل لأعمدة النوافذ']
+};
+function t(k){if(k==='windowFront'||k==='windowOblique')return windowViewLabels[lang][k==='windowFront'?0:1];if(k==='tableEnd')return tableEndLabels[lang];if(sidebarKeys.includes(k))return sidebarCopy[lang][sidebarKeys.indexOf(k)];if(k==='camera')return 'CV810 Gen 2';let i=keys.indexOf(k);return i<0?((editorKeys.includes(k)?editorCopy[lang][editorKeys.indexOf(k)]:null)||(k==='s350Count'?quantityCopy[lang]:null)||(k==='penCount'?penCopy[lang]:null)||(k==='smartpen'?'IQ SmartPen':null)||(uiExtra[lang]||uiExtra.en)[k]||qualityCopy[lang][qualityKeys.indexOf(k)]||(extra[lang]||extra.en)[extraKeys.indexOf(k)]||k):(texts[lang]||texts.en)[i]||k} function setLang(l){lang=langs.includes(l)?l:'en'; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr'; document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t)); document.title=t('title'); const sel=document.querySelector('#language');if(sel)sel.value=lang;}
 function roomTable(r){return FurnitureCatalog.roomTable(r)}
 function resizeLayout(s, room) {
   const next = structuredClone(s);
@@ -67,7 +74,7 @@ if(s.s350Count===2&&!s.devices.s350b)return 'snapshot';
 if(s.coverage!==undefined&&!MeetingCoverage.valid(s.coverage))return 'snapshot';
 let b=roomTable(r); for(const id of Object.keys(s.devices).filter(id=>['laptop','s350','s350b'].includes(id))) {let a=s.devices[id];if(!a||![a.x,a.z].every(Number.isFinite))return 'snapshot';if(a.x<b.x-b.w/2+.25||a.x>b.x+b.w/2-.25||a.z<b.z-b.d/2+.25||a.z>b.z+b.d/2-.25)return 'fit'} return null}
 function defaults(){return {version:1,room:{width:8,depth:10,height:2.8},door:'right',doorCount:2,devices:{laptop:{x:3.6,z:5},s350:{x:4,z:4}}}}
-function read(){if(!location.hash)return {snapshot:null};try{if(!location.hash.startsWith('#plan=')||location.hash.length>10000)throw 0;const s=JSON.parse(decodeURIComponent(location.hash.slice(6))),err=validate(s);return err?{error:err}:{snapshot:s}}catch{return {error:'snapshot'}}}
+function read(){if(!location.hash)return {snapshot:null};try{const hash=location.hash,ref=QnexHandoff.referenced(hash);if(!ref&&(!hash.startsWith('#plan=')||hash.length>10000))throw 0;const s=JSON.parse(ref?QnexHandoff.read(hash,'meeting-plan'):decodeURIComponent(hash.slice(6))),err=validate(s);if(err)return {error:err};try{QnexHandoff.retain('meeting-plan',JSON.stringify(s));}catch{}return {snapshot:s}}catch{return {error:'snapshot'}}}
 function theme(value){document.documentElement.dataset.theme=value;try{localStorage.setItem('meeting-theme',value)}catch{}}function initTheme(){let v;try{v=localStorage.getItem('meeting-theme')}catch{}theme(v==='dark'?'dark':'light')}
 window.Meeting={t,setLang,presets,resizeLayout,resetLayout,get lang(){return lang},langs,roomTable,validate,defaults,read,theme,initTheme};
 })();

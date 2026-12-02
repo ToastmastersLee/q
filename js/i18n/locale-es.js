@@ -55,8 +55,8 @@ window.I18N_DATA.es = {
         test_btn_prefix: '🚀 Enviar', test_btn_suffix: 'diagnóstico', ping_success: 'El equipo responde correctamente (RTT: 4.2ms)'
     },
     legend: {
-        title: 'NORMAS DE CABLEADO', filter_hint: 'Filtrar capas', lan: '🟦 LAN / Ethernet',
-        hdmi: '🔴 HDMI / Vídeo', audio: '🟢 Audio / Cable de altavoz',
+        title: 'NORMAS DE CABLEADO', filter_hint: 'Filtrar capas', lan: '{medium}',
+        hdmi: '{medium} · Vídeo', audio: '{medium} · Cable de altavoz',
         usb: "USB", wireless: '📶 Inalámbrico / 4G / Micrófono UHF (discontinuo)'
     },
     tour: { step_badge: 'Paso', prev_btn: '← Anterior', next_btn: 'Siguiente →', finish_btn: 'Finalizar formación 🎉', close_btn: '✕ Cerrar' }

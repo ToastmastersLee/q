@@ -6,8 +6,8 @@
         id: 'link_console_cloud',
         from: 'console',
         to: 'cloud',
-        type: 'wireless',
-        color: TOPOLOGY_CONFIG.colors.wireless,
+        type: 'cloudControl',
+        color: TOPOLOGY_CONFIG.colors.cloudControl,
         dashed: true,
         label: 'Internet / HTTPS API',
         pathType: 'orthogonal',
@@ -30,7 +30,7 @@
         id: 'link_cloud_router',
         from: 'cloud',
         to: 'router',
-        type: 'lan',
+        type: 'cloudControl',
         color: TOPOLOGY_CONFIG.colors.cloudControl,
         dashed: false,
         label: 'Cloud Control / WAN',
@@ -136,7 +136,7 @@
         points: [[605, 550], [705, 550], [705, 1225], [800, 1225]]
     },
 
-    // 7. HDMI Video Links (#FF4136 Red) - Straight horizontal from Terminal to Screen
+    // 7. HDMI Video Links - Straight horizontal from Terminal to Screen
     {
         id: 'link_ndp600_ifp_a',
         from: 'ndp600',
@@ -204,7 +204,7 @@
         points: [[940, 1225], [1020, 1225]]
     },
 
-    // 8. Audio In/Out Links (#2ECC40 Green) - Swoops smoothly UNDERNEATH the screen!
+    // 8. Audio In/Out Links - Swoops smoothly UNDERNEATH the screen!
     {
         id: 'link_ndp600_spk_a',
         from: 'ndp600',

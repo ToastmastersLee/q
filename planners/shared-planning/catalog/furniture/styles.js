@@ -25,8 +25,9 @@
     topColor:'#bf9d76', colors:{frame:'#46494b'}
   };
   const meeting = {
-    id:'meeting-table', topColor:'#bb8b58', topCenterM:.75, thicknessM:.09,
-    colors:{frame:'#69808a',seat:'#486675'},
+    id:'meeting-table', topColor:'#82593f', topCenterM:.75, thicknessM:.09,
+    colors:{frame:'#69808a',seat:'#68432e'},
+    finishes:{bronze:'#75624b',base:'#302b28',stone:'#74604c'},
     maxWidthM:2.2, maxDepthM:5, aisleAllowanceM:3, legInsetM:.15
   };
   function roomTable(room) {

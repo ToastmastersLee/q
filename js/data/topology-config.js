@@ -2,22 +2,23 @@
  * Canvas dimensions, wiring colors and node positions.
  */
 (function (app) {
+    const {cables, wireless} = globalThis.QnexWiring;
+    const colors = Object.fromEntries(Object.entries({...cables, wireless}).map(([id, style]) => [id, style.color]));
     app.data.topology.config = {
         canvasWidth: 1440,
         canvasHeight: 1360,
         colors: {
-            lan: '#0074D9',
-            usb: '#FFDC00',
-            hdmi: '#FF4136',
-            audio: '#2ECC40',
-            rs232: '#B10DC9',
-            relay: '#FF851B',
-            power: '#111111',
-            wireless: '#0284c7',
+            ...colors,
             cloudControl: '#38bdf8',
             rtmpStream: '#f97316'
         }
     };
+
+    for (const [id, color] of Object.entries(app.data.topology.config.colors)) {
+        globalThis.document?.documentElement.style.setProperty('--color-' + id, color);
+    }
+
+    globalThis.document?.documentElement.style.setProperty('--wireless-dash', wireless.dash);
 
     app.data.topology.positions = {
         console: { x: 75, y: 110, w: 140, h: 112 },

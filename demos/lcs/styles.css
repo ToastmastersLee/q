@@ -25,3 +25,7 @@
 @media(max-width:600px){.topbar{padding:10px 12px}.topbar-actions{width:auto}.brand-lockup h1{font-size:14px;max-width:200px}.room-controls label:first-child select{width:136px}.room-controls input{width:60px}.room-toolbar label{font-size:9px}.room-toolbar input,.room-toolbar select{padding:7px}.room-toolbar .primary-button{padding:8px}.scene-panel{height:59dvh;min-height:390px}.sidebar{padding:12px}}
 
 .room-controls #reset-plan{width:auto;flex:none;margin:0;align-self:end;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--button);color:var(--text);cursor:pointer;font:inherit;font-size:12px;font-weight:700;white-space:nowrap}#s210-count-status{font-size:11px;color:var(--muted)}
+
+/* The engineering preview keeps the saved installation fixed while orbiting or changing quality. */
+[data-engineering-preview] :is(.room-controls,#scene-sidebar,#classroom-mode,#sidebar-toggle) { display:none !important; }
+.engineering-legend { position:absolute; left:14px; bottom:42px; padding:5px 10px; border-radius:5px; background:var(--card); color:var(--text); font-size:12px; pointer-events:none; }

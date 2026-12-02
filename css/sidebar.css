@@ -285,10 +285,12 @@ aside.sidebar-panel.collapsed {
     border-radius: 2px;
 }
 
-.color-bar.lan { background: #0074D9; }
-.color-bar.hdmi { background: #FF4136; }
-.color-bar.audio { background: #2ECC40; }
-.color-bar.wireless { background: repeating-linear-gradient(to right, #0284c7 0 5px, transparent 5px 8px); border-radius: 0; }
+.color-bar.lan { background: var(--color-lan); }
+.color-bar.hdmi { background: var(--color-hdmi); }
+.color-bar.audio { background: var(--color-audio); }
+.color-bar.wireless { stroke: var(--color-wireless); stroke-width: 4; stroke-dasharray: var(--wireless-dash); }
+.color-bar.cloudControl { background: var(--color-cloudControl); }
+.theme-dark .color-bar.wireless { filter: drop-shadow(0 0 1px #fff); }
 .legend-filter-chk { cursor: pointer; accent-color: #0074D9; }
 
-.color-bar.usb { background: #FFDC00; }
+.color-bar.usb { background: var(--color-usb); }

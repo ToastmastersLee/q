@@ -217,7 +217,7 @@
                         <label class="legend-row">
                             <div class="legend-left">
                                 <span class="color-bar lan"></span>
-                                <span id="legend-label-lan">🟦 LAN / Ethernet</span>
+                                <span id="legend-label-lan">LAN / Ethernet</span>
                             </div>
                             <input type="checkbox" class="legend-filter-chk" data-type="lan" checked>
                         </label>
@@ -225,7 +225,7 @@
                         <label class="legend-row">
                             <div class="legend-left">
                                 <span class="color-bar hdmi"></span>
-                                <span id="legend-label-hdmi">🔴 HDMI / Video</span>
+                                <span id="legend-label-hdmi">HDMI / Video</span>
                             </div>
                             <input type="checkbox" class="legend-filter-chk" data-type="hdmi" checked>
                         </label>
@@ -233,7 +233,7 @@
                         <label class="legend-row">
                             <div class="legend-left">
                                 <span class="color-bar audio"></span>
-                                <span id="legend-label-audio">🟢 Audio / 音频线 / 喇叭线</span>
+                                <span id="legend-label-audio">Audio / 音频线 / 喇叭线</span>
                             </div>
                             <input type="checkbox" class="legend-filter-chk" data-type="audio" checked>
                         </label>
@@ -247,8 +247,12 @@
                         </label>
 
                         <label class="legend-row">
+                            <div class="legend-left"><span class="color-bar cloudControl"></span><span>Cloud / API</span></div>
+                            <input type="checkbox" class="legend-filter-chk" data-type="cloudControl" checked>
+                        </label>
+                        <label class="legend-row">
                             <div class="legend-left">
-                                <span class="color-bar wireless"></span>
+                                <svg class="color-bar wireless" aria-hidden="true" viewBox="0 0 22 4"><path d="M0 2h22"/></svg>
                                 <span id="legend-label-wireless">📶 无线网络 / 4G / 麦克风 (虚线)</span>
                             </div>
                             <input type="checkbox" class="legend-filter-chk" data-type="wireless" checked>
@@ -350,6 +354,7 @@
     <script src="js/i18n/content-ar.js?v=20261028-compact-control"></script>
     <script src="js/i18n/content-mn.js?v=20261028-compact-control"></script>
     <script src="js/data/screen-states.js?v=20261028-compact-control"></script>
+    <script src="planners/shared-planning/catalog/wiring/standard.js"></script>
     <script src="js/data/topology-config.js?v=20261028-compact-control"></script>
     <script src="js/data/devices-infrastructure.js?v=20261028-compact-control"></script>
     <script src="js/data/devices-spaces.js?v=20261028-compact-control"></script>

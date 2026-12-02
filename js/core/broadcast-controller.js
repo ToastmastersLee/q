@@ -65,13 +65,14 @@
         },
 
         playEndpointOutput(endpoint) {
+            const {audio, hdmi} = this.getTopology().config.colors;
             const routes = [`link_${endpoint.branch}_${endpoint.speaker}`];
             if (this.currentScenario === 'live_broadcast') routes.push(`link_${endpoint.branch}_${endpoint.screen}`);
             // Four packets make the output readable, then allow the cycle to finish naturally.
             let pending = routes.length * 4;
             routes.forEach(pathId => {
                 for (let index = 0; index < 4; index++) this.scheduleAnimation(index * 220, () => {
-                    this.sendParticle(pathId, pathId.endsWith(endpoint.speaker) ? '#2ECC40' : '#FF4136',
+                    this.sendParticle(pathId, pathId.endsWith(endpoint.speaker) ? audio : hdmi,
                         3, false, () => { if (--pending === 0) this.finishBroadcastEndpoint(); });
                 });
             });

@@ -10,18 +10,10 @@
     function createDefinitions(colors) {
         const definitions = svgElement('defs');
         definitions.innerHTML = `
-            <marker id="arrow-lan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${colors.lan}" />
-            </marker>
-            <marker id="arrow-hdmi" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${colors.hdmi}" />
-            </marker>
-            <marker id="arrow-audio" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${colors.audio}" />
-            </marker>
-            <marker id="arrow-wireless" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${colors.wireless}" />
-            </marker>
+            ${Object.entries(colors).map(([type, color]) => `
+                <marker id="arrow-${type}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${color}" />
+                </marker>`).join('')}
             <filter id="glow-blue" x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="3" result="blur" />
                 <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -73,8 +65,6 @@
     }
 
     function createConnectionPath(connection) {
-        const markerType = ['hdmi', 'audio', 'wireless'].includes(connection.type)
-            ? connection.type : 'lan';
         const path = svgElement('path', {
             id: `path-${connection.id}`,
             d: TOPOLOGY_DATA.pointsToSvgPath(connection),
@@ -82,11 +72,12 @@
             stroke: connection.color,
             'stroke-width': 2.5,
             fill: 'none',
-            'marker-end': `url(#arrow-${markerType})`
+            'marker-end': `url(#arrow-${connection.type})`
         });
         if (connection.type === 'usb') path.removeAttribute('marker-end');
-        if (connection.bidirectional) path.setAttribute('marker-start', 'url(#arrow-lan)');
-        if (connection.dashed) path.setAttribute('stroke-dasharray', '6 4');
+        if (connection.bidirectional) path.setAttribute('marker-start', `url(#arrow-${connection.type})`);
+        if (connection.dashed) path.setAttribute('stroke-dasharray',
+            connection.type === 'wireless' ? globalThis.QnexWiring.wireless.dash : '6 4');
         const title = svgElement('title');
         title.textContent = `${connection.label} (${connection.type.toUpperCase()})`;
         path.appendChild(title);

@@ -112,9 +112,9 @@ const I18N_DATA = {
         legend: {
             title: '接线规范图例 (Wiring Standards)',
             filter_hint: '可勾选过滤图层',
-            lan: '🟦 LAN / 网络线',
-            hdmi: '🔴 HDMI / 视频传输线',
-            audio: '🟢 Audio / 音频线 / 喇叭线',
+            lan: '{medium} · 网络线',
+            hdmi: '{medium} · 视频传输线',
+            audio: '{medium} · 音频线 / 喇叭线',
             usb: 'USB',
             wireless: '📶 无线网络 / 4G / 麦克风 (虚线)'
         },
@@ -238,9 +238,9 @@ const I18N_DATA = {
         legend: {
             title: 'WIRING STANDARDS',
             filter_hint: 'Filter Layers',
-            lan: '🟦 LAN / Ethernet',
-            hdmi: '🔴 HDMI / Video Transmission',
-            audio: '🟢 Audio / Speaker Cable',
+            lan: '{medium}',
+            hdmi: '{medium} · Video Transmission',
+            audio: '{medium} · Speaker Cable',
             usb: 'USB',
             wireless: '📶 Wireless / 4G / Mic UHF (Dashed)'
         },

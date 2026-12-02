@@ -64,7 +64,7 @@ header.app-header {
 .broadcast-signal-key span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-inline-end: 7px; border-radius: 50%; }
 .broadcast-key-control::before { background: #38bdf8; }
 .broadcast-key-media::before { background: #f97316; }
-.broadcast-key-output::before { background: linear-gradient(90deg, #FF4136 50%, #2ECC40 50%); }
+.broadcast-key-output::before { background: linear-gradient(90deg, var(--color-hdmi) 50%, var(--color-audio) 50%); }
 .broadcast-loop-note { font-size: 10px; color: var(--text-muted); line-height: 1.5; margin-top: 10px; }
 #topology-board[data-architecture-view="media"] .broadcast-guide { top: 230px; }
 #topology-board[data-architecture-view="media"] #legend-card { top: 640px; }

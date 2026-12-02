@@ -1,0 +1,59 @@
+/* The fixed Smart Classroom preset and its 2D workspace share one live inventory. */
+.workspace-rail .wiring-entry { display:block; padding:7px 3px; border:1px solid var(--border); border-radius:6px; color:var(--text); font-size:12px; text-align:center; line-height:1.4; text-decoration:none; }
+body.wiring-open { display:block; height:auto; min-height:100vh; overflow:auto; margin:0; padding:0; color:#203747; background:#edf2f3; }
+body.wiring-open > :not(.dante-wiring) { display:none !important; }
+.dante-wiring { width:min(1140px,100%); margin:auto; padding:20px clamp(12px,3vw,40px) 40px; box-sizing:border-box; font:15px/1.45 system-ui,"Microsoft YaHei",sans-serif; color:#203747; }
+.dante-wiring[hidden],.wiring-sheet[hidden] { display:none; }
+.wiring-header,.wiring-sheet-title,.wiring-tabs { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.wiring-header h1 { margin:0 auto 0 0; font-size:clamp(21px,3vw,32px); line-height:1.2; }
+.wiring-header h1:focus { outline:0; }
+.dante-wiring button { width:auto; margin:0; font:inherit; font-size:14px; background:white; color:#254951; border:1px solid #9eb3b7; border-radius:6px; padding:6px 12px; cursor:pointer; }
+.wiring-header button:last-child,.wiring-tabs button[aria-pressed=true] { color:white; background:#205e67; border-color:#205e67; }
+.wiring-tabs { margin:18px 0 12px; }
+.wiring-sheet { background:white; padding:clamp(12px,2vw,24px); border:1px solid #cad6d8; border-radius:10px; }
+.wiring-sheet-title { align-items:baseline; justify-content:space-between; }
+.wiring-sheet h2 { font:650 22px/1.25 system-ui,sans-serif; margin:0; }
+.wiring-sheet-title span,.wiring-note,.wiring-selection { font-size:13px; color:#405863; }
+.wiring-selection { margin:6px 0 12px; min-height:1.45em; }
+.wiring-canvas { overflow-x:auto; background:#fbfcfc; border:1px solid #dde6e5; border-radius:7px; }
+.wiring-canvas svg { display:block; width:100%; min-width:655px; height:auto; max-width:none; max-height:none; border:0; border-radius:0; box-shadow:none; background:#fbfcfc; font-family:system-ui,"Microsoft YaHei",sans-serif; }
+.wiring-card { fill:white; stroke:#9eafb5; stroke-width:1.2; }
+.wiring-model { fill:#1d3846; font-size:16px; font-weight:650; }
+.wiring-device-id,.wiring-number { font-family:Consolas,monospace; font-size:12px; font-weight:700; fill:#385863; }
+.wiring-port { font-size:12px; font-weight:600; fill:#29444e; }
+.wiring-port-area { fill:#f4f8f8; }
+.wiring-socket { stroke:#203c47; stroke-width:1; }
+.wiring-sheet [data-trace] { cursor:pointer; }
+.wiring-sheet [data-port]:focus-visible .wiring-port-area,.wiring-sheet [data-port][aria-pressed=true] .wiring-port-area { fill:#d3eceb; stroke:#2a6872; }
+.wiring-sheet [data-edge][aria-pressed=true] .wire-ink { stroke-width:3.6; }
+.wiring-sheet[data-selected]:not([data-selected=""]) [data-edge][aria-pressed=false] { opacity:.26; }
+.wiring-register { border-collapse:collapse; width:100%; margin-top:10px; font-size:13px; }
+.wiring-register :is(th,td) { padding:6px 8px; border-bottom:1px solid #dce5e7; text-align:left; color:#263d48; overflow-wrap:anywhere; }
+.wiring-register thead { background:#eff5f5; }
+.wiring-register button { padding:2px 6px; font:700 13px Consolas,monospace; }
+.wiring-register button[aria-pressed=true] { color:white; background:#205e67; }
+.wiring-note { margin:10px 0 0; }
+@media(max-width:600px) { .dante-wiring { padding:12px 8px; } .wiring-header h1 { flex-basis:100%; } .wiring-register :is(th,td) { padding:5px 3px; font-size:12px; } }
+@page dante-wiring { size:A4 landscape; margin:10mm; }
+@media print {
+    .dante-wiring :focus { outline:none !important; }
+    body.wiring-open,body.wiring-open .dante-wiring { page:dante-wiring; display:block; width:auto; min-height:0; height:auto; margin:0; padding:0; background:white; color:#111; }
+    .dante-wiring :is(.wiring-header,.wiring-tabs,.wiring-selection) { display:none; }
+    .dante-wiring .wiring-sheet,.dante-wiring .wiring-sheet[hidden] { display:block !important; border:0; padding:0; margin:0; }
+    .wiring-sheet + .wiring-sheet { break-before:page; }
+    .wiring-sheet h2 { font-size:15pt; }
+    .wiring-sheet-title { margin-bottom:2mm; }
+    .wiring-canvas { overflow:visible; background:white; border:0; }
+    .wiring-canvas svg { width:100%; min-width:0; height:110mm; background:white; }
+    .wiring-card,.wiring-port-area,.wiring-sheet [data-port][aria-pressed=true] .wiring-port-area { fill:white; stroke:#999; }
+    .wiring-canvas text { fill:#111; }
+    .wiring-sheet [data-edge][aria-pressed] { opacity:1 !important; }
+    .wiring-canvas .wire-ink,.wiring-sheet [data-edge][aria-pressed=true] .wire-ink { stroke:#222; stroke-width:2.2; }
+    .wiring-canvas :is(.wire-halo,.wire-outline) { stroke:white; }
+    .wiring-socket { fill:#222; stroke:#222; }
+    .wiring-sheet-title span,.wiring-note { color:#222; font-size:9pt; }
+    .wiring-note,.wiring-register { margin:1mm 0; }
+    .wiring-register :is(th,td) { padding:.8mm 2mm; border-color:#bbb; font-size:9pt; color:#111; }
+    .wiring-register button,.wiring-register button[aria-pressed=true] { border:0; background:white; color:black; padding:0; }
+    .wiring-register thead { background:white; }
+}

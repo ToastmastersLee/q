@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="data:,">
   <title>展位 3D</title>
-  <script type="module" crossorigin src="../../assets/seaFreight3d-Dk0WE3Yo.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/i18n-YFadyt9f.js">
+  <script type="module" crossorigin src="../../assets/seaFreight3d-C17fBLNT.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/i18n-BcAXTXJB.js">
   <link rel="modulepreload" crossorigin href="../../assets/wiring-C9jLTYGb.js">
-  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-BqJLQ5VX.css">
+  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-C5M3WMOU.css">
 </head>
 <body>
   <main>
@@ -23,6 +23,7 @@
         <div class="history-group" role="group" aria-label="布局历史">
           <button id="undo" type="button" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled>↶</button>
           <button id="redo" type="button" title="重做 (Ctrl+Shift+Z)" aria-label="重做" disabled>↷</button>
+          <button id="reset-layout" type="button" disabled>重置布局</button>
         </div>
         <input id="scene-file" type="file" accept=".json,application/json" hidden>
         <button id="open-scene" type="button">打开方案</button>
@@ -66,6 +67,10 @@
         </div>
         <div class="panel-scroll">
           <section id="properties-panel" role="tabpanel" aria-labelledby="tab-properties">
+            <div class="workstation-controls" id="workstation-controls" hidden>
+              <label for="ndp-count"><span>NDP600 数量</span><input id="ndp-count" type="number" min="1" step="1" value="1"></label>
+              <label for="temp-has10"><span>临时 HAS10 空桌</span><input id="temp-has10" type="checkbox"></label>
+            </div>
             <label class="field" for="item-select"><span>场景物件</span><select id="item-select"></select></label>
             <h3 id="selection-title"></h3>
             <div id="edit-fields"></div>
@@ -80,8 +85,9 @@
               <div><b>A</b><span id="wiring-source"></span></div>
               <div><b>B</b><span id="wiring-target"></span></div>
             </div>
+            <p id="wiring-length" hidden></p>
             <div class="wiring-key"><span class="wiring-solid">明线</span><span class="wiring-dashed">暗线</span></div>
-            <p id="wiring-reference">沿用空运方案的参考走线，海运展位的设备位置和端口待确认。</p>
+            <p id="wiring-reference">海运录播和 HY300 已计入走线。图上长度不含接头和预留，安装前复核。</p>
           </section>
           <p id="height-note"></p>
         </div>

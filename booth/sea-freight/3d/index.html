@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="data:,">
   <title>展位 3D</title>
-  <script type="module" crossorigin src="../../assets/seaFreight3d-C17fBLNT.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/i18n-BcAXTXJB.js">
-  <link rel="modulepreload" crossorigin href="../../assets/wiring-C9jLTYGb.js">
-  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-C5M3WMOU.css">
+  <script type="module" crossorigin src="../../assets/seaFreight3d-BPmwaGwF.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/i18n-DP4afpfb.js">
+  <link rel="modulepreload" crossorigin href="../../assets/wiring-BNuLS0XR.js">
+  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-BlIJKZRF.css">
 </head>
 <body>
   <main>
@@ -73,6 +73,12 @@
             </div>
             <label class="field" for="item-select"><span>场景物件</span><select id="item-select"></select></label>
             <h3 id="selection-title"></h3>
+            <section id="selection-dimensions" aria-labelledby="dimensions-heading" hidden>
+              <div class="dimension-heading"><h4 id="dimensions-heading">外形尺寸</h4><span>长 × 宽 × 高</span></div>
+              <p><span data-speaker-label hidden>箱体</span><span data-receiver-label hidden>机身（不含天线）</span><bdi data-size="body" dir="ltr"></bdi></p>
+              <p data-mounted hidden><span>含支架的安装尺寸</span><bdi data-size="mounted" dir="ltr"></bdi></p>
+              <small data-estimate hidden>含暂估 / 待核对</small>
+            </section>
             <div id="edit-fields"></div>
             <button type="button" id="save-layout">保存当前布局</button>
           </section>
@@ -94,6 +100,11 @@
       </aside>
     </div>
     <p id="file-status" role="status" hidden></p>
+    <dialog id="placement-warning" aria-labelledby="placement-heading" aria-describedby="placement-conflict">
+      <h2 id="placement-heading">请调整位置</h2>
+      <p id="placement-conflict"></p>
+      <form method="dialog"><button type="submit" class="primary" autofocus>继续调整</button></form>
+    </dialog>
   </main>
 </body>
 </html>

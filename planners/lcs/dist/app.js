@@ -32,6 +32,7 @@
     }
     register("meeting/generic-ifp", [2e3, 1130, 35], "meeting");
     register("exhibition/ifp", [1501, 930, 90], "exhibition");
+    register("iqpodium.pd150-gen2", [518, 325, 40], "pen-display");
     register("exhibition/pd150", [518, 300, 70], "exhibition");
     register("iqpodium.pd300", [523.6, 315.1, 48], "pen-display", [476.64, 268.11]);
     register("le18f80", [665, 2080, 67], "led", [640, 1920]);
@@ -53,6 +54,7 @@
   var pd300_default = {
     modelId: "iqpodium.pd300",
     label: "IQPodium PD300",
+    identification: "Historical PD300 / P22ATV specifications. The NDP200 centre display and SKD are designated NDP300; do not transfer specifications by name alone.",
     brand: "IQPodium",
     aliases: ["PD300", "IQ Podium PD300"],
     measurement: "specified",
@@ -115,6 +117,7 @@
     modelId: "qnex.ndp200",
     label: "NDP200",
     dimensions: { widthMm: 870, depthMm: 609, heightMm: 1212 },
+    companionDisplayModelId: "qnex.ndp300",
     envelope: "closed",
     anchor: "closed-top-centre-projected-on-support",
     dimensionSource: "AISpeech/assets/ndp200/README.md",
@@ -1178,8 +1181,8 @@
       preset: "Room Preset",
       presetCustom: "Custom",
       presetStandard: "Standard Classroom (10x8)",
-      presetLarge: "Large Classroom (20x10)",
-      presetLecture: "Lecture Hall (15x12)",
+      presetLarge: "Group classroom (10 \xD7 20)",
+      presetLecture: "Large classroom (12 \xD7 15)",
       presetUltra: "Ultra-large Hall (37x17)",
       s210Count: "S210 Mics Qty",
       recalculate: "Recalculate",
@@ -1233,8 +1236,8 @@
       preset: "\u623F\u95F4\u9884\u8BBE",
       presetCustom: "\u81EA\u5B9A\u4E49",
       presetStandard: "\u6807\u51C6\u6559\u5BA4 (10x8)",
-      presetLarge: "\u5927\u578B\u6559\u5BA4 (20x10)",
-      presetLecture: "\u9636\u68AF\u6559\u5BA4 (15x12)",
+      presetLarge: "\u96C6\u4F53\u6559\u5BA4 (10 \xD7 20)",
+      presetLecture: "\u5927\u6559\u5BA4 (12 \xD7 15)",
       presetUltra: "\u8D85\u5927\u578B\u6559\u5BA4 (37x17)",
       s210Count: "S210\u9EA6\u514B\u98CE\u6570\u91CF",
       recalculate: "\u91CD\u65B0\u8BA1\u7B97",
@@ -1288,8 +1291,8 @@
       preset: "Preajuste de sala",
       presetCustom: "Personalizado",
       presetStandard: "Aula est\xE1ndar (10x8)",
-      presetLarge: "Aula grande (20x10)",
-      presetLecture: "Sal\xF3n de conferencias (15x12)",
+      presetLarge: "Aula para grupos (10 \xD7 20)",
+      presetLecture: "Aula grande (12 \xD7 15)",
       presetUltra: "Sal\xF3n ultra grande (37x17)",
       s210Count: "Cant. de micr\xF3fonos S210",
       deviceStats: "Resumen de BOM de dispositivos",
@@ -1341,8 +1344,8 @@
       preset: "\u90E8\u5C4B\u306E\u30D7\u30EA\u30BB\u30C3\u30C8",
       presetCustom: "\u30AB\u30B9\u30BF\u30E0",
       presetStandard: "\u6A19\u6E96\u6559\u5BA4 (10x8)",
-      presetLarge: "\u5927\u578B\u6559\u5BA4 (20x10)",
-      presetLecture: "\u968E\u6BB5\u6559\u5BA4 (15x12)",
+      presetLarge: "\u96C6\u56E3\u6559\u5BA4 (10 \xD7 20)",
+      presetLecture: "\u5927\u6559\u5BA4 (12 \xD7 15)",
       presetUltra: "\u8D85\u5927\u578B\u30DB\u30FC\u30EB (37x17)",
       s210Count: "S210\u30DE\u30A4\u30AF\u6570\u91CF",
       deviceStats: "\u69CB\u6210\u30C7\u30D0\u30A4\u30B9\u4E00\u89A7",
@@ -1394,8 +1397,8 @@
       preset: "\uBC29 \uD504\uB9AC\uC14B",
       presetCustom: "\uC0AC\uC6A9\uC790 \uC815\uC758",
       presetStandard: "\uD45C\uC900 \uAD50\uC2E4 (10x8)",
-      presetLarge: "\uB300\uD615 \uAD50\uC2E4 (20x10)",
-      presetLecture: "\uACC4\uB2E8\uC2DD \uAC15\uC758\uC2E4 (15x12)",
+      presetLarge: "\uB2E8\uCCB4 \uAD50\uC2E4 (10 \xD7 20)",
+      presetLecture: "\uB300\uD615 \uAD50\uC2E4 (12 \xD7 15)",
       presetUltra: "\uCD08\uB300\uD615 \uAC15\uB2F9 (37x17)",
       s210Count: "S210 \uB9C8\uC774\uD06C \uC218\uB7C9",
       deviceStats: "\uC7A5\uBE44 BOM \uC694\uC57D",
@@ -1447,8 +1450,8 @@
       preset: "Preset stanza",
       presetCustom: "Personalizzato",
       presetStandard: "Aula standard (10x8)",
-      presetLarge: "Aula grande (20x10)",
-      presetLecture: "Aula magna (15x12)",
+      presetLarge: "Aula per gruppi (10 \xD7 20)",
+      presetLecture: "Aula grande (12 \xD7 15)",
       presetUltra: "Aula ultra grande (37x17)",
       s210Count: "Q.t\xE0 microfoni S210",
       deviceStats: "Riepilogo BOM dispositivi",
@@ -1500,8 +1503,8 @@
       preset: "Terem sablon",
       presetCustom: "Egyedi",
       presetStandard: "Standard oszt\xE1lyterem (10x8)",
-      presetLarge: "Nagy oszt\xE1lyterem (20x10)",
-      presetLecture: "El\u0151ad\xF3terem (15x12)",
+      presetLarge: "Csoportos tanterem (10 \xD7 20)",
+      presetLecture: "Nagy tanterem (12 \xD7 15)",
       presetUltra: "Ultra-nagy terem (37x17)",
       s210Count: "S210 mikrofonok sz\xE1ma",
       deviceStats: "Eszk\xF6z BOM \xF6sszes\xEDt\u0151",
@@ -1553,8 +1556,8 @@
       preset: "\u0642\u0648\u0627\u0644\u0628 \u0627\u0644\u063A\u0631\u0641",
       presetCustom: "\u0645\u062E\u0635\u0635",
       presetStandard: "\u0641\u0635\u0644 \u062F\u0631\u0627\u0633\u064A \u0642\u064A\u0627\u0633\u064A (10x8)",
-      presetLarge: "\u0641\u0635\u0644 \u062F\u0631\u0627\u0633\u064A \u0643\u0628\u064A\u0631 (20x10)",
-      presetLecture: "\u0642\u0627\u0639\u0629 \u0645\u062D\u0627\u0636\u0631\u0627\u062A (15x12)",
+      presetLarge: "\u0642\u0627\u0639\u0629 \u062A\u062F\u0631\u064A\u0633 \u062C\u0645\u0627\u0639\u064A (10 \xD7 20)",
+      presetLecture: "\u0642\u0627\u0639\u0629 \u062F\u0631\u0627\u0633\u064A\u0629 \u0643\u0628\u064A\u0631\u0629 (12 \xD7 15)",
       presetUltra: "\u0642\u0627\u0639\u0629 \u0636\u062E\u0645\u0629 (37x17)",
       s210Count: "\u0643\u0645\u064A\u0629 \u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646\u0627\u062A S210",
       deviceStats: "\u0645\u0644\u062E\u0635 \u0641\u0627\u062A\u0648\u0631\u0629 \u0627\u0644\u0623\u062C\u0647\u0632\u0629",
@@ -1710,8 +1713,8 @@
     preset: "Pr\xE9r\xE9glage de salle",
     presetCustom: "Personnalis\xE9",
     presetStandard: "Salle standard (10\xD78)",
-    presetLarge: "Grande salle (20\xD710)",
-    presetLecture: "Amphith\xE9\xE2tre (15\xD712)",
+    presetLarge: "Salle de cours en groupe (10 \xD7 20)",
+    presetLecture: "Grande salle de classe (12 \xD7 15)",
     presetUltra: "Tr\xE8s grand auditorium (37\xD717)",
     s210Count: "Nombre de microphones S210",
     recalculate: "Recalculer",
@@ -2485,28 +2488,34 @@
     root.RoomScheduler = { forRoom, isTiered, label };
   })(globalThis);
 
+  // ../shared-planning/tiered-seating.js
+  (function() {
+    function hallLayout2({ width: width3, depth: depth2, height: height3 = 3 }) {
+      if (!RoomScheduler.isTiered(width3, depth2) || width3 < 4 || width3 > 30 || depth2 < 5 || depth2 > 50) return null;
+      const start = Math.min(3.25, depth2 * 0.34);
+      const pitch = Math.min(1.5, (depth2 - start - 1.6) / 2);
+      const rows = Math.max(2, 1 + Math.floor((depth2 - 2.15 - start) / pitch));
+      const rise = Math.min(0.115, Math.max(0, height3 - 2.22) / (rows - 1));
+      const bank = Math.max(1, Math.floor((width3 / 2 - 1.35) / 1.03));
+      const tiers = [], seats = [];
+      for (let row = 0; row < rows; row++) {
+        const z = start + row * pitch, top = 0.02 + row * rise;
+        tiers.push({ start: z, end: row === rows - 1 ? depth2 : z + pitch, top });
+        for (let column = 0; column < bank * 2; column++) {
+          const side = column < bank ? -1 : 1;
+          const index = column < bank ? bank - column - 1 : column - bank;
+          const x = width3 / 2 + side * (0.71 + (0.5 + index) * (width3 / 2 - 1.1) / bank);
+          seats.push({ row, column, x, y: z + pitch * 0.47, rise: top });
+        }
+      }
+      return { tiers, seats, bank, rows };
+    }
+    globalThis.TieredSeating = { hallLayout: hallLayout2 };
+  })();
+
   // src/domain/lecture-hall.js
   var tieredRoom = ({ width: width3, depth: depth2 }) => RoomScheduler.isTiered(width3, depth2);
-  function hallLayout({ width: width3, depth: depth2, height: height3 = 3 }) {
-    if (!tieredRoom({ width: width3, depth: depth2 }) || width3 < 4 || width3 > 30 || depth2 < 5 || depth2 > 50) return null;
-    const start = Math.min(3.25, depth2 * 0.34);
-    const pitch = Math.min(1.5, (depth2 - start - 1.6) / 2);
-    const rows = Math.max(2, 1 + Math.floor((depth2 - 2.15 - start) / pitch));
-    const rise = Math.min(0.115, Math.max(0, height3 - 2.22) / (rows - 1));
-    const bank = Math.max(1, Math.floor((width3 / 2 - 1.35) / 1.03));
-    const tiers = [], seats = [];
-    for (let row = 0; row < rows; row++) {
-      const z = start + row * pitch, top = 0.02 + row * rise;
-      tiers.push({ start: z, end: row === rows - 1 ? depth2 : z + pitch, top });
-      for (let column = 0; column < bank * 2; column++) {
-        const side = column < bank ? -1 : 1;
-        const index = column < bank ? bank - column - 1 : column - bank;
-        const x = width3 / 2 + side * (0.71 + (0.5 + index) * (width3 / 2 - 1.1) / bank);
-        seats.push({ row, column, x, y: z + pitch * 0.47, rise: top });
-      }
-    }
-    return { tiers, seats, bank, rows };
-  }
+  var hallLayout = TieredSeating.hallLayout;
   var WALL_BASE_DEPTH = 0.08;
   var FIRST_ROW = 3;
   var REAR_CLEARANCE = 0.6;
@@ -3079,7 +3088,14 @@
     defaultColor: "#222222",
     coverMark: "IQSHARE MATRIX",
     tagline: "Connect, Share, Learn Together",
-    mount: { desktop: true, wallKeyholes: 2, removableAntennas: 4 },
+    mount: {
+      desktop: true,
+      wallKeyholes: 2,
+      removableAntennas: 4,
+      fieldDeployment: "Install all four detachable Wi-Fi antennas on every deployed WP55.",
+      estimatedWhipLengthMm: 135,
+      antennaGeometrySource: "Approximate pivot-to-tip length and profile from the WP55 product image; not a surveyed installation clearance."
+    },
     portDefs: [
       { portKey: "LAN", medium: "lan", panel: "antenna-side" },
       { portKey: "UVC (1080P)", medium: "usb", panel: "antenna-side" },
@@ -3098,6 +3114,84 @@
       { portKey: "LAN (POE)", medium: "lan", panel: "opposite-io" },
       { portKey: "HDMI OUT (1080P)", medium: "hdmi", direction: "out", panel: "opposite-io" }
     ]
+  };
+
+  // ../shared-planning/catalog/devices/pd150-gen2.json
+  var pd150_gen2_default = {
+    modelId: "iqpodium.pd150-gen2",
+    label: "PD150 GEN2",
+    brand: "IQPodium",
+    aliases: [
+      "IQPodium PD150 GEN2",
+      "PD150 Gen 2",
+      "IQPodium PD150 Gen 2"
+    ],
+    currentUse: "Left-wall group teaching display, generation 2.",
+    dimensionSource: "IQPodium PD150 Gen2 Specification 20260821.pdf, p. 2; corroborated by IQPodium PD150 Gen2 Brochure 20261119.pdf, p. 8.",
+    measurement: "specified",
+    dimensions: {
+      widthMm: 518,
+      heightMm: 325,
+      depthMm: 40
+    },
+    envelope: "without stand",
+    dimensionToleranceMm: 10,
+    netWeightKg: 4.8,
+    display: {
+      diagonalInches: 21.5,
+      panel: "IPS",
+      resolution: [
+        1920,
+        1080
+      ],
+      brightnessCdM2: 250
+    },
+    portDefs: [
+      {
+        portKey: "HDMI IN",
+        medium: "hdmi",
+        direction: "in"
+      },
+      {
+        portKey: "HDMI OUT",
+        medium: "hdmi",
+        direction: "out"
+      },
+      {
+        portKey: "VGA IN",
+        medium: "vga",
+        direction: "in"
+      },
+      {
+        portKey: "VGA AUDIO IN",
+        medium: "audio",
+        direction: "in"
+      },
+      {
+        portKey: "USB-A",
+        medium: "usb"
+      },
+      {
+        portKey: "TOUCH USB-B",
+        medium: "usb"
+      },
+      {
+        portKey: "DC 12V IN",
+        medium: "power",
+        direction: "in"
+      }
+    ]
+  };
+
+  // ../shared-planning/catalog/devices/ndp300.json
+  var ndp300_default = {
+    modelId: "qnex.ndp300",
+    label: "NDP300",
+    application: ["NDP200 centre display", "SKD"],
+    identificationSource: "Product owner, 2026-12-03",
+    dimensions: null,
+    portDefs: [],
+    specificationStatus: "Dedicated mechanical and port data unverified. Hardware equivalence with PD150 GEN2 is unconfirmed."
   };
 
   // ../shared-planning/catalog/devices/ndp600.json
@@ -3144,7 +3238,7 @@
     depthMm: ceiling_audio_default.DC20.diameterMm,
     heightMm: ceiling_audio_default.DC20.heightMm
   } };
-  for (const product of [irqk_60c_default, ceiling_audio_default.M100, dc20, ...cameraProducts, s210, s350, cv810Gen2, sl100_default, ndp200_default, lcs810_gen2_default, ndp600_default, cpl50_default, ps610_default, ebs630_default, wp55_default, pd300_default]) models.set(product.modelId, product);
+  for (const product of [irqk_60c_default, ceiling_audio_default.M100, dc20, ...cameraProducts, s210, s350, cv810Gen2, sl100_default, ndp200_default, lcs810_gen2_default, ndp600_default, cpl50_default, ps610_default, ebs630_default, wp55_default, pd150_gen2_default, ndp300_default, pd300_default]) models.set(product.modelId, product);
   function getDeviceModel(modelId) {
     return models.get(modelId);
   }

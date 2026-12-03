@@ -7,6 +7,24 @@
     const renderDevices = (...args) => App.renderDevices(...args);
     const calculateCoverage = (...args) => App.calculateCoverage(...args);
 
+    function renderSeating(width, hall) {
+        const layer = document.getElementById('tiered-seating');
+        layer.replaceChildren();
+        if (!hall) return;
+        layer.setAttribute('transform', `scale(${PPM})`);
+        function rectangle(x, y, w, h, fill, opacity, radius = 0) {
+            const rect = document.createElementNS(svgCanvas.namespaceURI, 'rect');
+            for (const [attribute,value] of Object.entries({x,y,width:w,height:h,fill,opacity,rx:radius}))
+                rect.setAttribute(attribute,value);
+            layer.append(rect);
+        }
+        for (const tier of hall.tiers) rectangle(.06,tier.start,width-.12,.028,'var(--room-stroke)',.48);
+        for (const seat of hall.seats) {
+            rectangle(seat.x-.26,seat.y-.25,.52,.50,'#77939b',.52,.06);
+            rectangle(seat.x-.27,seat.y+.16,.54,.10,'#476870',.85,.035);
+        }
+    }
+
     function renderRoom() {
         if (state.smart) { App.renderSmartPlan(); return; }
         App.fitConfiguration();
@@ -14,6 +32,8 @@
         const wid = state.roomWidth;
         const pxLen = len * PPM;
         const pxWid = wid * PPM;
+        const hall = (!state.tracking || state.caseId) && TieredSeating.hallLayout({width:len,depth:wid,height:state.height});
+        renderSeating(len, hall);
         const stage = document.getElementById('stageBounds');
         const stageWidth = state.displayPlan ? state.displayPlan.stageMm/1000 : len;
         stage.setAttribute('x',(len-stageWidth)*PPM/2);stage.setAttribute('width',stageWidth*PPM);
@@ -24,7 +44,7 @@
         bounds.setAttribute('height', pxWid);
         const desks=document.getElementById('student-desk-footprints');
         const style=FurnitureCatalog.classroom(state.furnitureStyle);
-        const positions=state.tracking || state.caseId ? [] : App.classroomDeskPositions(len,wid,style);
+        const positions=hall || state.tracking || state.caseId ? [] : App.classroomDeskPositions(len,wid,style);
         desks.replaceChildren(...positions.map(([x,,z])=>{
             const rect=document.createElementNS(svgCanvas.namespaceURI,'rect');
             const width=style.widthMm/1000, depth=style.depthMm/1000;

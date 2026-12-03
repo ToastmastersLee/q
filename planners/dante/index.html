@@ -44,7 +44,7 @@
                 <option value="medium" id="t_presetMedium">Medium Classroom (10x8m)</option>
                 <option value="standard" id="t_presetStandard">Standard Classroom (10x10m)</option>
                 <option value="large" id="t_presetLarge">Large Lecture Hall (14x10m)</option>
-                <option value="step" id="t_presetStep">Large Stepped Classroom (10x20m)</option>
+                <option value="step" id="t_presetStep">Tiered classroom (10 × 20 m)</option>
                 <option value="small" id="t_presetSmall">Small Meeting Room (6x5m)</option>
                 <option value="custom" id="t_presetCustom">Custom Configuration</option>
             </select>
@@ -235,6 +235,7 @@
             <!-- Room Bounds Rectangle -->
             <rect id="roomBounds" x="0" y="0" width="500" height="400" fill="var(--room-fill)" stroke="var(--room-stroke)" stroke-width="3" />
             <g id="student-desk-footprints" opacity=".26" pointer-events="none"></g>
+            <g id="tiered-seating" pointer-events="none"></g>
             <line id="overlay-heightSplit" x1="0" x2="500" y1="250" y2="250" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 5" display="none" pointer-events="none" />
 
             <g id="audioCoverageLayer" pointer-events="none" stroke-width="1.5">
@@ -305,6 +306,7 @@
     <script defer src="../shared-planning/catalog/furniture/styles.js"></script>
     <script defer src="../shared-planning/room-scheduler.js"></script>
     <script defer src="../shared-planning/catalog/displays/profiles.js"></script>
+    <script defer src="../shared-planning/tiered-seating.js"></script>
     <script defer src="../shared-planning/display-fit.js?v=20261122-hall115"></script>
     <script defer src="../shared-planning/display-editor.js?v=20261121-small121"></script>
     <script defer src="js/display-layout.js?v=20261121-small121"></script>
@@ -317,13 +319,13 @@
     <script defer src="js/voice-controls.js?v=stage-three-1"></script>
     <script defer src="../shared-planning/handoff.js"></script>
     <script defer src="js/plan-snapshot.js?v=20261126-cpl50"></script>
-    <script defer src="js/locales-en-zh.js?v=20261026-quantities"></script>
-    <script defer src="js/locales-hu-it.js?v=20261026-quantities"></script>
-    <script defer src="js/locales-es-ja.js?v=20261026-quantities"></script>
-    <script defer src="js/locales-ko-ar.js?v=20261026-quantities"></script>
+    <script defer src="js/locales-en-zh.js?v=20261203-classrooms"></script>
+    <script defer src="js/locales-hu-it.js?v=20261203-classrooms"></script>
+    <script defer src="js/locales-es-ja.js?v=20261203-classrooms"></script>
+    <script defer src="js/locales-ko-ar.js?v=20261203-classrooms"></script>
     <script defer src="js/i18n.js?v=20261120-plan-guides"></script>
     <script defer src="js/displays.js?v=20261120-display-layout"></script>
-    <script defer src="js/room.js?v=20261126-cpl50"></script>
+    <script defer src="js/room.js?v=20261203-classrooms"></script>
     <script defer src="js/devices.js?v=20261120-coverage-legend"></script>
     <script defer src="js/coverage.js?v=20261026-quantities"></script>
     <script defer src="js/recommend-mics.js?v=20261026-quantities"></script>
@@ -332,7 +334,7 @@
     <script defer src="js/presets.js?v=20261126-cpl50"></script>
     <script defer src="js/bom.js?v=20261126-cpl50"></script>
     <script defer src="js/interactions.js?v=20261121-voice"></script>
-    <script defer src="js/main.js?v=20261126-cpl50"></script>
+    <script defer src="js/main.js?v=20261203-classrooms"></script>
 <script defer src="js/quotation.js?v=20261126-cpl50"></script>
 <script defer src="js/workspace.js?v=20261120-settings-groups"></script>
 <script defer src="js/voice-plan-view.js?v=20261122-voice-area"></script>

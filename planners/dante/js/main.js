@@ -67,7 +67,7 @@
         const picker=document.getElementById('furniture-style');
         function syncFurniture() {
             const lang=document.getElementById('langSelect').value;
-            const fixed=App.smartRoom.active() || Boolean(state.tracking) || state.caseId === 'hall26x15';
+            const fixed=App.smartRoom.active() || Boolean(state.tracking) || state.caseId === 'hall26x15' || Boolean(document.querySelector('#tiered-seating rect'));
             const style=App.smartRoom.active()?FurnitureCatalog.smart.id:state.furnitureStyle || FurnitureCatalog.standard.id;
             document.getElementById('furniture-style-field').hidden=fixed;
             document.getElementById('furniture-style-label').textContent=FurnitureCatalog.pickerLabels[lang] || FurnitureCatalog.pickerLabels.en;

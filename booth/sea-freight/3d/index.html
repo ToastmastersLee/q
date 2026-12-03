@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="data:,">
   <title>展位 3D</title>
-  <script type="module" crossorigin src="../../assets/seaFreight3d-BPmwaGwF.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/i18n-DP4afpfb.js">
+  <script type="module" crossorigin src="../../assets/seaFreight3d-Dlc59Zfz.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/i18n-oFXhMil7.js">
   <link rel="modulepreload" crossorigin href="../../assets/wiring-BNuLS0XR.js">
-  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-BlIJKZRF.css">
+  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-BA9Lt6jH.css">
 </head>
 <body>
   <main>
@@ -71,7 +71,15 @@
               <label for="ndp-count"><span>NDP600 数量</span><input id="ndp-count" type="number" min="1" step="1" value="1"></label>
               <label for="temp-has10"><span>临时 HAS10 空桌</span><input id="temp-has10" type="checkbox"></label>
             </div>
-            <label class="field" for="item-select"><span>场景物件</span><select id="item-select"></select></label>
+            <div class="field item-directory">
+              <label for="item-select">场景物件</label>
+              <div class="item-filter">
+                <input id="item-search" type="search" autocomplete="off" placeholder="搜索名称、型号或 ID" aria-label="搜索物件" aria-controls="item-select">
+                <button id="clear-item-search" type="button" aria-label="清空搜索" title="清空搜索" hidden>×</button>
+              </div>
+              <select id="item-select"></select>
+              <p id="no-item-matches" role="status" hidden>没有匹配的物件，请尝试型号或名称。</p>
+            </div>
             <h3 id="selection-title"></h3>
             <section id="selection-dimensions" aria-labelledby="dimensions-heading" hidden>
               <div class="dimension-heading"><h4 id="dimensions-heading">外形尺寸</h4><span>长 × 宽 × 高</span></div>

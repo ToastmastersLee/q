@@ -54,12 +54,12 @@
     const words = lang => copy[lang] || copy.en;
     const line = (model, quantity, description, pending = false, perRoom = true) => ({ model, quantity, description, pending, perRoom });
     const qnexModels=['NDP600','SL100','NMP311'];
-    function qnexLines(model='NDP600') {
+    function qnexLines(model='NDP600', stand) {
         if(model==='NDP200')return [line(model,1,'Q-NEX floor-standing digital podium with a sliding cover and folding side shelf.')];
         if(!qnexModels.includes(model))throw new Error('Unsupported Q-NEX model');
         const names={NDP600:'Digital podium sales set including body, active stylus and wireless microphone.',SL100:'Smart podium for teaching presentations and integrated room device control.',NMP311:'Networked media processor for teaching AV and integrated room device control.'};
         const rows=[line(model,1,names[model])];
-        if(model==='NDP600')rows.push(line('NDP600 Height-Adjustable Stand',1,'Separate height-adjustable stand for the NDP600 podium.'));
+        if(model==='NDP600')rows.push(stand ? line(stand.label,1,'Selected teaching desk for the NDP600 podium.') : line('NDP600 Height-Adjustable Stand',1,'JY-D03A height-adjustable stand for the NDP600 podium.'));
         return rows;
     }
     function scenarioDetail(model,recording=false) {

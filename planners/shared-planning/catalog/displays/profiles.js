@@ -30,12 +30,17 @@
     // Booth drawings give outer W/H. Depth is the original exhibition estimate.
     register('exhibition/ifp', [1501,930,90], 'exhibition');
     register('exhibition/pd150', [518,300,70], 'exhibition');
+    // Synchronous file:// projection of catalog/devices/pd300.json, verified by pd300-common.test.js.
+    register('iqpodium.pd300', [523.6,315.1,48], 'pen-display', [476.64,268.11]);
+    // Product Comparison, auxiliary displays §3: F-series enclosure and LE18F80 active area.
+    register('le18f80', [665,2080,67], 'led', [640,1920]);
     const styles = {
         interactive:{bezelMm:12, chinMm:32, color:0x293036},
         television:{bezelMm:9, chinMm:12, color:0x232a30},
         led:{bezelMm:10, topMm:2.5, chinMm:2.5, color:0x191d20},
         meeting:{bezelMm:40, chinMm:40, color:0x243b49},
-        exhibition:{bezelMm:25, chinMm:25, color:0x273b48}
+        exhibition:{bezelMm:25, chinMm:25, color:0x273b48},
+        'pen-display':{bezelMm:23.5, chinMm:23.5, color:0x222222}
     };
     function dimensions(spec) {
         return {widthMm:spec.widthMm, heightMm:spec.heightMm, depthMm:spec.depthMm};

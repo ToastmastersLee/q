@@ -61,6 +61,10 @@
                 !['qnexCount','ifpCount','lcsCount','cameraCount'].every(k => qty(e[k])) || typeof e.lcsEnabled !== 'boolean' ||
                 !['processorCount','du11Count'].every(k => e[k] === null || qty(e[k])) || !Array.isArray(input.teachingDevices)) fail();
             equipment = Object.fromEntries(['qnexModel','qnexCount','ifpCount','lcsEnabled','lcsCount','cameraCount','processorModel','processorCount','du11Count'].map(k => [k,e[k]]));
+            if (e.standId != null && e.qnexModel === 'NDP600') {
+                if (!Object.hasOwn(TeachingStandCatalog,e.standId)) fail();
+                equipment.standId = e.standId;
+            }
             teachingDevices = input.teachingDevices.map(d => {
                 const base = entry(d);
                 if (!['qnex','ifp','station','camera'].includes(d.type)) fail();

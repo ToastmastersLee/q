@@ -33,18 +33,62 @@
     register("meeting/generic-ifp", [2e3, 1130, 35], "meeting");
     register("exhibition/ifp", [1501, 930, 90], "exhibition");
     register("exhibition/pd150", [518, 300, 70], "exhibition");
+    register("iqpodium.pd300", [523.6, 315.1, 48], "pen-display", [476.64, 268.11]);
+    register("le18f80", [665, 2080, 67], "led", [640, 1920]);
     const styles = {
       interactive: { bezelMm: 12, chinMm: 32, color: 2699318 },
       television: { bezelMm: 9, chinMm: 12, color: 2304560 },
       led: { bezelMm: 10, topMm: 2.5, chinMm: 2.5, color: 1645856 },
       meeting: { bezelMm: 40, chinMm: 40, color: 2374473 },
-      exhibition: { bezelMm: 25, chinMm: 25, color: 2571080 }
+      exhibition: { bezelMm: 25, chinMm: 25, color: 2571080 },
+      "pen-display": { bezelMm: 23.5, chinMm: 23.5, color: 2236962 }
     };
     function dimensions(spec) {
       return { widthMm: spec.widthMm, heightMm: spec.heightMm, depthMm: spec.depthMm };
     }
     globalThis.DisplayAssets = { models: models2, main, auxiliary, ledByName, styles, dimensions };
   })();
+
+  // ../shared-planning/catalog/devices/pd300.json
+  var pd300_default = {
+    modelId: "iqpodium.pd300",
+    label: "IQPodium PD300",
+    brand: "IQPodium",
+    aliases: ["PD300", "IQ Podium PD300"],
+    measurement: "specified",
+    dimensions: { widthMm: 523.6, heightMm: 315.1, depthMm: 48 },
+    dimensionSource: "NDP100 v3-2024-10-22.xlsx, Interactive Pen Display sheet, model PD300, row 23. The P22ATV drawing independently dimensions the same enclosure.",
+    display: {
+      panel: "TFT-LCD",
+      diagonalInches: 21.5,
+      activeAreaMm: { width: 476.64, height: 268.11 },
+      resolution: [1920, 1080],
+      brightnessCdM2: 250,
+      contrastRatio: "1000:1",
+      viewingAngleDeg: { horizontal: 178, vertical: 178 }
+    },
+    touch: { technology: "capacitive", points: 10, pen: "active", scanningResolution: [4096, 4096], responseTimeMsExclusiveMax: 15 },
+    mount: { standAngleDeg: [12, 130], envelope: "body including rear mounting plate; stand footprint unknown" },
+    referenceGeometry: {
+      frontLayerDepthMm: 18,
+      rearCoverWidthMm: 410,
+      rearCoverHeightMm: 220,
+      rearCoverBottomInsetMm: 45,
+      nominalBezelMm: 23.5,
+      source: "1\u3001NewCircles\u89E6\u63A7\u663E\u793A\u5668P22ATV.docx, \u5C3A\u5BF8\u56FE; source model P22ATV. The center aperture and rear fixing features follow the drawing; their unmarked sizes and positions are approximate. Mounting pattern and camera function are unverified for the commercial PD300."
+    },
+    defaultColor: "#222222",
+    portDefs: [
+      { portKey: "HDMI IN", medium: "hdmi", direction: "in" },
+      { portKey: "VGA IN", medium: "vga", direction: "in" },
+      { portKey: "VGA AUDIO IN", medium: "audio", direction: "in" },
+      { portKey: "DC 12V IN", medium: "power", direction: "in" },
+      { portKey: "TOUCH USB", medium: "usb" }
+    ]
+  };
+
+  // ../shared-planning/catalog/devices/pd300.js
+  var modelNames = new Set([pd300_default.modelId, pd300_default.label, ...pd300_default.aliases].map((s) => s.toLowerCase()));
 
   // ../shared-planning/catalog/devices/irqk-60c.json
   var irqk_60c_default = {
@@ -90,18 +134,18 @@
     return { width: widthMm / 1e3, depth: depthMm / 1e3, height: heightMm / 1e3 };
   }
   function ndp200ModelScale() {
-    const { width: width2, height: height2, depth } = ndp200DimensionsM();
-    return { x: width2 / 0.87, y: height2 / 1.212, z: depth / 0.609 };
+    const { width: width3, height: height3, depth: depth2 } = ndp200DimensionsM();
+    return { x: width3 / 0.87, y: height3 / 1.212, z: depth2 / 0.609 };
   }
   function ndp200Footprints(pose) {
-    const { width: width2, depth } = ndp200DimensionsM();
+    const { width: width3, depth: depth2 } = ndp200DimensionsM();
     const scale = ndp200ModelScale();
-    const parts = [{ part: "closed-footprint", x: -width2 / 2, z: -depth / 2, width: width2, depth }];
+    const parts = [{ part: "closed-footprint", x: -width3 / 2, z: -depth2 / 2, width: width3, depth: depth2 }];
     if (pose.slide) parts.push({
       part: "open-sliding-cover",
-      x: 0.848 * scale.x - width2 / 2,
+      x: 0.848 * scale.x - width3 / 2,
       z: -0.591 * scale.z / 2,
-      width: width2,
+      width: width3,
       depth: 0.591 * scale.z
     });
     if (pose.shelf) parts.push({
@@ -127,10 +171,84 @@
     portDefs: []
   };
 
+  // ../shared-planning/catalog/devices/sl100.json
+  var sl100_default = {
+    modelId: "qnex.sl100",
+    label: "SL100",
+    aliases: ["Q-NEX SL100"],
+    dimensions: { widthMm: 619.8, heightMm: 1050, depthMm: 610 },
+    measurement: "cad",
+    dimensionSource: "SL100\u516D\u89C6\u56FE-\u672A\u5C55\u5F00.DXF and matching six-view PDF. Closed base footprint and floor-to-worktop height, without a plug-in microphone.",
+    geometryMm: {
+      worktop: { width: 608.8, depth: 494, thickness: 60 },
+      baseThickness: 80,
+      floorToBaseUnderside: 62,
+      cabinetWidth: 440,
+      foldedSidePanel: { width: 242, height: 494 },
+      extendedSideTable: { reachFromCabinetSide: 470.6, edgeHeightAboveFloor: 759.2 },
+      lowerDrawer: { width: 465, depth: 245, height: 59.5, extendedFrontFromBaseSide: 500 }
+    },
+    extensionSource: "SL100\u516D\u89C6\u56FE-\u5C55\u5F00.DXF for extension datums. SL100\u5E95\u90E8\u62BD\u62C9\u67DC.DXF for the separate drawer enclosure.",
+    portDefs: []
+  };
+
   // ../shared-planning/catalog/devices/sl100.js
-  var sl100PlanningSize = { widthMm: 600, heightMm: 1100, depthMm: 500 };
+  var sl100PlanningSize = sl100_default.dimensions;
+  var modelNames2 = new Set([sl100_default.modelId, sl100_default.label, ...sl100_default.aliases].map((name) => name.toLowerCase()));
+
+  // ../shared-planning/catalog/devices/teaching-stands.json
+  var teaching_stands_default = {
+    "jy-d03a": {
+      id: "jy-d03a",
+      label: "JY-D03A",
+      width: 1.24,
+      depth: 0.62,
+      workHeight: 0.77,
+      minWorkHeight: 0.77,
+      maxWorkHeight: 1.25,
+      workWidth: 1.2,
+      workDepth: 0.6,
+      computerZ: 0,
+      overallHeight: 0.9,
+      travel: 0.48,
+      maxLoadKg: 100,
+      motors: 2,
+      source: "Q-NEX Height-adjustable Stand datasheet 20240731, JY-D03A, PDF page 2 (specifications)"
+    },
+    has10: {
+      id: "has10",
+      label: "HAS10",
+      width: 1.3,
+      depth: 0.73375,
+      topDepth: 0.69,
+      workDepth: 0.4882,
+      workHeight: 0.716,
+      minWorkHeight: 0.716,
+      maxWorkHeight: null,
+      guardWidth: 1.275,
+      guardHeight: 0.846,
+      computerZ: -0.122775,
+      source: "HAS10 CAD.pdf, closed desk without casters"
+    },
+    "hanyang-1600": {
+      id: "hanyang-1600",
+      label: "Hanyang University desk",
+      labelZh: "\u6C49\u9633\u5927\u5B66\u6B3E",
+      width: 1.6,
+      depth: 0.8,
+      workHeight: 0.9,
+      minWorkHeight: 0.9,
+      maxWorkHeight: 0.9,
+      overallHeight: 1.055,
+      guardWidth: 1.416,
+      skirtWidth: 1.5,
+      computerZ: 0.07,
+      source: "Hanyang University classroom photographs, including Business Building rooms 306 and 602 and four desk views supplied by Zhang Jing. The original 1.60 \xD7 0.80 m planning footprint and 0.90 m work surface are retained. Guard, skirt, holes, connection recess, total height and other component dimensions are visual estimates; sales model and rated lift range are unconfirmed."
+    }
+  };
 
   // ../shared-planning/catalog/devices/footprints-entry.js
+  globalThis.TeachingStandCatalog = teaching_stands_default;
   var opened = ndp200Footprints({ slide: true, shelf: true });
   var openWidthMm = 1e3 * (Math.max(...opened.map((p) => p.x + p.width)) - Math.min(...opened.map((p) => p.x)));
   globalThis.DeviceFootprints = {
@@ -215,8 +333,8 @@
       const model = screen.zone === "front" ? screen.name : "Auxiliary Display / TV";
       return model + " " + screen.size + "-inch";
     }
-    function viewingGuide(depth) {
-      return depth <= 5 ? [[1, 65]] : depth <= 6 ? [[1, 75]] : depth <= 8 ? [[1, 86]] : depth <= 10 ? [
+    function viewingGuide(depth2) {
+      return depth2 <= 5 ? [[1, 65]] : depth2 <= 6 ? [[1, 75]] : depth2 <= 8 ? [[1, 86]] : depth2 <= 10 ? [
         [1, 98],
         [2, 75]
       ] : [
@@ -241,10 +359,10 @@
       }
       return [...grouped.values()];
     }
-    function doorSpans(depth) {
-      const width2 = Math.min(1.16, (depth - 0.36) / 2);
-      const inset = Math.max(width2 / 2 + 0.08, Math.min(1.45, depth * 0.2));
-      return [inset, depth - inset].map((c) => [mm(c - width2 / 2), mm(c + width2 / 2)]);
+    function doorSpans(depth2) {
+      const width3 = Math.min(1.16, (depth2 - 0.36) / 2);
+      const inset = Math.max(width3 / 2 + 0.08, Math.min(1.45, depth2 * 0.2));
+      return [inset, depth2 - inset].map((c) => [mm(c - width3 / 2), mm(c + width3 / 2)]);
     }
     function freeSpans(start, end, blocked) {
       const free = [];
@@ -319,16 +437,16 @@
         const slack = free - items.reduce((sum, s) => sum + (front ? s.widthMm : s.depthMm), 0);
         if (slack < 0) return fail(zone, "width", -slack);
         for (const s of items) {
-          const height2 = mm(front ? ceiling(s.y) : Math.max(room.height, room.profile?.rear || 0));
+          const height3 = mm(front ? ceiling(s.y) : Math.max(room.height, room.profile?.rear || 0));
           if (front && (s.y < 0 || Math.max(s.depthMm, s.y * 1e3 + s.depthMm / 2) > mm(room.depth)))
             return fail(zone, "projection");
           const mount = room.mainHeight;
-          if (s.heightMm > height2) return fail(zone, "height", s.heightMm - height2);
-          if (front && mount != null && (s.heightMm / 2 > mm(mount) || s.heightMm / 2 + mm(mount) > height2))
+          if (s.heightMm > height3) return fail(zone, "height", s.heightMm - height3);
+          if (front && mount != null && (s.heightMm / 2 > mm(mount) || s.heightMm / 2 + mm(mount) > height3))
             return fail(
               zone,
               "height",
-              Math.ceil(Math.max(s.heightMm / 2 - mm(mount), s.heightMm / 2 + mm(mount) - height2))
+              Math.ceil(Math.max(s.heightMm / 2 - mm(mount), s.heightMm / 2 + mm(mount) - height3))
             );
           if (!front && s.offsetMm + s.widthMm > mm(room.width))
             return fail(zone, "projection", s.offsetMm + s.widthMm - mm(room.width));
@@ -674,23 +792,23 @@
           }
           apply(next);
         }
-        const width2 = node("input");
-        width2.type = "number";
-        width2.step = "0.001";
-        width2.min = "0.001";
-        width2.max = room.width;
-        width2.value = base.stageMm / 1e3;
-        field(frontWall ? lang === "zh" ? "\u524D\u5899\u5E03\u5C4F\u5BBD\u5EA6\uFF08\u7C73\uFF09" : "Front display wall width (m)" : w[1], width2);
-        width2.onkeydown = (event) => {
+        const width3 = node("input");
+        width3.type = "number";
+        width3.step = "0.001";
+        width3.min = "0.001";
+        width3.max = room.width;
+        width3.value = base.stageMm / 1e3;
+        field(frontWall ? lang === "zh" ? "\u524D\u5899\u5E03\u5C4F\u5BBD\u5EA6\uFF08\u7C73\uFF09" : "Front display wall width (m)" : w[1], width3);
+        width3.onkeydown = (event) => {
           if (event.key === "Enter") {
             event.preventDefault();
-            width2.blur();
+            width3.blur();
           }
         };
-        width2.onchange = () => {
-          const metres = width2.valueAsNumber;
+        width3.onchange = () => {
+          const metres = width3.valueAsNumber;
           const stageMm = Math.round(metres * 1e3);
-          if (!Number.isFinite(metres) || width2.validity.stepMismatch || stageMm < 1) {
+          if (!Number.isFinite(metres) || width3.validity.stepMismatch || stageMm < 1) {
             notice = w[2];
             noticeState = "blocked";
             refresh(true);
@@ -844,7 +962,7 @@
         const output = node("output");
         output.setAttribute("role", notice ? "alert" : "status");
         output.setAttribute("aria-atomic", "true");
-        if (notice && !editing) width2.parentElement.after(output);
+        if (notice && !editing) width3.parentElement.after(output);
         else box.append(output);
         output.dataset.state = notice ? noticeState : result.status;
         output.textContent = notice || message(result, lang, zone);
@@ -975,10 +1093,10 @@
 
   // src/domain/display-layout.js
   var F = globalThis.DisplayFit;
-  function lcsRoom(width2, depth, height2, hub, doorSide = "right") {
-    return { width: width2, depth, height: height2, stations: hub ? [hub] : [], doorSide };
+  function lcsRoom(width3, depth2, height3, hub, doorSide = "right") {
+    return { width: width3, depth: depth2, height: height3, stations: hub ? [hub] : [], doorSide };
   }
-  function legacyDisplays(width2, panel, enabled, displays, size) {
+  function legacyDisplays(width3, panel, enabled, displays, size) {
     const screens = [];
     if (enabled && panel) {
       const screen = F.standard("front", 86, "ifp-1", panel.x, panel.y);
@@ -999,7 +1117,7 @@
       const zone = String(d.id).startsWith("L") ? "left" : "right";
       screens.push(F.standard(zone, Number(size), "display-" + d.id, d.x, d.y));
     }
-    return { stageMm: Math.round(width2 * 1e3), screens };
+    return { stageMm: Math.round(width3 * 1e3), screens };
   }
   function applyDisplayScene(data, layout, visibility = {}) {
     if (!layout || data.error) return data;
@@ -1688,8 +1806,8 @@
     hu: ["Tervez\xE9s", "Projekt", "Eszk\xF6z\xF6k", "Kijelz\u0151k", "N\xE9zet"],
     ar: ["\u0627\u0644\u0647\u0646\u062F\u0633\u0629", "\u0627\u0644\u0645\u0634\u0631\u0648\u0639", "\u0627\u0644\u0623\u062C\u0647\u0632\u0629", "\u0627\u0644\u0634\u0627\u0634\u0627\u062A", "\u0627\u0644\u0639\u0631\u0636"]
   };
-  for (const [language, [height2, heightNote, moreOptions, coverageStatus, heightWarning]] of Object.entries(workspaceCopy)) {
-    Object.assign(i18n[language], { height: height2, heightNote, moreOptions, coverageStatus, heightWarning, optionTabs: optionTabs[language] });
+  for (const [language, [height3, heightNote, moreOptions, coverageStatus, heightWarning]] of Object.entries(workspaceCopy)) {
+    Object.assign(i18n[language], { height: height3, heightNote, moreOptions, coverageStatus, heightWarning, optionTabs: optionTabs[language] });
   }
 
   // src/themes.js
@@ -1837,9 +1955,9 @@
     const r = facing === "down" ? a * (1 + Math.sin(theta)) : a * (1 - Math.sin(theta));
     return d <= r;
   };
-  var calculateS210Coverage = (mics, width2, length, cols = 30) => {
-    if (!mics || mics.length === 0 || width2 <= 0 || length <= 0) return { best: 0, limit: 0 };
-    const rows = Math.round(cols * (length / width2));
+  var calculateS210Coverage = (mics, width3, length, cols = 30) => {
+    if (!mics || mics.length === 0 || width3 <= 0 || length <= 0) return { best: 0, limit: 0 };
+    const rows = Math.round(cols * (length / width3));
     if (isNaN(rows) || rows <= 0) return { best: 0, limit: 0 };
     let bestCovered = 0;
     let limitCovered = 0;
@@ -1847,7 +1965,7 @@
     for (let r = 0; r < rows; r++) {
       const y = (r + 0.5) * (length / rows);
       for (let c = 0; c < cols; c++) {
-        const x = (c + 0.5) * (width2 / cols);
+        const x = (c + 0.5) * (width3 / cols);
         let isBest = false;
         let isLimit = false;
         for (const mic2 of mics) {
@@ -1876,7 +1994,7 @@
   var S210_A3006_CAPACITY = 8;
   var S210_DIRECT_HOST_CAPACITY = 2;
   var S210_MAX_COUNT = S210_A3006_CAPACITY + S210_DIRECT_HOST_CAPACITY;
-  var placeS210FrontRow = (mics, width2, length) => {
+  var placeS210FrontRow = (mics, width3, length) => {
     if (mics.length === 0) return mics;
     const frontRowY = Math.min(...mics.map((mic2) => mic2.y));
     const frontRow = mics.filter((mic2) => Math.abs(mic2.y - frontRowY) < 1e-6);
@@ -1885,12 +2003,12 @@
     return mics.map((mic2) => {
       if (!frontRowIds.has(mic2.id)) return { ...mic2, facing: "up" };
       const index = frontRow.findIndex((item) => item.id === mic2.id);
-      const x = frontRow.length === 1 ? width2 / 2 : width2 * (0.3 + 0.4 * index / (frontRow.length - 1));
-      return { ...mic2, x: clamp(x, 0.3, width2 - 0.3), y: frontY, facing: "down" };
+      const x = frontRow.length === 1 ? width3 / 2 : width3 * (0.3 + 0.4 * index / (frontRow.length - 1));
+      return { ...mic2, x: clamp(x, 0.3, width3 - 0.3), y: frontY, facing: "down" };
     });
   };
-  var buildAuxDisplays = (width2, length, size) => {
-    if (width2 <= 8 && length <= 10) return [];
+  var buildAuxDisplays = (width3, length, size) => {
+    if (width3 <= 8 && length <= 10) return [];
     let maxDist = 4.1;
     if (size === "65") maxDist = 5;
     if (size === "75") maxDist = 5.6;
@@ -1902,25 +2020,25 @@
         const yPos = 6 + i * maxDist;
         if (yPos < length - 2) {
           nextDisplays.push({ id: `L${i}`, x: 0.5, y: yPos });
-          nextDisplays.push({ id: `R${i}`, x: width2 - 0.5, y: yPos });
+          nextDisplays.push({ id: `R${i}`, x: width3 - 0.5, y: yPos });
         }
       }
     }
     return nextDisplays;
   };
-  var buildLargeScreen = (width2) => ({
-    x: width2 / 2,
+  var buildLargeScreen = (width3) => ({
+    x: width3 / 2,
     y: 0.35,
     width: 86 * 0.0254 * 16 / Math.sqrt(337)
   });
-  var buildS210CandidateLayout = (width2, length, count, colCount, spreadRows = true) => {
+  var buildS210CandidateLayout = (width3, length, count, colCount, spreadRows = true) => {
     const rowCount = Math.ceil(count / colCount);
     const mics = [];
     for (let row = 0; row < rowCount; row++) {
       const unitsInRow = Math.min(colCount, count - mics.length);
       for (let col = 0; col < unitsInRow; col++) {
         const id = mics.length;
-        const x = unitsInRow === 1 ? width2 / 2 : (col + 0.5) * width2 / unitsInRow;
+        const x = unitsInRow === 1 ? width3 / 2 : (col + 0.5) * width3 / unitsInRow;
         const lastRowY = clamp(length - 0.5, 1.2, length - 0.3);
         const firstRearRowY = Math.min(0.8 + 2 * s210BestRange, lastRowY);
         const legacyRatio = rowCount === 1 ? 0.5 : 0.32 + 0.58 * row / (rowCount - 1);
@@ -1934,15 +2052,15 @@
         });
       }
     }
-    return placeS210FrontRow(mics, width2, length);
+    return placeS210FrontRow(mics, width3, length);
   };
-  var scoreS210Layout = (mics, width2, length) => {
-    const coverage = calculateS210Coverage(mics, width2, length);
+  var scoreS210Layout = (mics, width3, length) => {
+    const coverage = calculateS210Coverage(mics, width3, length);
     return { ...coverage, score: coverage.best + coverage.limit };
   };
-  var optimizeS210RearRows = (mics, width2, length) => {
+  var optimizeS210RearRows = (mics, width3, length) => {
     let optimized = mics.map((mic2) => ({ ...mic2 }));
-    let currentScore = scoreS210Layout(optimized, width2, length).score;
+    let currentScore = scoreS210Layout(optimized, width3, length).score;
     const rowYs = [...new Set(optimized.map((mic2) => mic2.y))].sort((a, b) => a - b);
     if (rowYs.length < 2) return optimized;
     for (const step of [0.5, 0.1]) {
@@ -1958,7 +2076,7 @@
             const candidateY = clamp(oldY + delta * step, lower, upper);
             if (Math.abs(candidateY - bestY) < 1e-8) continue;
             const candidate = optimized.map((mic2) => Math.abs(mic2.y - oldY) < 1e-8 ? { ...mic2, y: candidateY } : mic2);
-            const candidateScore = scoreS210Layout(candidate, width2, length).score;
+            const candidateScore = scoreS210Layout(candidate, width3, length).score;
             if (candidateScore > bestScore + 1e-8) {
               bestY = candidateY;
               bestScore = candidateScore;
@@ -1976,28 +2094,28 @@
     }
     return optimized;
   };
-  var buildCoverageOptimizedS210Layout = (width2, length) => {
+  var buildCoverageOptimizedS210Layout = (width3, length) => {
     const expandedTarget = { best: 75, limit: 85 };
     let bestFallback = null;
     const bestPickupArea = 3 * Math.PI * s210BestRange ** 2 / 8;
-    const areaLimitedStart = Math.ceil(expandedTarget.best * width2 * length / (bestPickupArea * 100));
+    const areaLimitedStart = Math.ceil(expandedTarget.best * width3 * length / (bestPickupArea * 100));
     const startCount = Math.max(3, Math.min(S210_MAX_COUNT, areaLimitedStart));
     for (let count = startCount; count <= S210_MAX_COUNT; count++) {
-      const columnOptions = width2 >= 9 ? [2, 1] : [1];
+      const columnOptions = width3 >= 9 ? [2, 1] : [1];
       let qualifyingLayout = null;
       let qualifyingScore = -Infinity;
       for (const colCount of columnOptions) {
         if (colCount > count) continue;
         const seeds = [
-          buildS210CandidateLayout(width2, length, count, colCount, false),
-          buildS210CandidateLayout(width2, length, count, colCount, true)
+          buildS210CandidateLayout(width3, length, count, colCount, false),
+          buildS210CandidateLayout(width3, length, count, colCount, true)
         ];
-        const baseline = seeds.map((layout) => ({ layout, ...scoreS210Layout(layout, width2, length) })).sort((a, b) => b.score - a.score)[0];
+        const baseline = seeds.map((layout) => ({ layout, ...scoreS210Layout(layout, width3, length) })).sort((a, b) => b.score - a.score)[0];
         if (!bestFallback || baseline.score > bestFallback.score) {
           bestFallback = { layout: baseline.layout, score: baseline.score };
         }
-        const candidate = optimizeS210RearRows(baseline.layout, width2, length);
-        const candidateCoverage = scoreS210Layout(candidate, width2, length);
+        const candidate = optimizeS210RearRows(baseline.layout, width3, length);
+        const candidateCoverage = scoreS210Layout(candidate, width3, length);
         if (!bestFallback || candidateCoverage.score > bestFallback.score) {
           bestFallback = { layout: candidate, score: candidateCoverage.score };
         }
@@ -2008,63 +2126,63 @@
       }
       if (qualifyingLayout) return qualifyingLayout;
     }
-    return bestFallback ? bestFallback.layout : optimizeS210RearRows(buildS210CandidateLayout(width2, length, 3, 1), width2, length);
+    return bestFallback ? bestFallback.layout : optimizeS210RearRows(buildS210CandidateLayout(width3, length, 3, 1), width3, length);
   };
-  var buildDirectHostPairLayout = (width2, length) => {
-    if (width2 >= 13) {
+  var buildDirectHostPairLayout = (width3, length) => {
+    if (width3 >= 13) {
       return placeS210FrontRow([
-        { id: 0, x: width2 * 0.3, y: length * 0.5, label: "S1", facing: "up" },
-        { id: 1, x: width2 * 0.7, y: length * 0.5, label: "S2", facing: "up" }
-      ], width2, length);
+        { id: 0, x: width3 * 0.3, y: length * 0.5, label: "S1", facing: "up" },
+        { id: 1, x: width3 * 0.7, y: length * 0.5, label: "S2", facing: "up" }
+      ], width3, length);
     }
     const frontY = clamp(Math.min(length * 0.46, s210BestRange), 1.2, length - 1.2);
     const rearY = clamp(length - 0.5, frontY + 1.2, length - 0.3);
     return placeS210FrontRow([
-      { id: 0, x: width2 / 2, y: frontY, label: "S1", facing: "up" },
-      { id: 1, x: width2 / 2, y: rearY, label: "S2", facing: "up" }
-    ], width2, length);
+      { id: 0, x: width3 / 2, y: frontY, label: "S1", facing: "up" },
+      { id: 1, x: width3 / 2, y: rearY, label: "S2", facing: "up" }
+    ], width3, length);
   };
-  var meetsDirectHostTarget = (mics, width2, length) => {
-    const coverage = calculateS210Coverage(mics, width2, length);
+  var meetsDirectHostTarget = (mics, width3, length) => {
+    const coverage = calculateS210Coverage(mics, width3, length);
     return coverage.best >= s210DirectHostTarget.best && coverage.limit >= s210DirectHostTarget.limit;
   };
-  var buildFixedS210Layout = (width2, length, count) => {
+  var buildFixedS210Layout = (width3, length, count) => {
     if (!Number.isInteger(count) || count < 0 || count > S210_MAX_COUNT) throw new RangeError("Invalid S210 count");
     if (count === 0) return [];
-    const candidates = (width2 >= 9 ? [1, 2] : [1]).filter((cols) => cols <= count).flatMap((cols) => [false, true].map((spread) => optimizeS210RearRows(buildS210CandidateLayout(width2, length, count, cols, spread), width2, length)));
-    return candidates.sort((a, b) => scoreS210Layout(b, width2, length).score - scoreS210Layout(a, width2, length).score)[0];
+    const candidates = (width3 >= 9 ? [1, 2] : [1]).filter((cols) => cols <= count).flatMap((cols) => [false, true].map((spread) => optimizeS210RearRows(buildS210CandidateLayout(width3, length, count, cols, spread), width3, length)));
+    return candidates.sort((a, b) => scoreS210Layout(b, width3, length).score - scoreS210Layout(a, width3, length).score)[0];
   };
-  var buildS210Layout = (width2, length, s210s, fixedCount = null) => {
-    if (fixedCount !== null) return buildFixedS210Layout(width2, length, fixedCount);
+  var buildS210Layout = (width3, length, s210s, fixedCount = null) => {
+    if (fixedCount !== null) return buildFixedS210Layout(width3, length, fixedCount);
     const shallowRoom = length <= 6;
     if (shallowRoom) {
-      const single = buildS210CandidateLayout(width2, length, 1, 1);
-      if (meetsDirectHostTarget(single, width2, length)) return single;
+      const single = buildS210CandidateLayout(width3, length, 1, 1);
+      if (meetsDirectHostTarget(single, width3, length)) return single;
     }
     const existingPair = s210s.length === 2 ? placeS210FrontRow(s210s.map((mic2, index) => ({
       ...mic2,
       id: index,
-      x: clamp(mic2.x, 0.3, width2 - 0.3),
+      x: clamp(mic2.x, 0.3, width3 - 0.3),
       y: clamp(mic2.y, 0.3, length - 0.3),
       label: mic2.label || `S${index + 1}`
-    })), width2, length) : null;
-    if (existingPair && meetsDirectHostTarget(existingPair, width2, length)) {
+    })), width3, length) : null;
+    if (existingPair && meetsDirectHostTarget(existingPair, width3, length)) {
       return existingPair;
     }
-    const proposedPair = buildDirectHostPairLayout(width2, length);
-    if (meetsDirectHostTarget(proposedPair, width2, length)) {
+    const proposedPair = buildDirectHostPairLayout(width3, length);
+    if (meetsDirectHostTarget(proposedPair, width3, length)) {
       return proposedPair;
     }
     if (shallowRoom) {
-      const optimizedPair = buildFixedS210Layout(width2, length, 2);
-      if (meetsDirectHostTarget(optimizedPair, width2, length)) return optimizedPair;
+      const optimizedPair = buildFixedS210Layout(width3, length, 2);
+      if (meetsDirectHostTarget(optimizedPair, width3, length)) return optimizedPair;
     }
-    return buildCoverageOptimizedS210Layout(width2, length);
+    return buildCoverageOptimizedS210Layout(width3, length);
   };
-  var buildSpeakerLayout = (width2, length) => {
+  var buildSpeakerLayout = (width3, length) => {
     const pairCount = Math.max(2, Math.ceil(length / 9.5));
-    const leftX = clamp(0.8, 0.3, width2 / 2);
-    const rightX = clamp(width2 - 0.8, width2 / 2, width2 - 0.3);
+    const leftX = clamp(0.8, 0.3, width3 / 2);
+    const rightX = clamp(width3 - 0.8, width3 / 2, width3 - 0.3);
     const nextSpeakers = [];
     for (let i = 0; i < pairCount; i++) {
       const y = pairCount === 1 ? length / 2 : 1.5 + i * (length - 3) / (pairCount - 1);
@@ -2078,83 +2196,83 @@
   function getPresetLayout(preset) {
     if (preset === "hall26x15") return { width: 26, length: 15, teacherCam: { x: 13, y: 10 }, studentCams: [{ id: 0, x: 13, y: 0.15 }], hub: { x: 0.41, y: 0 }, largeScreen: buildLargeScreen(26), displaySize: "75" };
     if (preset === "standard") {
-      const width2 = 8;
+      const width3 = 8;
       const length = 10;
       return {
-        width: width2,
+        width: width3,
         length,
-        teacherCam: { x: width2 / 2, y: 5 },
-        studentCams: [{ id: 0, x: width2 / 2, y: 1 }],
+        teacherCam: { x: width3 / 2, y: 5 },
+        studentCams: [{ id: 0, x: width3 / 2, y: 1 }],
         speakers: [
           { id: 0, x: 0.8, y: 1.5 },
-          { id: 1, x: width2 - 0.8, y: 1.5 },
+          { id: 1, x: width3 - 0.8, y: 1.5 },
           { id: 2, x: 0.8, y: length - 1.5 },
-          { id: 3, x: width2 - 0.8, y: length - 1.5 }
+          { id: 3, x: width3 - 0.8, y: length - 1.5 }
         ],
-        largeScreen: buildLargeScreen(width2),
+        largeScreen: buildLargeScreen(width3),
         hub: { x: 1.5, y: 1 },
         displaySize: "55"
       };
     }
     if (preset === "large") {
-      const width2 = 10;
+      const width3 = 10;
       const length = 20;
       return {
-        width: width2,
+        width: width3,
         length,
-        teacherCam: { x: width2 / 2, y: 7 },
-        studentCams: [{ id: 0, x: width2 / 2, y: 1 }],
+        teacherCam: { x: width3 / 2, y: 7 },
+        studentCams: [{ id: 0, x: width3 / 2, y: 1 }],
         speakers: [
           { id: 0, x: 1, y: 2 },
-          { id: 1, x: width2 - 1, y: 2 },
+          { id: 1, x: width3 - 1, y: 2 },
           { id: 2, x: 1, y: 9 },
-          { id: 3, x: width2 - 1, y: 9 },
+          { id: 3, x: width3 - 1, y: 9 },
           { id: 4, x: 1, y: 16 },
-          { id: 5, x: width2 - 1, y: 16 }
+          { id: 5, x: width3 - 1, y: 16 }
         ],
-        largeScreen: buildLargeScreen(width2),
+        largeScreen: buildLargeScreen(width3),
         hub: { x: 1.5, y: 1 },
         displaySize: "65"
       };
     }
     if (preset === "lecture") {
-      const width2 = 12;
+      const width3 = 12;
       const length = 15;
       return {
-        width: width2,
+        width: width3,
         length,
-        teacherCam: { x: width2 / 2, y: 7 },
-        studentCams: [{ id: 0, x: width2 / 2, y: 1 }],
+        teacherCam: { x: width3 / 2, y: 7 },
+        studentCams: [{ id: 0, x: width3 / 2, y: 1 }],
         speakers: [
           { id: 0, x: 1, y: 2 },
-          { id: 1, x: width2 - 1, y: 2 },
+          { id: 1, x: width3 - 1, y: 2 },
           { id: 2, x: 1, y: length - 2 },
-          { id: 3, x: width2 - 1, y: length - 2 }
+          { id: 3, x: width3 - 1, y: length - 2 }
         ],
-        largeScreen: buildLargeScreen(width2),
+        largeScreen: buildLargeScreen(width3),
         hub: { x: 1.5, y: 1 },
         displaySize: "65"
       };
     }
     if (preset === "ultra") {
-      const width2 = 17;
+      const width3 = 17;
       const length = 37;
       return {
-        width: width2,
+        width: width3,
         length,
-        teacherCam: { x: width2 / 2, y: 9 },
-        studentCams: [{ id: 0, x: width2 / 2, y: 1 }],
+        teacherCam: { x: width3 / 2, y: 9 },
+        studentCams: [{ id: 0, x: width3 / 2, y: 1 }],
         speakers: [
           { id: 0, x: 1.5, y: 3 },
-          { id: 1, x: width2 - 1.5, y: 3 },
+          { id: 1, x: width3 - 1.5, y: 3 },
           { id: 2, x: 1.5, y: 15 },
-          { id: 3, x: width2 - 1.5, y: 15 },
+          { id: 3, x: width3 - 1.5, y: 15 },
           { id: 4, x: 1.5, y: 27 },
-          { id: 5, x: width2 - 1.5, y: 27 },
+          { id: 5, x: width3 - 1.5, y: 27 },
           { id: 6, x: 1.5, y: length - 3 },
-          { id: 7, x: width2 - 1.5, y: length - 3 }
+          { id: 7, x: width3 - 1.5, y: length - 3 }
         ],
-        largeScreen: buildLargeScreen(width2),
+        largeScreen: buildLargeScreen(width3),
         hub: { x: 2, y: 1.5 },
         displaySize: "75"
       };
@@ -2163,10 +2281,10 @@
   }
 
   // src/domain/camera-layout.js
-  function placeCv870Cameras({ width: width2, depth, teacher, students, teacherModel, studentModel }) {
-    const center = width2 / 2;
+  function placeCv870Cameras({ width: width3, depth: depth2, teacher, students, teacherModel, studentModel }) {
+    const center = width3 / 2;
     return {
-      teacher: teacherModel === "CV870" ? { x: center, y: Math.min(depth, 10) } : teacher,
+      teacher: teacherModel === "CV870" ? { x: center, y: Math.min(depth2, 10) } : teacher,
       students: studentModel === "CV870" ? [{ id: 0, x: center, y: 0 }] : students
     };
   }
@@ -2184,15 +2302,15 @@
   }
 
   // src/domain/recalculate.js
-  function recalculateLayout({ width: width2, depth, teacher, students, teacherModel = "CV870", studentModel = "CV870", s210s = [], displaySize = "55", s210Count = null }) {
-    const cameras = placeCv870Cameras({ width: width2, depth, teacher, students, teacherModel, studentModel });
+  function recalculateLayout({ width: width3, depth: depth2, teacher, students, teacherModel = "CV870", studentModel = "CV870", s210s = [], displaySize = "55", s210Count = null }) {
+    const cameras = placeCv870Cameras({ width: width3, depth: depth2, teacher, students, teacherModel, studentModel });
     return {
       teacherCam: cameras.teacher,
       studentCams: cameras.students,
-      s210s: buildS210Layout(width2, depth, s210s, s210Count),
-      speakers: buildSpeakerLayout(width2, depth),
-      displays: buildAuxDisplays(width2, depth, displaySize),
-      largeScreen: buildLargeScreen(width2)
+      s210s: buildS210Layout(width3, depth2, s210s, s210Count),
+      speakers: buildSpeakerLayout(width3, depth2),
+      displays: buildAuxDisplays(width3, depth2, displaySize),
+      largeScreen: buildLargeScreen(width3)
     };
   }
 
@@ -2322,12 +2440,12 @@
       if (id === standard.id) return standard;
       throw new Error("Unknown classroom furniture: " + id);
     }
-    function rows(width2, depth, first, last) {
-      const columns = Math.max(1, Math.floor(width2 / 3.2));
-      const count = Math.max(1, Math.floor((depth - 2.5) / 2.5));
+    function rows(width3, depth2, first, last) {
+      const columns = Math.max(1, Math.floor(width3 / 3.2));
+      const count = Math.max(1, Math.floor((depth2 - 2.5) / 2.5));
       const step = count > 1 ? (last - first) / (count - 1) : 0;
       return Array.from({ length: columns * count }, (_, index) => [
-        (index % columns + 0.5) * width2 / columns,
+        (index % columns + 0.5) * width3 / columns,
         0,
         first + Math.floor(index / columns) * step
       ]);
@@ -2349,15 +2467,15 @@
 
   // ../shared-planning/room-scheduler.js
   (function(root) {
-    const isTiered = (width2, depth, namedHall = false) => width2 > 0 && depth > 0 && (namedHall || width2 > 15 || depth > 15);
-    function forRoom(width2, depth, namedHall = false, doorSide = "right") {
-      if (!isTiered(width2, depth, namedHall)) return null;
+    const isTiered = (width3, depth2, namedHall = false) => width3 > 0 && depth2 > 0 && (namedHall || width3 > 15 || depth2 > 15);
+    function forRoom(width3, depth2, namedHall = false, doorSide = "right") {
+      if (!isTiered(width3, depth2, namedHall)) return null;
       const left = doorSide === "left";
-      const doorCenter = Math.min(1.45, depth * 0.2);
+      const doorCenter = Math.min(1.45, depth2 * 0.2);
       return {
         id: "cpl50",
         model: "CPL50",
-        x: left ? 0 : width2,
+        x: left ? 0 : width3,
         y: doorCenter + 1.14,
         mountHeight: 1.38,
         wallSide: left ? "left" : "right"
@@ -2368,22 +2486,22 @@
   })(globalThis);
 
   // src/domain/lecture-hall.js
-  var tieredRoom = ({ width: width2, depth }) => RoomScheduler.isTiered(width2, depth);
-  function hallLayout({ width: width2, depth, height: height2 = 3 }) {
-    if (!tieredRoom({ width: width2, depth }) || width2 < 4 || width2 > 30 || depth < 5 || depth > 50) return null;
-    const start = Math.min(3.25, depth * 0.34);
-    const pitch = Math.min(1.5, (depth - start - 1.6) / 2);
-    const rows = Math.max(2, 1 + Math.floor((depth - 2.15 - start) / pitch));
-    const rise = Math.min(0.115, Math.max(0, height2 - 2.22) / (rows - 1));
-    const bank = Math.max(1, Math.floor((width2 / 2 - 1.35) / 1.03));
+  var tieredRoom = ({ width: width3, depth: depth2 }) => RoomScheduler.isTiered(width3, depth2);
+  function hallLayout({ width: width3, depth: depth2, height: height3 = 3 }) {
+    if (!tieredRoom({ width: width3, depth: depth2 }) || width3 < 4 || width3 > 30 || depth2 < 5 || depth2 > 50) return null;
+    const start = Math.min(3.25, depth2 * 0.34);
+    const pitch = Math.min(1.5, (depth2 - start - 1.6) / 2);
+    const rows = Math.max(2, 1 + Math.floor((depth2 - 2.15 - start) / pitch));
+    const rise = Math.min(0.115, Math.max(0, height3 - 2.22) / (rows - 1));
+    const bank = Math.max(1, Math.floor((width3 / 2 - 1.35) / 1.03));
     const tiers = [], seats = [];
     for (let row = 0; row < rows; row++) {
       const z = start + row * pitch, top = 0.02 + row * rise;
-      tiers.push({ start: z, end: row === rows - 1 ? depth : z + pitch, top });
+      tiers.push({ start: z, end: row === rows - 1 ? depth2 : z + pitch, top });
       for (let column = 0; column < bank * 2; column++) {
         const side = column < bank ? -1 : 1;
         const index = column < bank ? bank - column - 1 : column - bank;
-        const x = width2 / 2 + side * (0.71 + (0.5 + index) * (width2 / 2 - 1.1) / bank);
+        const x = width3 / 2 + side * (0.71 + (0.5 + index) * (width3 / 2 - 1.1) / bank);
         seats.push({ row, column, x, y: z + pitch * 0.47, rise: top });
       }
     }
@@ -2392,9 +2510,9 @@
   var WALL_BASE_DEPTH = 0.08;
   var FIRST_ROW = 3;
   var REAR_CLEARANCE = 0.6;
-  function furniturePositions({ width: width2, depth }, rearExtent) {
-    const last = depth - WALL_BASE_DEPTH / 2 - REAR_CLEARANCE - rearExtent;
-    return FurnitureCatalog.rows(width2, depth, FIRST_ROW, last);
+  function furniturePositions({ width: width3, depth: depth2 }, rearExtent) {
+    const last = depth2 - WALL_BASE_DEPTH / 2 - REAR_CLEARANCE - rearExtent;
+    return FurnitureCatalog.rows(width3, depth2, FIRST_ROW, last);
   }
   function listeningLayout(room, hall = hallLayout(room)) {
     if (hall) return hall;
@@ -2422,8 +2540,8 @@
     const lead = (primary - secondary) / 0.343;
     return { primary, secondary, lead, low: Math.max(0, lead + 5), high: Math.max(0, lead + 10) };
   }
-  function zonePairs(speakers, width2, right) {
-    return speakers.filter((s) => s.x >= width2 / 2 === right).sort((a, b) => a.depth - b.depth).filter((s, i, all) => !i || s.depth > all[i - 1].depth + 0.01);
+  function zonePairs(speakers, width3, right) {
+    return speakers.filter((s) => s.x >= width3 / 2 === right).sort((a, b) => a.depth - b.depth).filter((s, i, all) => !i || s.depth > all[i - 1].depth + 0.01);
   }
   function acousticReview(room, speakers) {
     const hall = listeningLayout(room);
@@ -2460,22 +2578,93 @@
     return notes;
   }
 
+  // ../shared-planning/catalog/devices/audio/ps610.json
+  var ps610_default = {
+    modelId: "qnex.ps610",
+    label: "PS610",
+    brand: "Q-NEX",
+    aliases: ["BS-280B"],
+    measurement: "specified",
+    dimensions: { widthMm: 289, heightMm: 417, depthMm: 255 },
+    dimensionSource: "PS610 English manual (BS-280B), page 1, Mechanical and Three View. Cabinet dimensions, excluding mounting hardware.",
+    defaultColor: "#191919",
+    manufacturerFinishes: ["white", "black"],
+    electrical: {
+      ratedPowerW: 60,
+      maxPowerW: 90,
+      lowImpedance: { ohms: 8, powerW: 60 },
+      lineTaps: {
+        "100V": { watts: [7.5, 15, 30, 60], ohms: [1300, 667, 333, 167] },
+        "70V": { watts: [3.75, 7.5, 15, 30, 60], ohms: [1300, 667, 333, 167, 83] }
+      },
+      connection: "Two binding posts, banana plug compatible. Red positive and black negative on the physical product."
+    },
+    acoustics: {
+      frequencyResponseHz: [80, 6500],
+      sensitivity: { dBSPL: 89, distanceM: 1, powerW: 1 },
+      soundPressureLevel: { dBSPL: 107, distanceM: 1, powerW: 60 },
+      dispersion: { degrees: 75, frequencyHz: 1e3, levelDB: -6 },
+      wooferDiameterInches: 8,
+      tweeterDiameterInches: 1
+    },
+    mechanical: {
+      netWeightKg: 6.24,
+      enclosureMaterial: "HIPS",
+      grilleMaterial: "Powder-coated iron mesh"
+    },
+    mount: {
+      bracketHeightMm: 425,
+      wallAnchorSize: "M8",
+      estimatedWallClearanceMm: 65,
+      verticalAnchorSpacingMm: 291
+    },
+    environment: {
+      operatingTemperatureC: [-25, 55],
+      storageTemperatureC: [-40, 70],
+      relativeHumidityPercentExclusiveMax: 95
+    },
+    packing: {
+      innerBoxUnits: 1,
+      innerBoxSizeCm: [36, 34, 50],
+      outerBoxUnits: 2,
+      outerBoxSizeCm: [69.5, 37.5, 52.5],
+      outerBoxGrossWeightKg: 17
+    },
+    source: {
+      file: "Blogs/Product/Hardware/AudioSystem/PassiveSpeaker/PS610  \u82F1\u6587\u8BF4\u660E\u4E66.pdf",
+      page1: "Electrical, mechanical and environmental tables; dimensioned three-view; crossover and tap schematic.",
+      page2: "SPL versus frequency, impedance and polar plots; binding posts and adjustable bracket installation."
+    },
+    portDefs: []
+  };
+
+  // ../shared-planning/catalog/devices/audio/ps610.js
+  var modelNames3 = new Set([ps610_default.modelId, ps610_default.label, ...ps610_default.aliases].map((name) => name.toLowerCase()));
+  function isPS610Model(nameOrId) {
+    return typeof nameOrId === "string" && modelNames3.has(nameOrId.trim().toLowerCase());
+  }
+  var width2 = ps610_default.dimensions.widthMm / 1e3;
+  var height2 = ps610_default.dimensions.heightMm / 1e3;
+  var depth = ps610_default.dimensions.depthMm / 1e3;
+  var bodyBackM = ps610_default.mount.estimatedWallClearanceMm / 1e3;
+  var ps610Mount = Object.freeze({ bodyBackM, frontM: bodyBackM + depth });
+
   // src/domain/reinforcement.js
   var EBS630 = ebs630_default.label;
-  var ceilingRadius = (height2, rise = 0) => Math.max(0, height2 - rise - 1.2) * Math.tan(ebs630_default.nominalCoverageDegrees * Math.PI / 360);
+  var ceilingRadius = (height3, rise = 0) => Math.max(0, height3 - rise - 1.2) * Math.tan(ebs630_default.nominalCoverageDegrees * Math.PI / 360);
   function audioProfile(room, options = {}, model = "NDP600") {
     const ceiling = options.speakerModel === EBS630;
     const compatible = ["NDP200", "NDP600", "NMP311"].includes(model);
     const wireless = ceiling || compatible && (options.pickupMode ? options.pickupMode === "wireless" : tieredRoom(room));
     return {
       ...options,
-      speakerModel: ceiling ? EBS630 : "PS610",
+      speakerModel: isPS610Model(options.speakerModel) ? ps610_default.label : options.speakerModel ?? ps610_default.label,
       pickupMode: wireless ? "wireless" : "distributed",
       d90: wireless || compatible && Boolean(options.d90)
     };
   }
-  function stageMics(width2, depth) {
-    return [0.32, 0.68].map((fraction, id) => ({ id, x: width2 * fraction, y: Math.min(2, depth * 0.23), facing: "up", label: "S" + (id + 1) }));
+  function stageMics(width3, depth2) {
+    return [0.32, 0.68].map((fraction, id) => ({ id, x: width3 * fraction, y: Math.min(2, depth2 * 0.23), facing: "up", label: "S" + (id + 1) }));
   }
   function ceilingCoverage(room, speakers) {
     const seats = listeningLayout(room)?.seats || [];
@@ -2488,26 +2677,26 @@
     };
   }
   function ceilingGrid(room) {
-    const { width: width2, depth, height: height2 } = room;
+    const { width: width3, depth: depth2, height: height3 } = room;
     const hall = hallLayout(room);
     const seats = listeningLayout(room, hall)?.seats || [];
     if (!seats.length) return [];
     const start = hall?.tiers[0].start ?? Math.max(0, Math.min(...seats.map((s) => s.y)) - 1.2);
-    const span = depth - start;
+    const span = depth2 - start;
     let best = [], bestMiss = Infinity;
     for (let count = 1; count <= 100; count++) {
       const shapes = [];
       for (let rows = 1; rows <= count; rows++) if (count % rows === 0) {
         const cols = count / rows;
-        shapes.push({ rows, cols, aspect: Math.abs(Math.log(width2 / cols / (span / rows))) });
+        shapes.push({ rows, cols, aspect: Math.abs(Math.log(width3 / cols / (span / rows))) });
       }
       shapes.sort((a, b) => a.aspect - b.aspect);
       for (const { rows, cols } of shapes) {
         let missed = 0;
         for (const s of seats) {
-          const col = Math.min(cols - 1, Math.max(0, Math.floor(s.x / width2 * cols)));
+          const col = Math.min(cols - 1, Math.max(0, Math.floor(s.x / width3 * cols)));
           const row = Math.min(rows - 1, Math.max(0, Math.floor((s.y - start) / span * rows)));
-          if (Math.hypot(s.x - (col + 0.5) * width2 / cols, s.y - start - (row + 0.5) * span / rows) > ceilingRadius(height2, s.rise)) missed++;
+          if (Math.hypot(s.x - (col + 0.5) * width3 / cols, s.y - start - (row + 0.5) * span / rows) > ceilingRadius(height3, s.rise)) missed++;
           if (missed >= bestMiss) break;
         }
         if (missed >= bestMiss) continue;
@@ -2517,9 +2706,9 @@
           model: EBS630,
           mount: "ceiling",
           direction: "down",
-          x: (id % cols + 0.5) * width2 / cols,
+          x: (id % cols + 0.5) * width3 / cols,
           y: start + (Math.floor(id / cols) + 0.5) * span / rows,
-          height: height2
+          height: height3
         }));
         if (!missed) return best;
       }
@@ -2528,21 +2717,21 @@
   }
   function reinforcementLayout(room, model, preset) {
     if (model === EBS630) return ceilingGrid(room);
-    const { width: width2, depth, height: height2 } = room;
-    if (preset !== "hall26x15") return buildSpeakerLayout(width2, depth);
+    const { width: width3, depth: depth2, height: height3 } = room;
+    if (preset !== "hall26x15") return buildSpeakerLayout(width3, depth2);
     const pair = (y, mount, direction, fraction) => [fraction, 1 - fraction].map((f) => ({
-      x: width2 * f,
+      x: width3 * f,
       y,
       mount,
       direction: direction || (f < 0.5 ? "right" : "left"),
-      model: "PS610",
-      height: mount === "rear-overhead" ? height2 - 0.35 : Math.min(2.5, height2 - 0.3)
+      model: model ?? ps610_default.label,
+      height: mount === "rear-overhead" ? height3 - 0.35 : Math.min(2.5, height3 - 0.3)
     }));
     return [
       ...pair(0.08, "front-wall", "rear", 0.27),
-      ...pair(depth * 0.32, "side-wall", null, 0),
-      ...pair(depth * 0.65, "side-wall", null, 0),
-      ...pair(depth - 0.65, "rear-overhead", "front", 0.27)
+      ...pair(depth2 * 0.32, "side-wall", null, 0),
+      ...pair(depth2 * 0.65, "side-wall", null, 0),
+      ...pair(depth2 - 0.65, "rear-overhead", "front", 0.27)
     ].map((point, id) => ({ ...point, id }));
   }
 
@@ -2553,10 +2742,10 @@
   function confirmedEquipment(item, requiredCapacity) {
     return item?.confirmed === true && typeof item.model === "string" && item.model.trim().length > 0 && typeof item.notes === "string" && item.notes.trim().length > 0 && Number.isInteger(item.capacity) && item.capacity >= requiredCapacity;
   }
-  function minimumPickup(width2, depth) {
-    if (![width2, depth].every((n) => Number.isFinite(n) && n > 0)) return null;
-    const layout = buildS210Layout(width2, depth, []);
-    const coverage = calculateS210Coverage(layout, width2, depth);
+  function minimumPickup(width3, depth2) {
+    if (![width3, depth2].every((n) => Number.isFinite(n) && n > 0)) return null;
+    const layout = buildS210Layout(width3, depth2, []);
+    const coverage = calculateS210Coverage(layout, width3, depth2);
     const target = layout.length <= 2 ? { best: 80, limit: 95 } : { best: 75, limit: 85 };
     return {
       count: layout.length,
@@ -2565,18 +2754,18 @@
     };
   }
   function evaluateAudioPlan({
-    width: width2,
-    depth,
+    width: width3,
+    depth: depth2,
     s210Count,
     speakerCount,
     qnexModel = "NDP600",
     speakers = [],
-    height: height2 = 3,
+    height: height3 = 3,
     furnitureStyle,
     audioConfig = {},
-    minimum = minimumPickup(width2, depth)
+    minimum = minimumPickup(width3, depth2)
   }) {
-    const largeRoom = width2 * depth > 150;
+    const largeRoom = width3 * depth2 > 150;
     const hasBuiltIn = BUILTIN_AMP_MODELS.includes(qnexModel) && audioConfig.useBuiltInAmp !== false;
     const builtInSpeakers = hasBuiltIn && speakerCount <= 4 && !(largeRoom && speakerCount <= 2) ? Math.min(2, speakerCount) : 0;
     const externalSpeakers = speakerCount - builtInSpeakers;
@@ -2586,10 +2775,10 @@
     const amplifierProvided = amplifierRequired && confirmedEquipment(audioConfig.amplifier, externalSpeakers || 1);
     const feedbackProvided = feedbackRequired && confirmedEquipment(audioConfig.feedback, 1);
     const amplifierQuantity = amplifierRequired ? Math.max(1, Math.ceil(externalSpeakers / 4)) : 0;
-    const mounts = speakers.slice(0, speakerCount).map((p, i) => p.mount ? { ...p, depth: p.depth ?? p.y } : { ...speakerMount({ width: width2, depth }, p, i, speakers.length), height: Math.min(2.5, height2 - 0.3) });
-    const review = acousticReview({ width: width2, depth, height: height2, furnitureStyle }, mounts.filter((s) => s.mount !== "ceiling"));
+    const mounts = speakers.slice(0, speakerCount).map((p, i) => p.mount ? { ...p, depth: p.depth ?? p.y } : { ...speakerMount({ width: width3, depth: depth2 }, p, i, speakers.length), height: Math.min(2.5, height3 - 0.3) });
+    const review = acousticReview({ width: width3, depth: depth2, height: height3, furnitureStyle }, mounts.filter((s) => s.mount !== "ceiling"));
     const model = audioConfig.speakerModel || "PS610";
-    const ceiling = model === EBS630 ? ceilingCoverage({ width: width2, depth, height: height2, furnitureStyle }, mounts) : null;
+    const ceiling = model === EBS630 ? ceilingCoverage({ width: width3, depth: depth2, height: height3, furnitureStyle }, mounts) : null;
     return {
       review,
       model,
@@ -2650,6 +2839,16 @@
     return notes.concat(reviewNotes(plan.review, config?.delayRouting, zh));
   }
 
+  // ../shared-planning/catalog/devices/teaching-stands.js
+  var teachingStands = Object.freeze(teaching_stands_default);
+  function resolveTeachingStand(model, standId, context = "standalone") {
+    const name = String(model ?? "").toUpperCase().replace(/^QNEX\./, "");
+    const ndp600 = name === "NDP600", nmp = /^NMP[- ]?\d/.test(name);
+    if (!ndp600 && !nmp) return null;
+    if (Object.hasOwn(teachingStands, standId)) return teachingStands[standId];
+    return context === "exhibition" || ndp600 && context === "standalone" ? teachingStands["jy-d03a"] : teachingStands["hanyang-1600"];
+  }
+
   // src/domain/plan-snapshot.js
   var PLAN_SNAPSHOT_VERSION = 1;
   var snapshotMessages = {
@@ -2679,12 +2878,13 @@
     if (!layout || !cameraPlan || !Object.hasOwn(cameraModels, cameraPlan.teacher) || !Object.hasOwn(cameraModels, cameraPlan.student) || !visibility || ["teacher", "student", "s210", "speaker", "display", "ifp"].some((key) => typeof visibility[key] !== "boolean") || typeof snapshot.projectTitle !== "string" || typeof snapshot.lang !== "string" || typeof snapshot.hubName !== "string" || typeof snapshot.displayName !== "string" || !["55", "65", "75"].includes(String(snapshot.displaySize))) return "snapshotInvalid";
     if (!["studentCams", "s210s", "speakers", "displays"].every((key) => Array.isArray(layout[key])) || layout.studentCams.length < 1 || layout.studentCams.length > 3 || layout.s210s.length > 10 || layout.speakers.length > 100 || layout.displays.length > 100 || ![layout.teacherCam, layout.hub, layout.largeScreen, ...layout.studentCams, ...layout.s210s, ...layout.speakers, ...layout.displays].every((point) => pointIsValid(point, room)) || layout.s210s.some((mic2) => !["up", "down"].includes(mic2.facing)) || !Number.isFinite(layout.largeScreen.width) || layout.largeScreen.width <= 0 || !Number.isInteger(cameraPlan.studentQty) || cameraPlan.studentQty !== layout.studentCams.length || !cameraModels[cameraPlan.student].projectOnly && cameraPlan.studentQty !== 1) return "snapshotInvalid";
     if (snapshot.qnexModel !== void 0 && !["NDP600", "SL100", "NMP311", "NDP200"].includes(snapshot.qnexModel)) return "snapshotInvalid";
+    if (snapshot.standId !== void 0 && (!Object.hasOwn(teachingStands, snapshot.standId) || !resolveTeachingStand(snapshot.qnexModel, snapshot.standId, "classroom"))) return "snapshotInvalid";
     if (snapshot.podium !== void 0 && (!snapshot.podium || typeof snapshot.podium !== "object" || Array.isArray(snapshot.podium) || ["slide", "shelf", "d90"].some((key) => snapshot.podium[key] !== void 0 && typeof snapshot.podium[key] !== "boolean"))) return "snapshotInvalid";
     if (snapshot.s210Request !== void 0 && (!snapshot.s210Request || !["auto", "fixed"].includes(snapshot.s210Request.mode) || snapshot.s210Request.mode === "fixed" && (!Number.isInteger(snapshot.s210Request.count) || snapshot.s210Request.count < 0 || snapshot.s210Request.count > 10))) return "snapshotInvalid";
     if (snapshot.audioConfig !== void 0) {
       const config = snapshot.audioConfig;
       if (!config || typeof config !== "object" || Array.isArray(config) || config.useBuiltInAmp !== void 0 && typeof config.useBuiltInAmp !== "boolean") return "snapshotInvalid";
-      if (config.speakerModel !== void 0 && !["EBS-630", "PS610"].includes(config.speakerModel) || config.pickupMode !== void 0 && !["wireless", "distributed"].includes(config.pickupMode) || config.d90 !== void 0 && typeof config.d90 !== "boolean") return "snapshotInvalid";
+      if (config.speakerModel !== void 0 && config.speakerModel !== "EBS-630" && !isPS610Model(config.speakerModel) || config.pickupMode !== void 0 && !["wireless", "distributed"].includes(config.pickupMode) || config.d90 !== void 0 && typeof config.d90 !== "boolean") return "snapshotInvalid";
       for (const key of ["amplifier", "feedback"]) {
         const item = config[key];
         if (item === void 0) continue;
@@ -2735,9 +2935,11 @@
     namedHall,
     furnitureStyle,
     qnexModel = "NDP600",
+    standId,
     audioConfig = emptyAudioConfig(),
     s210Request = { mode: "fixed", count: s210s.length }
   }) {
+    const stand = resolveTeachingStand(qnexModel, standId, "classroom");
     return JSON.parse(JSON.stringify({
       version: displayPlan ? 2 : PLAN_SNAPSHOT_VERSION,
       ...displayPlan ? { displayPlan } : {},
@@ -2753,6 +2955,7 @@
       displayName,
       displaySize: String(displaySize),
       qnexModel,
+      ...stand && { standId: stand.id },
       audioConfig,
       s210Request,
       visibility: {
@@ -2864,25 +3067,56 @@
     portDefs: []
   };
 
-  // ../shared-planning/catalog/devices/audio/ps610.json
-  var ps610_default = {
-    modelId: "qnex.ps610",
-    label: "PS610",
-    dimensions: {
-      widthMm: 230,
-      depthMm: 230,
-      heightMm: 350
-    },
-    dimensionSource: "Visual estimate from the shared PS-series product photograph (THREE_FIDELITY_GUIDE.md)",
-    portDefs: []
+  // ../shared-planning/catalog/devices/wp55.json
+  var wp55_default = {
+    modelId: "iqshare.wp55",
+    label: "IQShare WP55",
+    brand: "IQShare",
+    aliases: ["WP55", "IQShare Matrix WP55", "IQ Share Matrix (WP55)"],
+    measurement: "specified",
+    dimensions: { widthMm: 225, heightMm: 45, depthMm: 171 },
+    dimensionSource: "WP55\u4E1D\u5370.pdf, page 1, drawing Z45-IQ (2025-12-24); WP55\u4EA7\u54C1\u9700\u6C42\u89C4\u683C\u4E6620261116.pdf, sections 3.2 and 11.1. Desktop enclosure W \xD7 D \xD7 H: 225 \xD7 171 \xD7 45 mm. Antenna connectors, removable antennas and cable clearances are outside this envelope.",
+    defaultColor: "#222222",
+    coverMark: "IQSHARE MATRIX",
+    tagline: "Connect, Share, Learn Together",
+    mount: { desktop: true, wallKeyholes: 2, removableAntennas: 4 },
+    portDefs: [
+      { portKey: "LAN", medium: "lan", panel: "antenna-side" },
+      { portKey: "UVC (1080P)", medium: "usb", panel: "antenna-side" },
+      { portKey: "USB 2.0 1", medium: "usb", panel: "antenna-side" },
+      { portKey: "USB 2.0 2", medium: "usb", panel: "antenna-side" },
+      { portKey: "HDMI OUT (4K)", medium: "hdmi", direction: "out", panel: "antenna-side" },
+      { portKey: "DC 12V (antenna side)", medium: "power", direction: "in", panel: "antenna-side" },
+      { portKey: "DC 12V (opposite side)", medium: "power", direction: "in", panel: "opposite-io" },
+      { portKey: "RS232 (VTRG)", medium: "rs232", panel: "opposite-io" },
+      { portKey: "USB 3.0 1", medium: "usb", panel: "opposite-io" },
+      { portKey: "USB 3.0 2", medium: "usb", panel: "opposite-io" },
+      { portKey: "USB 2.0 (OTG)", medium: "usb", panel: "opposite-io" },
+      { portKey: "HDMI IN (1080P)", medium: "hdmi", direction: "in", panel: "opposite-io" },
+      { portKey: "LINE IN", medium: "audio", direction: "in", panel: "opposite-io" },
+      { portKey: "LINE OUT", medium: "audio", direction: "out", panel: "opposite-io" },
+      { portKey: "LAN (POE)", medium: "lan", panel: "opposite-io" },
+      { portKey: "HDMI OUT (1080P)", medium: "hdmi", direction: "out", panel: "opposite-io" }
+    ]
   };
 
   // ../shared-planning/catalog/devices/ndp600.json
   var ndp600_default = {
     modelId: "qnex.ndp600",
     label: "NDP600",
-    dimensions: { widthMm: 716, heightMm: 242, depthMm: 350 },
-    dimensionSource: "Emulators/THREE_FIDELITY_GUIDE.md, NDP600 desktop envelope, separate from the supporting desk",
+    dimensions: { widthMm: 716.8, heightMm: 242, depthMm: 350 },
+    dimensionSource: "NDP600\u516D\u9762\u56FE, rev A, sheet 1. Panel width 716.8 \xB10.5 mm; base depth 350 \xB10.5 mm; 242 mm from lower chassis face to panel top edge. Feet, connectors and panel overhang have separate extents. July 2025 product sheet lists nominal 716 \xD7 350 \xD7 242 mm.",
+    base: { widthMm: 690, heightMm: 68, planCornerRadiusMm: 30 },
+    panel: { lengthMm: 334.2, thicknessMm: 23, angleDeg: 26, leftBezelMm: 16.5, centerOffsetTowardOperatorMm: 40.8773 },
+    rearProfile: {
+      source: "NDP600\u516D\u9762\u56FE.dwg. Rear arc 840F, upper tangent fillet 840E, lower seam 8449, outer width 9EE7/9EF2, base outline 8B88/8B89/8B8F/8B90. Coordinates are [z,y] mm from the base centre and lower chassis face, with +z toward the operator. Angle zero is along -z, positive toward +y.",
+      widthMm: 651,
+      bottomRearZMm: -158.6002,
+      arc: { centerMm: [118, 24.5], radiusMm: 280, startRad: 0.1596053363, endRad: 0.7157549251 },
+      upperFillet: { centerMm: [-91.778272, 206.920061], radiusMm: 2, startRad: 0.7157549251, endRad: 2.0245819323 },
+      operatorUpperMm: [160.775, 85.967],
+      operatorLowerMm: [157.607, 68]
+    },
     portDefs: []
   };
 
@@ -2905,20 +3139,12 @@
     portDefs: [],
     classification: modelId.startsWith("lcs.") ? "planning-category" : "model"
   }]));
-  var sl100 = {
-    modelId: "qnex.sl100",
-    label: "SL100",
-    dimensions: sl100PlanningSize,
-    measurement: "estimated",
-    dimensionSource: "Emulators/booth-poc/src/layout.js at 0b756f1, project planning placeholder",
-    portDefs: []
-  };
   var dc20 = { ...ceiling_audio_default.DC20, dimensions: {
     widthMm: ceiling_audio_default.DC20.diameterMm,
     depthMm: ceiling_audio_default.DC20.diameterMm,
     heightMm: ceiling_audio_default.DC20.heightMm
   } };
-  for (const product of [irqk_60c_default, ceiling_audio_default.M100, dc20, ...cameraProducts, s210, s350, cv810Gen2, sl100, ndp200_default, lcs810_gen2_default, ndp600_default, cpl50_default, ps610_default, ebs630_default]) models.set(product.modelId, product);
+  for (const product of [irqk_60c_default, ceiling_audio_default.M100, dc20, ...cameraProducts, s210, s350, cv810Gen2, sl100_default, ndp200_default, lcs810_gen2_default, ndp600_default, cpl50_default, ps610_default, ebs630_default, wp55_default, pd300_default]) models.set(product.modelId, product);
   function getDeviceModel(modelId) {
     return models.get(modelId);
   }
@@ -3409,6 +3635,31 @@
     return validateProject(JSON.parse(text));
   }
 
+  // src/domain/stage-placement.js
+  var STAGE_HEIGHT = 0.08;
+  var PLAN_STAGE_DEPTH = 2.2;
+  var stageDepth = (roomDepth) => Math.min(1.8, roomDepth * 0.2);
+  function standardStage(roomDepth) {
+    return { depth: Math.min(2.1, roomDepth * 0.22), center: Math.min(1.08, roomDepth * 0.12) };
+  }
+  function stagePlacement(width3, depth2, stageWidth, footprint, floorStartZ = 0) {
+    const preferredX = Math.max(1.1, width3 * 0.32);
+    const platformDepth = stageDepth(depth2);
+    const standard = standardStage(depth2);
+    const front = Math.max(0, standard.center - standard.depth / 2);
+    const back = Math.min(platformDepth, standard.center + standard.depth / 2);
+    if (stageWidth >= footprint.width && back - front >= footprint.depth) {
+      const travel = (stageWidth - footprint.width) / 2;
+      return {
+        x: Math.max(width3 / 2 - travel, Math.min(preferredX, width3 / 2 + travel)),
+        y: STAGE_HEIGHT,
+        z: Math.max(front + footprint.depth / 2, Math.min(1.2, back - footprint.depth / 2))
+      };
+    }
+    const stageEnd = Math.max(floorStartZ, platformDepth, standard.center + standard.depth / 2);
+    return { x: preferredX, y: 0, z: stageEnd + footprint.depth / 2 + 0.03 };
+  }
+
   // ../shared-planning/catalog/devices/ndp600.js
   function ndp600Size() {
     const { widthMm, heightMm, depthMm } = ndp600_default.dimensions;
@@ -3423,49 +3674,9 @@
     NDP600: ndp600Size()
   };
 
-  // src/domain/stage-placement.js
-  var STAGE_HEIGHT = 0.08;
-  var PLAN_STAGE_DEPTH = 2.2;
-  var stageDepth = (roomDepth) => Math.min(1.8, roomDepth * 0.2);
-  function standardStage(roomDepth) {
-    return { depth: Math.min(2.1, roomDepth * 0.22), center: Math.min(1.08, roomDepth * 0.12) };
-  }
-  function stagePlacement(width2, depth, stageWidth, footprint, floorStartZ = 0) {
-    const preferredX = Math.max(1.1, width2 * 0.32);
-    const platformDepth = stageDepth(depth);
-    const standard = standardStage(depth);
-    const front = Math.max(0, standard.center - standard.depth / 2);
-    const back = Math.min(platformDepth, standard.center + standard.depth / 2);
-    if (stageWidth >= footprint.width && back - front >= footprint.depth) {
-      const travel = (stageWidth - footprint.width) / 2;
-      return {
-        x: Math.max(width2 / 2 - travel, Math.min(preferredX, width2 / 2 + travel)),
-        y: STAGE_HEIGHT,
-        z: Math.max(front + footprint.depth / 2, Math.min(1.2, back - footprint.depth / 2))
-      };
-    }
-    const stageEnd = Math.max(floorStartZ, platformDepth, standard.center + standard.depth / 2);
-    return { x: preferredX, y: 0, z: stageEnd + footprint.depth / 2 + 0.03 };
-  }
-
-  // three-demo/src/has10-layout.js
-  var HAS10 = Object.freeze({
-    width: 1.3,
-    depth: 0.73375,
-    topDepth: 0.69,
-    workDepth: 0.4882,
-    workHeight: 0.716,
-    guardWidth: 1.275,
-    guardHeight: 0.846
-  });
-  function has10Placement(width2, depth, stageWidth = width2) {
-    const { x, y: supportHeight, z } = stagePlacement(width2, depth, stageWidth, HAS10);
-    return { x, depth: z, supportHeight, height: supportHeight + HAS10.workHeight + FIDELITY_DIMENSIONS.NDP600[1] };
-  }
-
   // src/domain/ndp200-placement.js
-  function ndp200Placement(width2, depth, stageWidth = width2) {
-    return stagePlacement(width2, depth, stageWidth, ndp200DimensionsM(), PLAN_STAGE_DEPTH);
+  function ndp200Placement(width3, depth2, stageWidth = width3) {
+    return stagePlacement(width3, depth2, stageWidth, ndp200DimensionsM(), PLAN_STAGE_DEPTH);
   }
   function ndp200Pose(room, options, d90) {
     const open = tieredRoom(room);
@@ -3477,22 +3688,25 @@
   var PRESETS = Object.freeze(["standard", "large", "lecture", "ultra"]);
   var DEFAULT_CAMERA_PLAN = Object.freeze({ teacher: "CV870", student: "CV870", studentQty: 1 });
   var colors = { s210: "#1ca78d", teacher: "#e87836", student: "#288fda", station: "#5576c7", ndp: "#b9783c", ifp: "#488cbe", display: "#6e7cda", speaker: "#75879b" };
-  function podiumDevice(model, room, displayPlan, options, d90) {
+  function podiumDevice(model, room, displayPlan, options, d90, standId) {
     const stageWidth = displayPlan ? displayPlan.stageMm / 1e3 : room.width;
     const device = { id: model.toLowerCase(), kind: "ndp", name: model, model, direction: "front", color: colors.ndp, mount: "floor" };
     if (model === "NDP200") {
-      const { x, y, z } = ndp200Placement(room.width, room.depth, stageWidth);
-      return { ...device, x, depth: z, height: y, supportHeight: y, podium: ndp200Pose(room, options, d90) };
+      const { x: x2, y, z: z2 } = ndp200Placement(room.width, room.depth, stageWidth);
+      return { ...device, x: x2, depth: z2, height: y, supportHeight: y, podium: ndp200Pose(room, options, d90) };
     }
-    const desk = has10Placement(room.width, room.depth, stageWidth);
+    const stand = resolveTeachingStand(model, standId, "classroom");
+    const footprint = stand || { width: sl100PlanningSize.widthMm / 1e3, depth: sl100PlanningSize.depthMm / 1e3 };
+    const { x, y: supportHeight, z } = stagePlacement(room.width, room.depth, stageWidth, footprint);
+    const height3 = model === "NDP600" ? supportHeight + stand.workHeight + FIDELITY_DIMENSIONS.NDP600[1] : supportHeight;
     return {
       ...device,
-      x: desk.x,
-      depth: desk.depth,
-      supportHeight: desk.supportHeight,
+      x,
+      depth: z,
+      supportHeight,
+      height: height3,
       podium: options,
-      height: model === "NDP600" ? desk.height : desk.supportHeight,
-      name: model === "NDP600" ? "NDP600 \xB7 HAS10" : model
+      ...stand && { standId: stand.id, name: model + " \xB7 " + stand.label }
     };
   }
   function addScheduler(devices, room, namedHall) {
@@ -3514,15 +3728,15 @@
     const error = validatePlanSnapshot(snapshot, options);
     if (error) return { error };
     const { room, layout, cameraPlan, visibility, displaySize } = snapshot;
-    const { width: width2, depth } = room;
+    const { width: width3, depth: depth2 } = room;
     const devices = [];
-    const add = (id, kind, source, x, z, height2, direction, extra = {}) => devices.push({
+    const add = (id, kind, source, x, z, height3, direction, extra = {}) => devices.push({
       id,
       kind,
       name: id,
       x,
       depth: z,
-      height: height2,
+      height: height3,
       direction,
       color: colors[kind],
       planX: source.x,
@@ -3562,20 +3776,20 @@
     }
     addScheduler(devices, room, snapshot.preset === "lecture" || snapshot.namedHall === true);
     const panel = layout.largeScreen;
-    if (snapshot.qnexModel === "NDP200" || snapshot.audioConfig?.pickupMode && ["NDP600", "SL100"].includes(snapshot.qnexModel)) {
-      const device = podiumDevice(snapshot.qnexModel, room, snapshot.displayPlan, snapshot.podium, snapshot.audioConfig?.d90);
+    if (["NDP200", "NDP600", "NMP311"].includes(snapshot.qnexModel) || snapshot.qnexModel === "SL100" && snapshot.audioConfig?.pickupMode) {
+      const device = podiumDevice(snapshot.qnexModel, room, snapshot.displayPlan, snapshot.podium, snapshot.audioConfig?.d90, snapshot.standId);
       devices.push({ ...device, planX: device.x, planDepth: device.depth });
     }
     const stationX = visibility.ifp ? Math.max(0.5, Math.min(layout.hub.x, panel.x - panel.width / 2 - 0.55)) : layout.hub.x;
     add("lcs-station", "station", layout.hub, stationX, 0, 1.5, "rear", { name: snapshot.hubName, mount: "front-wall" });
-    if (visibility.ifp && snapshot.preset === caseId) for (const { part, x, z, elevation } of projectionPositions(width2, room.height)) {
+    if (visibility.ifp && snapshot.preset === caseId) for (const { part, x, z, elevation } of projectionPositions(width3, room.height)) {
       add("projection-" + part, "ifp", { x, y: z }, x, z, elevation, "rear", { projection: part, name: part, mount: part === "screen" ? "front-wall" : "ceiling" });
     }
     if (visibility.ifp && snapshot.preset !== caseId) add("ifp-1", "ifp", panel, panel.x, 0, 1.65, "rear", {
       name: snapshot.lang === "zh" ? "\u4E3B\u5C4F / IFP" : "Main Screen / IFP",
       mount: "front-wall",
       size: panel.width * Math.sqrt(337) / (0.0254 * 16),
-      panel: legacyDisplays(width2, panel, true, [], displaySize).screens[0]
+      panel: legacyDisplays(width3, panel, true, [], displaySize).screens[0]
     });
     if (visibility.display) layout.displays.forEach((display, i) => {
       if (display.mount === "ceiling") {
@@ -3592,7 +3806,7 @@
         return;
       }
       const left = String(display.id).startsWith("L");
-      add(`display-${i + 1}`, "display", display, left ? 0 : width2, display.y, 2.1, "rear", {
+      add(`display-${i + 1}`, "display", display, left ? 0 : width3, display.y, 2.1, "rear", {
         name: `${snapshot.displayName} ${display.id} \xB7 ${displaySize}"`,
         size: Number(displaySize),
         mount: "side-wall",
@@ -3602,23 +3816,24 @@
     });
     if (visibility.speaker) layout.speakers.forEach((speaker, i) => {
       const mount = speakerMount(room, speaker, i, layout.speakers.length);
-      const model = speaker.model || snapshot.audioConfig?.speakerModel || "PS610";
+      const specified = speaker.model || snapshot.audioConfig?.speakerModel || ps610_default.label;
+      const model = isPS610Model(specified) ? ps610_default.label : specified;
       add(`${model.toLowerCase()}-${i + 1}`, "speaker", speaker, mount.x, mount.depth, mount.height ?? 2.5, mount.direction, {
         model,
         name: `${model} ${i + 1}`,
         mount: mount.mount
       });
     });
-    const warnings = devices.some((device) => device.maxDistance && (device.kind === "teacher" ? device.depth : depth - device.depth) > device.maxDistance) ? ["cameraRange"] : [];
-    if (snapshot.audioConfig?.pickupMode !== "wireless") warnings.push(...microphoneWarnings(layout.s210s, width2, depth));
+    const warnings = devices.some((device) => device.maxDistance && (device.kind === "teacher" ? device.depth : depth2 - device.depth) > device.maxDistance) ? ["cameraRange"] : [];
+    if (snapshot.audioConfig?.pickupMode !== "wireless") warnings.push(...microphoneWarnings(layout.s210s, width3, depth2));
     return {
       room: { ...room, ...snapshot.furnitureStyle && { furnitureStyle: snapshot.furnitureStyle } },
       devices,
       plan: layout,
       warnings,
       audioPlan: evaluateAudioPlan({
-        width: width2,
-        depth,
+        width: width3,
+        depth: depth2,
         height: room.height,
         furnitureStyle: snapshot.furnitureStyle,
         speakers: devices.filter((d) => d.kind === "speaker"),
@@ -3628,25 +3843,32 @@
         audioConfig: snapshot.audioConfig
       }),
       recommendation: getLongRoomRecommendation(
-        depth,
-        width2,
-        width2 * depth,
+        depth2,
+        width3,
+        width3 * depth2,
         { longReasonFar: "", longReasonMid: "", longReasonNear: "" }
       )
     };
   }
-  function microphoneWarnings(mics, width2, depth) {
+  function microphoneWarnings(mics, width3, depth2) {
     if (!mics.length) return [];
-    const coverage = calculateS210Coverage(mics, width2, depth);
+    const coverage = calculateS210Coverage(mics, width3, depth2);
     const target = mics.length <= 2 ? [80, 95] : [75, 85];
     return coverage.best < target[0] || coverage.limit < target[1] ? ["pickupUnmet"] : [];
+  }
+
+  // three-demo/src/has10-layout.js
+  var HAS10 = resolveTeachingStand("NDP600", "has10", "classroom");
+  function has10Placement(width3, depth2, stageWidth = width3) {
+    const { x, y: supportHeight, z } = stagePlacement(width3, depth2, stageWidth, HAS10);
+    return { x, depth: z, supportHeight, height: supportHeight + HAS10.workHeight + FIDELITY_DIMENSIONS.NDP600[1] };
   }
 
   // src/domain/standard-wiring.js
   var standardWiringId = "lcs-classroom-10x8";
   function wireStandardClassroom(project) {
-    const snapshot = project.source.snapshot, { width: width2, depth, height: height2 } = snapshot.room;
-    if (!(width2 === 8 && depth === 10 || width2 === 10 && depth === 8) || snapshot.qnexModel !== "NDP600") return;
+    const snapshot = project.source.snapshot, { width: width3, depth: depth2, height: height3 } = snapshot.room;
+    if (!(width3 === 8 && depth2 === 10 || width3 === 10 && depth2 === 8) || snapshot.qnexModel !== "NDP600") return;
     const { devices, physicalConnections, cableRoutes } = project;
     const roomId2 = project.rooms[0].roomId, flags = snapshot.visibility;
     const station = devices.find((d) => d.modelId === "qnex.lcs810-gen2");
@@ -3677,9 +3899,9 @@
       cable(front, "HDMI OUT", station, "HDMI IN 1", "hdmi");
     }
     const audio = evaluateAudioPlan({
-      width: width2,
-      depth,
-      height: height2,
+      width: width3,
+      depth: depth2,
+      height: height3,
       qnexModel: snapshot.qnexModel,
       s210Count: microphones.length,
       speakerCount: speakers.length,
@@ -3705,6 +3927,7 @@
   var collectionForRole = { student: "studentCams", s210: "s210s", speaker: "speakers", display: "displays" };
   var fixedModels = { station: "qnex.lcs810-gen2", s210: "qnex.s210", ifp: "lcs.ifp", display: "lcs.display" };
   function modelIdOf(device) {
+    if (device.kind === "speaker" && isPS610Model(device.model)) return ps610_default.modelId;
     const id = device.projection ? "lcs." + device.projection : fixedModels[device.kind] || "qnex." + device.model.toLowerCase();
     if (!getDeviceModel(id)) throw new Error("Unknown LCS device model: " + id);
     return id;
@@ -3725,9 +3948,9 @@
     if (!snapshot.visibility.ifp) scene.devices.find((d) => d.kind === "station").x = snapshot.layout.hub.x;
     return scene.devices;
   }
-  function importInstances(snapshot) {
+  function importInstances(snapshot, legacyController = false) {
     const ordinals = /* @__PURE__ */ new Map(), used = /* @__PURE__ */ new Set();
-    const devices = installationScene(snapshot).map((device) => {
+    const devices = installationScene(snapshot).filter((device) => device.kind !== "ndp" || device.model !== "NMP311" && !legacyController).map((device) => {
       const role = device.kind;
       const index = ordinals.get(role) || 0;
       ordinals.set(role, index + 1);
@@ -3816,7 +4039,8 @@
         screens: snapshot.displayPlan.screens.map((screen) => restoreProjectScreen(screen, panelById.get(screen.id)))
       };
     }
-    const originals = importInstances(snapshot);
+    const legacyController = snapshot.qnexModel === "NDP600" && !snapshot.standId && !snapshot.audioConfig?.pickupMode && project.devices.some((device) => device.role === "controller" && device.modelId === "qnex.ndp600" && device.legacyId === "system-controller");
+    const originals = importInstances(snapshot, legacyController);
     const originalById = new Map(originals.map((device) => [device.instanceId, device]));
     const originalByRole = new Map(originals.map((device) => [device.role + ":" + device.legacyId, device]));
     const edits = /* @__PURE__ */ new Map();
@@ -3830,8 +4054,13 @@
       const binding = old.role + ":" + old.legacyId;
       if (edits.has(binding)) throw new Error("Duplicate LCS scene binding: " + binding);
       if (device.scale !== void 0 && device.scale !== 1) throw new Error("LCS uses the catalogue dimensions at 1:1 scale");
-      const p = device.positionM;
+      let p = device.positionM;
       if (p && !old.positionM && device.placementSource !== "site") throw new Error("No LCS scene model for " + device.modelId);
+      if (p && old.positionM && device.modelId === "qnex.ndp600" && !snapshot.standId && device.placementSource === "legacy-rule") {
+        const legacy = has10Placement(snapshot.room.width, snapshot.room.depth, room.stageWidthM);
+        const previous = { x: legacy.x, y: legacy.height, z: legacy.depth };
+        p = Object.fromEntries(Object.entries(p).map(([axis, value]) => [axis, Math.abs(value - previous[axis]) < 1e-8 ? old.positionM[axis] : value]));
+      }
       const changed = p && old.positionM && ["x", "y", "z"].some((axis) => p[axis] !== old.positionM[axis]);
       edits.set(binding, {
         modelId: old.modelId,
@@ -3844,6 +4073,7 @@
     for (const old of originals) {
       if (!edits.has(old.role + ":" + old.legacyId)) edits.set(old.role + ":" + old.legacyId, { modelId: old.modelId, removed: true });
     }
+    if (legacyController) edits.set("ndp:ndp600", edits.get("controller:system-controller"));
     return { snapshot, edits, project };
   }
   function readLcsProjectFile(text, projectId, { bom = false } = {}) {
@@ -3864,7 +4094,8 @@
   // src/domain/quotation.js
   function quotationForPlan(v) {
     const { line } = window.Quotation;
-    const lines = [...window.Quotation.qnexLines(v.qnexModel), line("LCS810 GEN2", 1, "K3200N1-D15 recording host for lecture capture and USB hybrid learning. Audio-processing and interaction modules are optional; confirm ordered options.")];
+    const stand = resolveTeachingStand(v.qnexModel, v.standId, "classroom");
+    const lines = [...window.Quotation.qnexLines(v.qnexModel, stand), line("LCS810 GEN2", 1, "K3200N1-D15 recording host for lecture capture and USB hybrid learning. Audio-processing and interaction modules are optional; confirm ordered options.")];
     if (v.scheduler) lines.push(line("CPL50", 1, "Room Scheduler mounted outside the main entrance."));
     v.cameraBomLines.forEach((l) => lines.push(line(l.model.label, l.quantity, `${l.role === v.longDistanceCopy.teacher ? "Teacher" : "Student"} camera for lecture recording; confirm GEN2 protocol, tracking and power compatibility.`)));
     if (v.audioPlan.d90) lines.push(line("D90", 1, "Dual-channel wireless system for teacher and student speech."));
@@ -4229,6 +4460,8 @@
     const {
       qnexModel,
       setQnexModel,
+      standId,
+      setStandId,
       furnitureStyle,
       setFurnitureStyle,
       quote,
@@ -4393,7 +4626,10 @@
             e.target.value = "";
             openProject(file);
           } })), /* @__PURE__ */ React.createElement("button", { type: "button", disabled: Boolean(screenError), onClick: handleExportPNG }, t.exportPng)), /* @__PURE__ */ React.createElement("div", { className: "lcs-project-nav" }, /* @__PURE__ */ React.createElement("a", { className: "lcs-home-button", href: new URLSearchParams(location.search).get("home") || "../../index.html" }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2190 "), window.Quotation.words(lang)[3]))),
-          equipment: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "lcs-options-grid" }, !RoomScheduler.isTiered(roomWidth, roomLength) && /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, FurnitureCatalog.pickerLabels[lang] || FurnitureCatalog.pickerLabels.en, /* @__PURE__ */ React.createElement("select", { id: "furniture-style", value: furnitureStyle, onChange: (e) => setFurnitureStyle(e.target.value), className: `${th.inputBg} ${th.inputText} p-1 rounded border` }, [FurnitureCatalog.standard, FurnitureCatalog.smart].map((style) => /* @__PURE__ */ React.createElement("option", { key: style.id, value: style.id }, style.label[lang] || style.label.en)))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, "Q-NEX ", lang === "zh" ? "\u7CFB\u7EDF" : "System", /* @__PURE__ */ React.createElement("select", { id: "qnex-model", value: qnexModel, onChange: (e) => setQnexModel(e.target.value), className: `${th.inputBg} ${th.inputText} p-1 rounded border` }, [.../* @__PURE__ */ new Set([...window.Quotation.qnexModels, "NDP200"])].map((model) => /* @__PURE__ */ React.createElement("option", { key: model, value: model }, model)))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.cameraPackage, /* @__PURE__ */ React.createElement("select", { value: cameraPackage, onChange: (e) => handleCameraPackageChange(e.target.value), className: `${th.inputBg} ${th.inputText} ${th.inputBorder} p-1 rounded border` }, /* @__PURE__ */ React.createElement("option", { value: "CV870" }, t.cv870Package), /* @__PURE__ */ React.createElement("option", { value: "CV210" }, t.cv210Package))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.s210Count, /* @__PURE__ */ React.createElement("select", { id: "s210-count", disabled: stageOnly, value: s210s.length, onChange: (e) => handleS210CountChange(e.target.value), className: `${th.inputBg} ${th.inputText} ${th.inputBorder} p-1 rounded border` }, Array.from({ length: S210_MAX_COUNT + 1 }, (_, n) => n).map((n) => /* @__PURE__ */ React.createElement("option", { key: n, value: n }, n)))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.hubRename, /* @__PURE__ */ React.createElement("input", { type: "text", value: hubName, onChange: (e) => setHubName(e.target.value), className: `${th.inputBg} ${th.inputText} ${th.inputBorder} p-1 rounded w-20 border` }))), cameraPackage === "CV210" && /* @__PURE__ */ React.createElement("p", { className: "mt-2 text-[9px] font-bold text-amber-500" }, t.cv210PackageNote), longRoomEnabled && /* @__PURE__ */ React.createElement(
+          equipment: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "lcs-options-grid" }, !RoomScheduler.isTiered(roomWidth, roomLength) && /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, FurnitureCatalog.pickerLabels[lang] || FurnitureCatalog.pickerLabels.en, /* @__PURE__ */ React.createElement("select", { id: "furniture-style", value: furnitureStyle, onChange: (e) => setFurnitureStyle(e.target.value), className: `${th.inputBg} ${th.inputText} p-1 rounded border` }, [FurnitureCatalog.standard, FurnitureCatalog.smart].map((style) => /* @__PURE__ */ React.createElement("option", { key: style.id, value: style.id }, style.label[lang] || style.label.en)))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, "Q-NEX ", lang === "zh" ? "\u7CFB\u7EDF" : "System", /* @__PURE__ */ React.createElement("select", { id: "qnex-model", value: qnexModel, onChange: (e) => {
+            setQnexModel(e.target.value);
+            setStandId(void 0);
+          }, className: `${th.inputBg} ${th.inputText} p-1 rounded border` }, [.../* @__PURE__ */ new Set([...window.Quotation.qnexModels, "NDP200"])].map((model) => /* @__PURE__ */ React.createElement("option", { key: model, value: model }, model)))), resolveTeachingStand(qnexModel, standId, "classroom") && /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, lang === "zh" ? "\u914D\u5957\u8BB2\u684C" : "Teaching desk", /* @__PURE__ */ React.createElement("select", { id: "teaching-stand", value: resolveTeachingStand(qnexModel, standId, "classroom").id, onChange: (e) => setStandId(e.target.value), className: `${th.inputBg} ${th.inputText} p-1 rounded border` }, Object.values(teachingStands).map((stand) => /* @__PURE__ */ React.createElement("option", { key: stand.id, value: stand.id }, lang === "zh" ? stand.labelZh || stand.label : stand.label)))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.cameraPackage, /* @__PURE__ */ React.createElement("select", { value: cameraPackage, onChange: (e) => handleCameraPackageChange(e.target.value), className: `${th.inputBg} ${th.inputText} ${th.inputBorder} p-1 rounded border` }, /* @__PURE__ */ React.createElement("option", { value: "CV870" }, t.cv870Package), /* @__PURE__ */ React.createElement("option", { value: "CV210" }, t.cv210Package))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.s210Count, /* @__PURE__ */ React.createElement("select", { id: "s210-count", disabled: stageOnly, value: s210s.length, onChange: (e) => handleS210CountChange(e.target.value), className: `${th.inputBg} ${th.inputText} ${th.inputBorder} p-1 rounded border` }, Array.from({ length: S210_MAX_COUNT + 1 }, (_, n) => n).map((n) => /* @__PURE__ */ React.createElement("option", { key: n, value: n }, n)))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.hubRename, /* @__PURE__ */ React.createElement("input", { type: "text", value: hubName, onChange: (e) => setHubName(e.target.value), className: `${th.inputBg} ${th.inputText} ${th.inputBorder} p-1 rounded w-20 border` }))), cameraPackage === "CV210" && /* @__PURE__ */ React.createElement("p", { className: "mt-2 text-[9px] font-bold text-amber-500" }, t.cv210PackageNote), longRoomEnabled && /* @__PURE__ */ React.createElement(
             "button",
             {
               onClick: () => setIsLongDistancePanelOpen(true),
@@ -4573,6 +4809,7 @@
       getRulerTicks,
       getWidthTicks,
       qnexModel,
+      standId,
       handleDeleteS210,
       handleToggleS210Facing,
       hub,
@@ -4628,12 +4865,16 @@
     const hasClassroom = roomWidth >= 4 && roomWidth <= 30 && roomLength >= 5 && roomLength <= 50 && !tieredRoom({ width: roomWidth, depth: roomLength });
     const deskPositions = hasClassroom ? furniturePositions({ width: roomWidth, depth: roomLength }, desk.rearExtent) : [];
     const stationSize = DeviceFootprints.station;
+    const speakerWidth = ps610_default.dimensions.widthMm * scale / 1e3;
+    const speakerDepth = ps610_default.dimensions.depthMm * scale / 1e3;
     const defaultPanel = DisplayAssets.models["qa1400-pro/86"];
     const auxiliaryPanel2 = DisplayAssets.models["auxiliary-tv/" + displaySize];
     const primaryWidth = preset === "hall26x15" ? largeScreen.width : defaultPanel.widthMm / 1e3;
     const primaryDepth = preset === "hall26x15" ? 0.36 : defaultPanel.depthMm / 1e3;
     const ndp200 = qnexModel === "NDP200";
-    const podiumPosition = ndp200 && ndp200Placement(roomWidth, roomLength, stageWidth);
+    const stand = resolveTeachingStand(qnexModel, standId, "classroom");
+    const standFootprint = stand || { width: sl100PlanningSize.widthMm / 1e3, depth: sl100PlanningSize.depthMm / 1e3 };
+    const podiumPosition = ndp200 ? ndp200Placement(roomWidth, roomLength, stageWidth) : stagePlacement(roomWidth, roomLength, stageWidth, standFootprint);
     const podiumParts = ndp200 && ndp200Footprints(ndp200Pose({ width: roomWidth, depth: roomLength }, void 0, audioConfig.d90));
     return /* @__PURE__ */ React.createElement(
       "div",
@@ -4669,7 +4910,7 @@
             rx: "2",
             fill: desk.topColor
           }
-        ))), displayPlan && DisplayFit.doorSpans(roomLength).map(([a, b]) => /* @__PURE__ */ React.createElement("path", { key: a, d: `M ${tx(roomWidth)} ${ty(a / 1e3)} v ${(b - a) * scale / 1e3}`, stroke: "#f39950", strokeWidth: "4" })), /* @__PURE__ */ React.createElement("rect", { x: tx((roomWidth - stageWidth) / 2), y: ty(0), width: stageWidth * scale, height: PLAN_STAGE_DEPTH * scale, fill: th.stageFill, stroke: th.pillarStroke, strokeWidth: "1" }), /* @__PURE__ */ React.createElement("text", { x: tx(roomWidth / 2), y: ty(1.1), textAnchor: "middle", fill: themeKey === "light" ? "#475569" : "#94a3b8", className: "text-sm font-bold opacity-60", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, t.stage), !ndp200 && /* @__PURE__ */ React.createElement("g", { transform: `translate(${tx(roomWidth * 0.25)}, ${ty(1.6)})` }, /* @__PURE__ */ React.createElement("rect", { x: -0.4 * scale, y: -0.2 * scale, width: 0.8 * scale, height: 0.4 * scale, fill: "transparent", stroke: th.pillarStroke, strokeWidth: "2" }), /* @__PURE__ */ React.createElement("line", { x1: "0", y1: -0.2 * scale, x2: "0", y2: -0.4 * scale, stroke: th.pillarStroke, strokeWidth: "2" })), /* @__PURE__ */ React.createElement("text", { x: tx(roomWidth / 2), y: ty(roomLength / 2 + 2), textAnchor: "middle", fill: themeKey === "light" ? "#cbd5e1" : "#1e293b", className: "text-2xl font-black opacity-20 uppercase", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, t.audience), showSpeakers && audioPlan.ceiling && /* @__PURE__ */ React.createElement("g", { clipPath: "url(#room-clip)", pointerEvents: "none" }, bands.map((band, i) => /* @__PURE__ */ React.createElement("g", { key: i, clipPath: "url(#speaker-band-" + i + ")" }, speakers.map((p) => /* @__PURE__ */ React.createElement("circle", { key: p.id, cx: tx(p.x), cy: ty(p.y), r: ceilingRadius(roomHeight, band.top) * scale, fill: "#44adaa", fillOpacity: ".035", stroke: "#44adaa", strokeOpacity: ".45", strokeDasharray: "4 3" }))))), showS210 && s210s.map((mic2) => /* @__PURE__ */ React.createElement("g", { key: `s210-range-${mic2.id}`, clipPath: "url(#room-clip)" }, /* @__PURE__ */ React.createElement(
+        ))), displayPlan && DisplayFit.doorSpans(roomLength).map(([a, b]) => /* @__PURE__ */ React.createElement("path", { key: a, d: `M ${tx(roomWidth)} ${ty(a / 1e3)} v ${(b - a) * scale / 1e3}`, stroke: "#f39950", strokeWidth: "4" })), /* @__PURE__ */ React.createElement("rect", { x: tx((roomWidth - stageWidth) / 2), y: ty(0), width: stageWidth * scale, height: PLAN_STAGE_DEPTH * scale, fill: th.stageFill, stroke: th.pillarStroke, strokeWidth: "1" }), /* @__PURE__ */ React.createElement("text", { x: tx(roomWidth / 2), y: ty(1.1), textAnchor: "middle", fill: themeKey === "light" ? "#475569" : "#94a3b8", className: "text-sm font-bold opacity-60", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, t.stage), /* @__PURE__ */ React.createElement("text", { x: tx(roomWidth / 2), y: ty(roomLength / 2 + 2), textAnchor: "middle", fill: themeKey === "light" ? "#cbd5e1" : "#1e293b", className: "text-2xl font-black opacity-20 uppercase", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, t.audience), showSpeakers && audioPlan.ceiling && /* @__PURE__ */ React.createElement("g", { clipPath: "url(#room-clip)", pointerEvents: "none" }, bands.map((band, i) => /* @__PURE__ */ React.createElement("g", { key: i, clipPath: "url(#speaker-band-" + i + ")" }, speakers.map((p) => /* @__PURE__ */ React.createElement("circle", { key: p.id, cx: tx(p.x), cy: ty(p.y), r: ceilingRadius(roomHeight, band.top) * scale, fill: "#44adaa", fillOpacity: ".035", stroke: "#44adaa", strokeOpacity: ".45", strokeDasharray: "4 3" }))))), showS210 && s210s.map((mic2) => /* @__PURE__ */ React.createElement("g", { key: `s210-range-${mic2.id}`, clipPath: "url(#room-clip)" }, /* @__PURE__ */ React.createElement(
           "path",
           {
             d: getCardioidPath2(mic2.x, mic2.y, s210LimitRange2, mic2.facing),
@@ -4800,21 +5041,49 @@
             stroke: "none",
             rx: "2"
           }
-        ), /* @__PURE__ */ React.createElement("text", { y: "-10", textAnchor: "middle", fill: "#38bdf8", className: "font-black text-[9px]", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, preset === "hall26x15" ? lang === "zh" ? "200\u2033 \u7535\u52A8\u5E55\u5E03" : "200\u2033 motorized screen" : "QA1400 Pro 86\u2033 IFP")), !displayPlan && showDisplays && displays.map((disp) => /* @__PURE__ */ React.createElement("g", { key: `disp-${disp.id}`, className: "draggable", onMouseDown: () => !disp.mount && setIsDragging(`disp-${disp.id}`), transform: `translate(${tx(disp.x)}, ${ty(disp.y)})` }, /* @__PURE__ */ React.createElement("rect", { x: -auxiliaryPanel2.widthMm * scale / 2e3, y: -auxiliaryPanel2.depthMm * scale / 2e3, width: auxiliaryPanel2.widthMm * scale / 1e3, height: auxiliaryPanel2.depthMm * scale / 1e3, fill: "#3b82f6", stroke: "#1d4ed8", strokeWidth: "1", rx: "2" }), /* @__PURE__ */ React.createElement("text", { y: "-8", textAnchor: "middle", fill: "#2563eb", className: "font-black text-[9px]", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, displayName, " (", displaySize, '")'))), showSpeakers && audioPlan.ceiling?.missed.map((s) => /* @__PURE__ */ React.createElement("circle", { key: s.row + "-" + s.column, cx: tx(s.x), cy: ty(s.y), r: "4", fill: "#d74733" })), showSpeakers && speakers.map((spk) => /* @__PURE__ */ React.createElement("g", { key: `spk-${spk.id}`, className: "draggable", onMouseDown: () => !spk.mount && setIsDragging(`spk-${spk.id}`), transform: `translate(${tx(spk.x)}, ${ty(spk.y)})` }, spk.model === "EBS-630" ? /* @__PURE__ */ React.createElement("circle", { r: 0.23 * scale, fill: "#fafafa", stroke: "#657a80" }) : /* @__PURE__ */ React.createElement("rect", { x: -0.4 * scale, y: -0.4 * scale, width: 0.8 * scale, height: 0.8 * scale, fill: "#1e293b", stroke: "#64748b", strokeWidth: "2", rx: "2" }), /* @__PURE__ */ React.createElement("circle", { cx: "0", cy: "0", r: "4", fill: "#94a3b8" }), /* @__PURE__ */ React.createElement("text", { y: "18", textAnchor: "middle", fill: themeKey === "light" ? "#475569" : "#94a3b8", className: "text-[8px] font-bold", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, audioConfig.speakerModel, " ", spk.id + 1))), ndp200 ? /* @__PURE__ */ React.createElement("g", { "data-device": "ndp200", transform: `translate(${tx(podiumPosition.x)}, ${ty(podiumPosition.z)})`, pointerEvents: "none" }, /* @__PURE__ */ React.createElement("title", null, "Q-NEX NDP200"), podiumParts.map(({ part, x, z, width: width2, depth }) => /* @__PURE__ */ React.createElement(
+        ), /* @__PURE__ */ React.createElement("text", { y: "-10", textAnchor: "middle", fill: "#38bdf8", className: "font-black text-[9px]", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, preset === "hall26x15" ? lang === "zh" ? "200\u2033 \u7535\u52A8\u5E55\u5E03" : "200\u2033 motorized screen" : "QA1400 Pro 86\u2033 IFP")), !displayPlan && showDisplays && displays.map((disp) => /* @__PURE__ */ React.createElement("g", { key: `disp-${disp.id}`, className: "draggable", onMouseDown: () => !disp.mount && setIsDragging(`disp-${disp.id}`), transform: `translate(${tx(disp.x)}, ${ty(disp.y)})` }, /* @__PURE__ */ React.createElement("rect", { x: -auxiliaryPanel2.widthMm * scale / 2e3, y: -auxiliaryPanel2.depthMm * scale / 2e3, width: auxiliaryPanel2.widthMm * scale / 1e3, height: auxiliaryPanel2.depthMm * scale / 1e3, fill: "#3b82f6", stroke: "#1d4ed8", strokeWidth: "1", rx: "2" }), /* @__PURE__ */ React.createElement("text", { y: "-8", textAnchor: "middle", fill: "#2563eb", className: "font-black text-[9px]", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, displayName, " (", displaySize, '")'))), showSpeakers && audioPlan.ceiling?.missed.map((s) => /* @__PURE__ */ React.createElement("circle", { key: s.row + "-" + s.column, cx: tx(s.x), cy: ty(s.y), r: "4", fill: "#d74733" })), showSpeakers && speakers.map((spk, index) => {
+          const model = spk.model ?? audioConfig.speakerModel ?? ps610_default.label;
+          const mount = speakerMount({ width: roomWidth, depth: roomLength }, spk, index, speakers.length);
+          const angle = { rear: 0, front: 180, right: -90, left: 90 }[mount.direction] || 0;
+          return /* @__PURE__ */ React.createElement("g", { key: `spk-${spk.id}`, className: "draggable", onMouseDown: () => !spk.mount && setIsDragging(`spk-${spk.id}`), transform: `translate(${tx(spk.x)}, ${ty(spk.y)})` }, model === "EBS-630" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("circle", { r: 0.23 * scale, fill: "#fafafa", stroke: "#657a80" }), /* @__PURE__ */ React.createElement("circle", { cx: "0", cy: "0", r: "4", fill: "#94a3b8" })) : isPS610Model(model) && /* @__PURE__ */ React.createElement("g", { transform: `rotate(${angle})` }, /* @__PURE__ */ React.createElement("rect", { x: -0.4 * scale, y: -0.4 * scale, width: 0.8 * scale, height: 0.8 * scale, fill: "transparent" }), /* @__PURE__ */ React.createElement(
+            "rect",
+            {
+              "data-model-id": ps610_default.modelId,
+              x: -speakerWidth / 2,
+              y: -speakerDepth / 2,
+              width: speakerWidth,
+              height: speakerDepth,
+              fill: ps610_default.defaultColor,
+              stroke: ps610_default.defaultColor,
+              strokeWidth: ".9",
+              rx: "1"
+            }
+          )), /* @__PURE__ */ React.createElement("text", { y: "18", textAnchor: "middle", fill: themeKey === "light" ? "#475569" : "#94a3b8", className: "text-[8px] font-bold", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, model, " ", spk.id + 1));
+        }), ndp200 ? /* @__PURE__ */ React.createElement("g", { "data-device": "ndp200", transform: `translate(${tx(podiumPosition.x)}, ${ty(podiumPosition.z)})`, pointerEvents: "none" }, /* @__PURE__ */ React.createElement("title", null, "Q-NEX NDP200"), podiumParts.map(({ part, x, z, width: width3, depth: depth2 }) => /* @__PURE__ */ React.createElement(
           "rect",
           {
             key: part,
             "data-part": part,
             x: x * scale,
             y: z * scale,
-            width: width2 * scale,
-            height: depth * scale,
+            width: width3 * scale,
+            height: depth2 * scale,
             fill: part === "closed-footprint" ? "#0072ce" : "#a9cdea",
             stroke: "#134b75",
             strokeWidth: "1",
             strokeDasharray: part === "closed-footprint" ? void 0 : "3 2"
           }
-        )), /* @__PURE__ */ React.createElement("text", { textAnchor: "middle", y: podiumParts[0].depth * scale / 2 + 12, fill: th.roomBorder, fontSize: "10" }, "Q-NEX NDP200")) : /* @__PURE__ */ React.createElement("g", { transform: `translate(${tx(roomWidth - 1.4)}, ${ty(0.65)})`, pointerEvents: "none" }, /* @__PURE__ */ React.createElement("rect", { x: -1.2 * scale, y: -0.22 * scale, width: 2.4 * scale, height: 0.44 * scale, rx: "3", fill: "#0072ce" }), /* @__PURE__ */ React.createElement("text", { textAnchor: "middle", y: "4", fill: "white", fontSize: "10" }, "Q-NEX ", qnexModel)), scheduler && /* @__PURE__ */ React.createElement("g", { "data-device": "cpl50", transform: `translate(${tx(scheduler.x)}, ${ty(scheduler.y)})` }, /* @__PURE__ */ React.createElement("title", null, RoomScheduler.label(lang)), /* @__PURE__ */ React.createElement("rect", { x: "1", y: "-6", width: "6", height: "12", rx: "2", fill: "#224c52", stroke: "#76d9bd" }), /* @__PURE__ */ React.createElement("text", { x: "-5", y: "4", textAnchor: "end", fill: th.roomBorder, fontSize: "10", fontWeight: "bold" }, "CPL50")), /* @__PURE__ */ React.createElement("g", { className: "draggable", onMouseDown: () => setIsDragging("hub"), transform: `translate(${tx(hub.x)}, ${ty(hub.y)})` }, /* @__PURE__ */ React.createElement("title", null, hubName), /* @__PURE__ */ React.createElement("rect", { x: "-20", y: "-8", width: "40", height: "20", fill: "transparent" }), /* @__PURE__ */ React.createElement(
+        )), /* @__PURE__ */ React.createElement("text", { textAnchor: "middle", y: podiumParts[0].depth * scale / 2 + 12, fill: th.roomBorder, fontSize: "10" }, "Q-NEX NDP200")) : /* @__PURE__ */ React.createElement("g", { "data-stand": stand?.id, transform: `translate(${tx(podiumPosition.x)}, ${ty(podiumPosition.z)})`, pointerEvents: "none" }, /* @__PURE__ */ React.createElement("title", null, [qnexModel, lang === "zh" ? stand?.labelZh || stand?.label : stand?.label].filter(Boolean).join(" \xB7 ")), /* @__PURE__ */ React.createElement(
+          "rect",
+          {
+            x: -standFootprint.width * scale / 2,
+            y: -standFootprint.depth * scale / 2,
+            width: standFootprint.width * scale,
+            height: standFootprint.depth * scale,
+            rx: "3",
+            fill: "#0072ce"
+          }
+        ), /* @__PURE__ */ React.createElement("text", { textAnchor: "middle", y: standFootprint.depth * scale / 2 + 12, fill: th.roomBorder, fontSize: "10" }, qnexModel)), scheduler && /* @__PURE__ */ React.createElement("g", { "data-device": "cpl50", transform: `translate(${tx(scheduler.x)}, ${ty(scheduler.y)})` }, /* @__PURE__ */ React.createElement("title", null, RoomScheduler.label(lang)), /* @__PURE__ */ React.createElement("rect", { x: "1", y: "-6", width: "6", height: "12", rx: "2", fill: "#224c52", stroke: "#76d9bd" }), /* @__PURE__ */ React.createElement("text", { x: "-5", y: "4", textAnchor: "end", fill: th.roomBorder, fontSize: "10", fontWeight: "bold" }, "CPL50")), /* @__PURE__ */ React.createElement("g", { className: "draggable", onMouseDown: () => setIsDragging("hub"), transform: `translate(${tx(hub.x)}, ${ty(hub.y)})` }, /* @__PURE__ */ React.createElement("title", null, hubName), /* @__PURE__ */ React.createElement("rect", { x: "-20", y: "-8", width: "40", height: "20", fill: "transparent" }), /* @__PURE__ */ React.createElement(
           "rect",
           {
             "data-part": "station-footprint",
@@ -4895,6 +5164,7 @@
     const [displaySize, setDisplaySize] = useState("55");
     const [furnitureStyle, setFurnitureStyle] = useState(FurnitureCatalog.standard.id);
     const [qnexModel, setQnexModel] = useState("NDP600");
+    const [standId, setStandId] = useState();
     const [hubName, setHubName] = useState("LCS810 GEN2");
     const [projectTitle, setProjectTitle] = useState(defaultProjectTitle);
     const [displayName, setDisplayName] = useState("Auxiliary Displays");
@@ -5436,6 +5706,7 @@
       namedHall,
       preset,
       qnexModel,
+      standId,
       furnitureStyle,
       audioConfig,
       s210Request,
@@ -5551,6 +5822,8 @@
       activeCameraPlan,
       qnexModel,
       setQnexModel,
+      standId,
+      setStandId,
       furnitureStyle,
       setFurnitureStyle,
       activeStudentQty,
@@ -6235,9 +6508,9 @@
     const corners = [...floor, ...top].map(projectPoint);
     const xs = corners.map((p) => p[0]), ys = corners.map((p) => p[1]);
     const minX = Math.min(...xs), minY = Math.min(...ys);
-    const width2 = Math.max(...xs) - minX, height2 = Math.max(...ys) - minY;
-    const scale = Math.min(548 / width2, 320 / height2);
-    const ox = (620 - width2 * scale) / 2 - minX * scale, oy = (400 - height2 * scale) / 2 - minY * scale;
+    const width3 = Math.max(...xs) - minX, height3 = Math.max(...ys) - minY;
+    const scale = Math.min(548 / width3, 320 / height3);
+    const ox = (620 - width3 * scale) / 2 - minX * scale, oy = (400 - height3 * scale) / 2 - minY * scale;
     function point(coords) {
       const [x, y] = projectPoint(coords);
       return [ox + x * scale, oy + y * scale];
@@ -6526,9 +6799,9 @@
   var short = (s, n) => s.length > n ? s.slice(0, n - 1) + "\u2026" : s;
   async function exportDiagram(svg, format, title) {
     const copy = svg.cloneNode(true);
-    const { width: width2, height: height2 } = svg.viewBox.baseVal;
-    copy.setAttribute("width", width2);
-    copy.setAttribute("height", height2);
+    const { width: width3, height: height3 } = svg.viewBox.baseVal;
+    copy.setAttribute("width", width3);
+    copy.setAttribute("height", height3);
     copy.removeAttribute("class");
     copy.removeAttribute("id");
     copy.removeAttribute("style");
@@ -6541,10 +6814,10 @@
         const img = new Image();
         img.src = vectorURL;
         await img.decode();
-        const scale = Math.min(2, 4096 / Math.max(width2, height2));
+        const scale = Math.min(2, 4096 / Math.max(width3, height3));
         const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(width2 * scale));
-        canvas.height = Math.max(1, Math.round(height2 * scale));
+        canvas.width = Math.max(1, Math.round(width3 * scale));
+        canvas.height = Math.max(1, Math.round(height3 * scale));
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
         const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
         if (!blob) throw new Error("PNG export failed");
@@ -6631,7 +6904,7 @@
     const minX = xs.length ? Math.min(...xs) : 0, minY = ys.length ? Math.min(...ys) : 0;
     const maxX = Math.max(minX, ...boxes.map((b) => b.x + b.width), ...xs);
     const maxY = Math.max(minY, ...boxes.map((b) => b.y + b.height), ...ys);
-    const width2 = Math.max(390, maxX - minX + 52);
+    const width3 = Math.max(390, maxX - minX + 52);
     const legend = /* @__PURE__ */ new Map();
     if (showPorts) for (const cable of cables) {
       const style = cableStyle(cable.medium);
@@ -6642,11 +6915,11 @@
       label: label("\u903B\u8F91\u4FE1\u53F7\u65B9\u5411", "Signal direction"),
       color: inks.signal
     });
-    const legendColumns = Math.max(1, Math.floor((width2 - 44) / 165));
+    const legendColumns = Math.max(1, Math.floor((width3 - 44) / 165));
     const graphTop = 75 + Math.ceil(legend.size / legendColumns) * 22;
     const footerY = graphTop + maxY - minY + 27;
-    const compactRegister = width2 < 650, rowHeight = compactRegister ? 53 : 37;
-    const height2 = footerY + 30 + (showPorts ? cables.length * rowHeight : 0);
+    const compactRegister = width3 < 650, rowHeight = compactRegister ? 53 : 37;
+    const height3 = footerY + 30 + (showPorts ? cables.length * rowHeight : 0);
     const endpointName = (end, compact = false) => {
       const d = project.devices.find((d2) => d2.instanceId === end.instanceId);
       const camera = cameraLabel(d, label);
@@ -6818,15 +7091,15 @@
         id: "topology-svg",
         ref: svg,
         xmlns: "http://www.w3.org/2000/svg",
-        viewBox: "0 0 " + width2 + " " + height2,
-        style: { maxWidth: width2 },
+        viewBox: "0 0 " + width3 + " " + height3,
+        style: { maxWidth: width3 },
         fontFamily: "Segoe UI, Microsoft YaHei, sans-serif",
         role: "group",
         "aria-label": label("\u7CFB\u7EDF\u62D3\u6251\u56FE", "System topology")
       },
       /* @__PURE__ */ React.createElement("title", null, project.source.snapshot.projectTitle + " \xB7 " + label("\u7CFB\u7EDF\u62D3\u6251", "Topology")),
       /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("marker", { id: "signal-arrow", viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "5", markerHeight: "5", orient: "auto-start-reverse" }, /* @__PURE__ */ React.createElement("path", { d: "M0 0 L10 5 L0 10z", fill: inks.signal }))),
-      /* @__PURE__ */ React.createElement("g", { id: "topology-drawing" }, /* @__PURE__ */ React.createElement("rect", { width: width2, height: footerY - 12, fill: "#fbfcfc" }), /* @__PURE__ */ React.createElement("text", { x: "22", y: "26", fill: inks.node, fontWeight: "650", fontSize: "16" }, short(project.source.snapshot.projectTitle || "LCS", 38)), Array.from(legend.values(), (style, i) => {
+      /* @__PURE__ */ React.createElement("g", { id: "topology-drawing" }, /* @__PURE__ */ React.createElement("rect", { width: width3, height: footerY - 12, fill: "#fbfcfc" }), /* @__PURE__ */ React.createElement("text", { x: "22", y: "26", fill: inks.node, fontWeight: "650", fontSize: "16" }, short(project.source.snapshot.projectTitle || "LCS", 38)), Array.from(legend.values(), (style, i) => {
         const signal = style.id === "signal";
         const name = style.custom ? short(style.label, 12) + label("\uFF08\u672A\u6307\u5B9A\u8272\uFF09", " (unassigned)") : style.label;
         return /* @__PURE__ */ React.createElement("g", { key: style.id, "data-legend": style.id, transform: "translate(" + (22 + i % legendColumns * 165) + " " + (48 + Math.floor(i / legendColumns) * 22) + ")" }, /* @__PURE__ */ React.createElement("title", null, style.label), style.outline && /* @__PURE__ */ React.createElement("path", { d: "M0 0h22", stroke: "#69727a", strokeWidth: "4.6" }), /* @__PURE__ */ React.createElement("path", { d: "M0 0h22", stroke: style.color, strokeWidth: signal ? 2 : 3, strokeDasharray: signal ? "5 4" : void 0, markerEnd: signal ? "url(#signal-arrow)" : void 0 }), /* @__PURE__ */ React.createElement("text", { x: "30", y: "4", fill: inks.node, fontSize: "12" }, name));
@@ -6866,8 +7139,8 @@
           !banks.get(d.instanceId).length && /* @__PURE__ */ React.createElement("text", { x: "14", y: "65", fill: "#536a73", fontSize: "12" }, short(ports || label("\u53EF\u5728\u5DE5\u7A0B\u5E03\u7EBF\u4E2D\u6DFB\u52A0\u7AEF\u53E3", "Add ports in engineering"), 32))
         );
       }))),
-      /* @__PURE__ */ React.createElement("rect", { x: "0", y: footerY - 12, width: width2, height: height2 - footerY + 12, fill: "#fbfcfc" }),
-      /* @__PURE__ */ React.createElement("path", { d: "M22 " + (footerY - 11) + " H" + (width2 - 22), stroke: "#d5e2e2" }),
+      /* @__PURE__ */ React.createElement("rect", { x: "0", y: footerY - 12, width: width3, height: height3 - footerY + 12, fill: "#fbfcfc" }),
+      /* @__PURE__ */ React.createElement("path", { d: "M22 " + (footerY - 11) + " H" + (width3 - 22), stroke: "#d5e2e2" }),
       /* @__PURE__ */ React.createElement("text", { x: "22", y: footerY + 5, fill: inks.node, fontSize: "12", fontWeight: "650" }, label("\u7269\u7406\u7EBF\u7F06", "Physical cables") + " " + cables.length + "   \xB7   " + label("\u903B\u8F91\u4FE1\u53F7\u6D41", "Signal flows") + " " + flows.length),
       showPorts && cables.map((c, i) => {
         return /* @__PURE__ */ React.createElement("g", { key: c.connectionId, transform: "translate(22 " + (footerY + 24 + i * rowHeight) + ")" }, /* @__PURE__ */ React.createElement("title", null, c.connectionId + " \xB7 " + endpointName(c.from) + " \u2014 " + endpointName(c.to)), /* @__PURE__ */ React.createElement("text", { fill: "#405d66", fontSize: "11" }, cableNumber(i) + "   " + endpointName(c.from, true), /* @__PURE__ */ React.createElement("tspan", { x: compactRegister ? 18 : void 0, dy: compactRegister ? 15 : 0 }, " \u2014 " + endpointName(c.to, true) + "   " + short(c.medium, 12))), /* @__PURE__ */ React.createElement("text", { y: compactRegister ? 30 : 15, fill: "#176565", fontSize: "11" }, estimatedLength(c)));
@@ -6876,7 +7149,7 @@
       "svg",
       {
         className: "topo-paper-graph",
-        viewBox: "0 0 " + width2 + " " + (footerY - 12),
+        viewBox: "0 0 " + width3 + " " + (footerY - 12),
         xmlns: "http://www.w3.org/2000/svg",
         fontFamily: "Segoe UI, Microsoft YaHei, sans-serif"
       },
@@ -7008,7 +7281,7 @@
     const [reserve, setReserve] = React.useState({ percent: String(policy.percent), fixed: String(policy.fixedM * factor), order: policy.order });
     const room = project.rooms.find((r) => r.roomId === route.roomId);
     const routingHeight = room.routingHeightM ?? room.interiorSizeM.height;
-    const [height2, setHeight] = React.useState(String(routingHeight * factor));
+    const [height3, setHeight] = React.useState(String(routingHeight * factor));
     const [newBend, setNewBend] = React.useState(() => scaledFields(null, factor));
     const label = (cn, en) => zh ? cn : en;
     const hasPath = route.nodesM.length >= 2;
@@ -7024,9 +7297,9 @@
         r.nodesM = [];
         r.status = "unplanned";
       })) setDrawing(false);
-    } }, label("\u6E05\u9664\u8DEF\u5F84", "Clear path"))), hasPath && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "eng-inline" }, /* @__PURE__ */ React.createElement("label", null, label("\u5E73\u9762\u7ED8\u7EBF\u9AD8\u5EA6", "Plan drawing height"), " (", unit, ")", /* @__PURE__ */ React.createElement("input", { type: "number", id: "routing-height", step: "any", value: height2, onChange: (e) => setHeight(e.target.value) })), /* @__PURE__ */ React.createElement("button", { onClick: () => mutate((p) => {
-      const value = Number(height2) / factor;
-      if (!height2.trim() || !Number.isFinite(value) || value < 0 || value > room.interiorSizeM.height) throw new Error("bounds");
+    } }, label("\u6E05\u9664\u8DEF\u5F84", "Clear path"))), hasPath && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "eng-inline" }, /* @__PURE__ */ React.createElement("label", null, label("\u5E73\u9762\u7ED8\u7EBF\u9AD8\u5EA6", "Plan drawing height"), " (", unit, ")", /* @__PURE__ */ React.createElement("input", { type: "number", id: "routing-height", step: "any", value: height3, onChange: (e) => setHeight(e.target.value) })), /* @__PURE__ */ React.createElement("button", { onClick: () => mutate((p) => {
+      const value = Number(height3) / factor;
+      if (!height3.trim() || !Number.isFinite(value) || value < 0 || value > room.interiorSizeM.height) throw new Error("bounds");
       p.rooms.find((r) => r.roomId === room.roomId).routingHeightM = value;
     }) }, label("\u5E94\u7528\u9AD8\u5EA6", "Apply height")), /* @__PURE__ */ React.createElement("button", { id: "draw-bends", "aria-pressed": drawing, onClick: () => setDrawing(!drawing) }, label("\u70B9\u5E73\u9762\u52A0\u8282\u70B9", "Draw bends on plan"))), drawing && /* @__PURE__ */ React.createElement("p", null, label("\u5728\u5E73\u9762\u56FE\u4F9D\u6B21\u70B9\u9009\u9014\u7ECF\u70B9\u3002\u65B0\u8282\u70B9\u63D2\u5728\u7EC8\u70B9\u4E4B\u524D\u3002", "Click the plan in travel order. New bends go before the endpoint."), " (", fmt(routingHeight), ")"), /* @__PURE__ */ React.createElement(Coordinates, { prefix: "new-bend", label: label("\u65B0\u8282\u70B9\u5750\u6807", "New bend"), unit, value: newBend, onChange: setNewBend }), /* @__PURE__ */ React.createElement("button", { id: "add-bend", onClick: () => changeNodes((nodes) => nodes.splice(-1, 0, readFields(newBend, factor))) }, label("\u6DFB\u52A0\u8282\u70B9", "Add bend")), route.nodesM.slice(1, -1).map((point, i) => /* @__PURE__ */ React.createElement(
       BendEditor,

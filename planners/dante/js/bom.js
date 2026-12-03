@@ -35,8 +35,14 @@
         }
         const set = (key, value) => { e[key] = value; App.renderRoom(); };
         row('qnex', e.qnexModel, e.qnexCount, App.qnexModels, v => set('qnexModel', v), v => set('qnexCount', v));
-        if (e.qnexModel === 'NDP600') row('stand', 'NDP600 Height-Adjustable Stand', e.qnexCount, null, null, null, copy.linked);
         const zh=lang==='zh';
+        if (e.qnexModel === 'NDP600') {
+            const desks = TeachingStandCatalog;
+            const label = id => id ? (zh && desks[id].labelZh) || desks[id].label :
+                (zh ? '按产品配套 · ' : 'Product pairing · ') + desks['jy-d03a'].label;
+            row('stand', e.standId || '', e.qnexCount, ['', ...Object.keys(desks)],
+                id => set('standId',id || undefined), null, copy.linked, label, zh ? '讲桌' : 'Teaching desk');
+        }
         const podiumQuantity=list.querySelector('[data-bom-key="qnex"] input');
         const caption=document.createElement('label'); caption.textContent=zh?'讲台数量':'Podium count'; podiumQuantity.before(caption); caption.append(podiumQuantity);
         for (const {screen,count} of App.selectedScreenGroups()) row('screen-'+screen.id,

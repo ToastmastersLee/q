@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="data:,">
   <title>展位 3D</title>
-  <script type="module" crossorigin src="../../assets/seaFreight3d-Dlc59Zfz.js"></script>
+  <script type="module" crossorigin src="../../assets/seaFreight3d-Boy1jd0S.js"></script>
   <link rel="modulepreload" crossorigin href="../../assets/i18n-oFXhMil7.js">
   <link rel="modulepreload" crossorigin href="../../assets/wiring-BNuLS0XR.js">
-  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-BA9Lt6jH.css">
+  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-cihTotid.css">
 </head>
 <body>
   <main>
@@ -29,6 +29,10 @@
         <button id="open-scene" type="button">打开方案</button>
         <button id="export-layout" type="button">导出布局 JSON</button>
         <button id="export-png" class="primary" type="button" disabled>导出 PNG</button>
+        <details id="booth-more" hidden>
+          <summary><span>更多</span> ▾</summary>
+          <div><button id="open-power" type="button" aria-haspopup="dialog" aria-controls="booth-power"><span>展位用电</span><bdi></bdi></button></div>
+        </details>
       </div>
     </header>
     <div class="workspace">
@@ -108,6 +112,30 @@
       </aside>
     </div>
     <p id="file-status" role="status" hidden></p>
+    <dialog id="booth-power" aria-labelledby="power-title">
+      <header class="power-head">
+        <div><small dir="ltr">GITEX GLOBAL · H3-A42</small><h2 id="power-title" data-power-text="power">展位用电</h2></div>
+        <form method="dialog"><button id="power-close" aria-label="关闭窗口" autofocus>×</button></form>
+      </header>
+      <section class="power-body">
+        <div class="power-figures">
+          <div><span data-power-text="load"></span><strong id="power-known" dir="ltr"></strong></div>
+          <div><span data-power-text="capacity"></span><strong id="power-capacity" dir="ltr"></strong></div>
+        </div>
+        <p class="power-note" data-power-text="note"></p>
+        <details id="power-pending"><summary><span data-power-text="pending"></span> · <b id="power-pending-count"></b></summary><p id="power-pending-items"></p></details>
+        <h3 data-power-text="zones"></h3>
+        <div id="power-zones"></div>
+        <div class="power-energy">
+          <label for="power-hours"><span data-power-text="hours"></span><input type="number" id="power-hours" min="0" step="any" inputmode="decimal" placeholder="h"></label>
+          <div><span data-power-text="energy"></span><output for="power-hours" id="power-energy" dir="ltr">—</output></div>
+        </div>
+        <details class="power-original">
+          <summary><span><span data-power-text="original"></span> · <bdi>H3-A52</bdi></span><bdi id="power-original-known"></bdi></summary>
+          <p data-power-text="originNote"></p><div id="power-original-zones"></div>
+        </details>
+      </section>
+    </dialog>
     <dialog id="placement-warning" aria-labelledby="placement-heading" aria-describedby="placement-conflict">
       <h2 id="placement-heading">请调整位置</h2>
       <p id="placement-conflict"></p>

@@ -36,6 +36,16 @@ window.drawMeetingPlan = function (s, svg, showTableSize) {
       out += `<rect x="${x - 0.2}" y="${z - 0.25}" width=".4" height=".5" rx=".1" fill="${FurnitureCatalog.meeting.colors.seat}"/>`;
   }
   out += overlay;
+  if (s.showNdp600) {
+    const {id, width, depth, computerZ} = MeetingPresenter.stand(s);
+    const {x, z} = MeetingPresenter.position(s);
+    const {computerWidth, computerDepth} = MeetingPresenter;
+    out += `<g class="device" data-device="presenter" transform="translate(${x} ${z})">
+      <rect data-furniture="${id}" x="${-width/2}" y="${-depth/2}" width="${width}" height="${depth}" rx=".035" fill="#e5e5e0" stroke="#667d87" stroke-width=".025"/>
+      <rect data-model="NDP600" x="${-computerWidth/2}" y="${computerZ-computerDepth/2}" width="${computerWidth}" height="${computerDepth}" rx=".025" fill="#273741"/>
+      <rect x="${-computerWidth*.45}" y="${computerZ-computerDepth*.40}" width="${computerWidth*.72}" height="${computerDepth*.80}" fill="#50b3de"/>
+      ${text(0, depth/2+.21, 'NDP600', .18)}</g>`;
+  }
   const ifp=DisplayAssets.models['meeting/generic-ifp'];
   out +=
     `<rect data-screen-id="ifp" x="${r.width/2 - ifp.widthMm/2000}" y=".0075" width="${ifp.widthMm/1000}" height="${ifp.depthMm/1000}" fill="#167b8a"/>` +

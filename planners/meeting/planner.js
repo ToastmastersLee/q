@@ -3,15 +3,17 @@
     $ = (s) => document.querySelector(s);
   const C = window.MeetingCoverage;
   let s = M.defaults(),
-    drag = null;
+    drag = null, grabOffset;
   s.coverage = C.defaults();
   s.s350Count = 1;
   const panel = coveragePanel(s.coverage, draw);
   const svg = $('#plan');
+  const syncPresenter = MeetingPresenter.bindControls(() => s, draw);
   M.initTheme();
   $('#language').innerHTML = M.langs.map((l) => `<option value="${l}">${l.toUpperCase()}</option>`).join('');
   function lang() {
     M.setLang($('#language').value || M.lang);
+    syncPresenter();
     panel();
     draw();
   }
@@ -41,12 +43,21 @@
     let target = e.target.closest('[data-device]');
     if (!target) return;
     drag = target.dataset.device;
+    if (drag === 'presenter') {
+      const cursor = point(e), anchor = MeetingPresenter.position(s);
+      grabOffset = {x:cursor.x - anchor.x, z:cursor.y - anchor.z};
+    }
     svg.setPointerCapture(e.pointerId);
   });
   svg.addEventListener('pointermove', (e) => {
     if (!drag) return;
     let p = point(e),
       b = M.roomTable(s.room);
+    if (drag === 'presenter') {
+      s.devices.presenter = MeetingPresenter.position(s, {x:p.x - grabOffset.x, z:p.y - grabOffset.z});
+      draw();
+      return;
+    }
     s.devices[drag] = {
       x: Math.max(b.x - b.w / 2 + 0.25, Math.min(b.x + b.w / 2 - 0.25, p.x)),
       z: Math.max(b.z - b.d / 2 + 0.25, Math.min(b.z + b.d / 2 - 0.25, p.y)),
@@ -81,7 +92,7 @@
   $('#table-size').onchange = draw;
   $('#show-labels').onchange = e => svg.classList.toggle('hide-names', !e.target.checked);
   $('#reset-table').onclick = () => {
-    s.devices = M.resetLayout(s).devices;
+    Object.assign(s.devices, M.resetLayout(s).devices);
     draw();
   };
   $('#apply').onclick = () => apply(false);
@@ -92,7 +103,7 @@
     draw();
   };
   $('#door').onchange = (e) => {
-    s.door = e.target.value;
+    MeetingPresenter.changeDoor(s, e.target.value);
     draw();
   };
   $('#doorCount').onchange = (e) => {
@@ -107,7 +118,6 @@
     }
     const url = new URL('three-demo/index.html', location.href);
     url.searchParams.set('lang', M.lang);
-    url.searchParams.set('v', '20261118-tabs');
     try {url.hash=QnexHandoff.share('meeting-plan',JSON.stringify(s));}
     catch {$('#error').textContent=M.t('snapshot');return;}
     window.open(url, '_blank', 'noopener');

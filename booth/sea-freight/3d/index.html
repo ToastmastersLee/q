@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="data:,">
   <title>展位 3D</title>
-  <script type="module" crossorigin src="../../assets/seaFreight3d-Boy1jd0S.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/i18n-oFXhMil7.js">
-  <link rel="modulepreload" crossorigin href="../../assets/wiring-BNuLS0XR.js">
-  <link rel="stylesheet" crossorigin href="../../assets/seaFreight3d-cihTotid.css">
+  <script type="module" crossorigin src="../../assets/plan-picker-CzHT3ozB.js"></script>
+  <script type="module" crossorigin src="../../assets/wiring-BNuLS0XR.js"></script>
+  <script type="module" crossorigin src="../../assets/main-CuRsc2Mi.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/plan-picker-BrceOckA.css">
+  <link rel="stylesheet" crossorigin href="../../assets/main-cihTotid.css">
 </head>
-<body>
+<body data-booth-root="../../" data-booth-plan="sea-freight">
   <main>
     <header class="project-bar">
       <div class="identity">
@@ -19,6 +20,7 @@
       </div>
       <div class="actions">
         <a id="plan-link" href="../"><span class="back-arrow" aria-hidden="true">←</span> 展位平面图</a>
+        <select id="booth-plan" aria-label="切换展位方案" title="切换展位方案"></select>
         <select id="language" aria-label="语言"></select>
         <div class="history-group" role="group" aria-label="布局历史">
           <button id="undo" type="button" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled>↶</button>

@@ -53,6 +53,10 @@ function resizeLayout(s, room) {
   const next = structuredClone(s);
   const old = roomTable(s.room), table = roomTable(room);
   next.room = room;
+  if (s.devices.presenter) next.devices.presenter = MeetingPresenter.position(next, {
+    x: s.devices.presenter.x * room.width / s.room.width,
+    z: s.devices.presenter.z * room.depth / s.room.depth,
+  });
   function scalePoint(value, oldCenter, oldSize, center, size) {
     const scaled = center + (value - oldCenter) * (size - .5) / (oldSize - .5);
     // Use the same physical stops as dragging. Scaling an exact tabletop edge can round past it.
@@ -67,13 +71,15 @@ function resizeLayout(s, room) {
   }
   return next;
 }
-function resetLayout(s){const next=structuredClone(s),b=roomTable(s.room);next.devices={...next.devices,laptop:{x:b.x-.4*(b.w-.5)/1.7,z:b.z-.25*(b.d-.5)/4.5},s350:{x:b.x,z:b.z-b.d*.25}};if(next.devices.s350b)next.devices.s350b=MeetingCoverage.secondMic(s.room,next.devices.s350);return next}
+function resetLayout(s){const next=structuredClone(s),b=roomTable(s.room);next.devices={...next.devices,laptop:{x:b.x-.4*(b.w-.5)/1.7,z:b.z-.25*(b.d-.5)/4.5},s350:{x:b.x,z:b.z-b.d*.25}};delete next.devices.presenter;if(next.devices.s350b)next.devices.s350b=MeetingCoverage.secondMic(s.room,next.devices.s350);return next}
 function validate(s){if(!s||s.version!==1||!s.room||!s.devices||!['left','right'].includes(s.door))return 'snapshot';if(s.doorCount!==undefined&&![1,2].includes(s.doorCount))return 'snapshot';let r=s.room;if(![r.width,r.depth,r.height].every(Number.isFinite)||r.width<4||r.width>20||r.depth<5||r.depth>30||r.height<2.4||r.height>4.5)return 'invalid';if(!s.devices.laptop||!s.devices.s350)return 'snapshot';
 if(s.s350Count!==undefined&&![0,1,2].includes(s.s350Count))return 'snapshot';
+if(s.showNdp600!==undefined && typeof s.showNdp600!=='boolean')return 'snapshot';
+if(s.devices.presenter!==undefined && ![s.devices.presenter?.x,s.devices.presenter?.z].every(Number.isFinite))return 'snapshot';
 if(s.s350Count===2&&!s.devices.s350b)return 'snapshot';
 if(s.coverage!==undefined&&!MeetingCoverage.valid(s.coverage))return 'snapshot';
 let b=roomTable(r); for(const id of Object.keys(s.devices).filter(id=>['laptop','s350','s350b'].includes(id))) {let a=s.devices[id];if(!a||![a.x,a.z].every(Number.isFinite))return 'snapshot';if(a.x<b.x-b.w/2+.25||a.x>b.x+b.w/2-.25||a.z<b.z-b.d/2+.25||a.z>b.z+b.d/2-.25)return 'fit'} return null}
-function defaults(){return {version:1,room:{width:8,depth:10,height:2.8},door:'right',doorCount:2,devices:{laptop:{x:3.6,z:5},s350:{x:4,z:4}}}}
+function defaults(){return {version:1,showNdp600:false,room:{width:8,depth:10,height:2.8},door:'right',doorCount:2,devices:{laptop:{x:3.6,z:5},s350:{x:4,z:4}}}}
 function read(){if(!location.hash)return {snapshot:null};try{const hash=location.hash,ref=QnexHandoff.referenced(hash);if(!ref&&(!hash.startsWith('#plan=')||hash.length>10000))throw 0;const s=JSON.parse(ref?QnexHandoff.read(hash,'meeting-plan'):decodeURIComponent(hash.slice(6))),err=validate(s);if(err)return {error:err};try{QnexHandoff.retain('meeting-plan',JSON.stringify(s));}catch{}return {snapshot:s}}catch{return {error:'snapshot'}}}
 function theme(value){document.documentElement.dataset.theme=value;try{localStorage.setItem('meeting-theme',value)}catch{}}function initTheme(){let v;try{v=localStorage.getItem('meeting-theme')}catch{}theme(v==='dark'?'dark':'light')}
 window.Meeting={t,setLang,presets,resizeLayout,resetLayout,get lang(){return lang},langs,roomTable,validate,defaults,read,theme,initTheme};

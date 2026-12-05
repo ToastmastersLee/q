@@ -29,7 +29,8 @@
     register('meeting/generic-ifp', [2000,1130,35], 'meeting');
     // Booth drawings give outer W/H. Depth is the original exhibition estimate.
     register('exhibition/ifp', [1501,930,90], 'exhibition');
-    register('exhibition/pd150', [518,300,70], 'exhibition');
+    register('iqpodium.pd150-gen2', [518,325,40], 'pen-display');
+    register('exhibition/pd150', [518,300,70], 'exhibition'); // Original PD150 planning envelope.
     // Synchronous file:// projection of catalog/devices/pd300.json, verified by pd300-common.test.js.
     register('iqpodium.pd300', [523.6,315.1,48], 'pen-display', [476.64,268.11]);
     // Product Comparison, auxiliary displays §3: F-series enclosure and LE18F80 active area.

@@ -1,86 +1,148 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8"/><link rel="icon" href="data:,"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="迪拜展会 5×5m 三维布局与安装高度验证工具"/>
-  <title>迪拜展位 · 空间实验室</title>
-  <script type="module" crossorigin src="./assets/booth-9GRubVwp.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/i18n-YFadyt9f.js">
-  <link rel="modulepreload" crossorigin href="./assets/wiring-C9jLTYGb.js">
-  <link rel="stylesheet" crossorigin href="./assets/booth-BbH2VNhI.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>展位 3D</title>
+  <script type="module" crossorigin src="./assets/plan-picker-CzHT3ozB.js"></script>
+  <script type="module" crossorigin src="./assets/wiring-BNuLS0XR.js"></script>
+  <script type="module" crossorigin src="./assets/main-CuRsc2Mi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/plan-picker-BrceOckA.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-cihTotid.css">
 </head>
-<body>
-  <header>
-    <div class="brand"><span class="brand-mark">iQ.</span><div><strong>展位空间实验室</strong><small>DUBAI / EXHIBITION PLANNER</small></div><span class="badge">POC 04</span></div>
-    <div class="header-actions">
-      <select id="language" aria-label="语言"></select>
-      <button id="undo" aria-label="撤销" title="撤销 (Ctrl+Z)">↶</button><button id="redo" aria-label="重做" title="重做 (Ctrl+Shift+Z)">↷</button>
-      <button id="export" class="primary">导出方案 ↗</button>
-      <div class="more-wrap">
-        <button id="more" aria-expanded="false" aria-controls="more-settings">更多 <span aria-hidden="true">▾</span></button>
-        <section id="more-settings" aria-label="视图与显示设置" hidden>
-          <div class="settings-group">
-            <button id="import-layout" type="button">导入布局 JSON</button>
-            <input id="layout-file" type="file" accept=".json,application/json" hidden/>
-          </div>
-          <div class="settings-group"><a id="sea-freight-link" href="./sea-freight/">迪拜海运展平面图</a></div>
-          <div class="settings-group wire-legend"><h2>走线</h2>
-            <div class="wire-scope" role="group" aria-label="走线显示范围"><button data-wire-scope="related">仅相关</button><button data-wire-scope="all">全部</button><button data-wire-scope="off">关闭</button></div>
-            <div id="cable-filters" class="setting-options"></div>
-            <label><input type="checkbox" id="power-points" checked/>取电点</label>
-            <small id="wire-scope-status"></small>
-          </div>
-          <div class="settings-group"><h2>场景与编辑</h2>
-            <div class="setting-options"><label><input type="checkbox" id="grid" checked/>尺寸网格</label><label><input type="checkbox" id="walls" checked/>透视墙体</label>
-            <label><input type="checkbox" id="fascia" checked/>门头框架</label><label><input type="checkbox" id="snap" checked/>50 mm 吸附</label></div>
-          </div>
-        </section>
-      </div>
-    </div>
-  </header>
+<body data-booth-root="./" data-booth-plan="sea-freight">
   <main>
-    <section id="viewport" aria-label="三维展位场景">
-      <div class="scene-caption"><i class="dot"></i><span id="view-label"></span></div>
-      <div class="scene-tools">
-        <div class="view-options" role="group" aria-label="视角">
-          <button data-view="perspective">空间视图</button><button data-view="front">正视</button><button data-view="top">俯视</button>
-          <button data-view="left">左墙</button><button data-view="right">右墙</button><button id="home" title="回到完整展位">⌖ 全景</button>
-        </div>
-        <button id="open-right" class="panel-rail" aria-controls="right-panel" aria-expanded="false" hidden>‹ 展位面板</button>
+    <header class="project-bar">
+      <div class="identity">
+        <img src="data:image/png;base64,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" alt="iQ">
+        <div><h1 id="scene-title">迪拜海运展</h1><p class="mode"><span>展位 3D</span><span id="size" dir="ltr"></span></p></div>
       </div>
-      <p class="scene-help"><strong>双击物件查看属性</strong><span id="gesture-hint"></span></p>
-      <div id="toast" role="status"></div><div id="webgl-error" hidden>当前浏览器无法创建 WebGL 场景。请开启浏览器硬件加速后重新打开。</div>
-    </section>
-    <button id="panel-backdrop" aria-label="关闭展位面板" tabindex="-1" hidden></button>
-    <aside id="right-panel" class="right-panel" aria-label="展位面板">
-      <div class="inspector-header">
-        <div class="panel-title-line"><div><h1>迪拜展会</h1><p class="project-meta">5 × 5 m · 墙高 4 m</p></div><button id="close-right" class="panel-close" aria-label="收起展位面板" title="收起展位面板">›</button></div>
-        <div class="inspector-tabs" role="tablist" aria-label="展位工具">
-          <button id="tab-button-objects" role="tab" data-panel-tab="objects" aria-controls="tab-objects">物件</button>
-          <button id="tab-button-edit" role="tab" data-panel-tab="edit" aria-controls="tab-edit">属性</button>
-          <button id="tab-button-connections" role="tab" data-panel-tab="connections" aria-controls="tab-connections">接线</button>
-          <button id="tab-button-checks" role="tab" data-panel-tab="checks" aria-controls="tab-checks">检查</button>
+      <div class="actions">
+        <a id="plan-link" href="sea-freight/"><span class="back-arrow" aria-hidden="true">←</span> 展位平面图</a>
+        <select id="booth-plan" aria-label="切换展位方案" title="切换展位方案"></select>
+        <select id="language" aria-label="语言"></select>
+        <div class="history-group" role="group" aria-label="布局历史">
+          <button id="undo" type="button" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled>↶</button>
+          <button id="redo" type="button" title="重做 (Ctrl+Shift+Z)" aria-label="重做" disabled>↷</button>
+          <button id="reset-layout" type="button" disabled>重置布局</button>
         </div>
+        <input id="scene-file" type="file" accept=".json,application/json" hidden>
+        <button id="open-scene" type="button">打开方案</button>
+        <button id="export-layout" type="button">导出布局 JSON</button>
+        <button id="export-png" class="primary" type="button" disabled>导出 PNG</button>
+        <details id="booth-more" hidden>
+          <summary><span>更多</span> ▾</summary>
+          <div><button id="open-power" type="button" aria-haspopup="dialog" aria-controls="booth-power"><span>展位用电</span><bdi></bdi></button></div>
+        </details>
       </div>
-      <section id="tab-objects" role="tabpanel" aria-labelledby="tab-button-objects" hidden>
-        <div class="directory-header"><div class="search-wrap"><input id="object-search" type="search" placeholder="搜索名称、型号或 ID" aria-label="搜索物件"/><button id="clear-search" aria-label="清空搜索" hidden>×</button></div><div class="directory-label">场景物件 <span id="object-count"></span></div></div>
-        <div id="objects"></div>
-        <details class="project-details"><summary>项目说明与操作</summary><div><p>主屏与柜体按图纸标注，其余设备含暂估占位。单位 mm。</p><p>外轮廓 5,000 × 5,000，墙厚 200，侧墙延伸至入口。门头为简化示意。</p><p>地面中心为原点，X 左右、Z 前后，离地高度以下沿为准。测量不含支架与线缆。</p><button id="reset">恢复1030施工图调整方案</button></div></details>
-      </section>
-      <div id="selection-heading"><h2 id="selected-name"></h2><p id="selected-region"></p></div>
-      <div class="inspector-scroll">
-        <section id="tab-edit" role="tabpanel" aria-labelledby="tab-button-edit">
-          <div id="inspector"></div>
-          <div class="layout-save">
-            <button type="button" id="save-layout">保存当前布局</button>
-            <span id="layout-save-result" role="status"></span>
+    </header>
+    <div class="workspace">
+      <section class="drawing" aria-label="三维展位场景">
+        <div class="toolbar">
+          <div class="view-group" role="group" aria-label="视角">
+            <button type="button" data-view="overview">鸟瞰剖视</button>
+            <button type="button" data-view="front">正视</button>
+            <button type="button" data-view="entrance">入口视角</button>
+            <button type="button" data-view="top">俯视</button>
+            <button type="button" data-view="left">左墙</button>
+            <button type="button" data-view="right">右墙</button>
           </div>
-        </section>
-        <section id="tab-connections" role="tabpanel" aria-labelledby="tab-button-connections" hidden><h3 id="connection-count"></h3><div id="connection-list"></div><p class="compact-note">在「更多 → 走线」中切换显示范围和线缆类型。</p></section>
-        <section id="tab-checks" role="tabpanel" aria-labelledby="tab-button-checks" hidden><h3 id="check-count"></h3><div id="checks"></div></section>
-      </div>
-    </aside>
+          <div class="zoom-group">
+            <button type="button" id="zoom-out" title="缩小" aria-label="缩小">−</button>
+            <button type="button" id="zoom-in" title="放大" aria-label="放大">+</button>
+            <button type="button" id="fit-view">适合窗口</button>
+          </div>
+          <div class="mode-group">
+            <div id="wiring-controls" hidden></div>
+            <button id="quality-high" type="button" aria-pressed="false" hidden>高保真</button>
+            <button id="open-inspector" type="button" aria-controls="editor-panel" aria-expanded="false" hidden>展位面板</button>
+          </div>
+        </div>
+        <div id="stage">
+          <canvas id="scene" tabindex="0" aria-label="可旋转和调整物件的展位三维视图"></canvas>
+          <p id="renderer-status" role="status" hidden></p>
+        </div>
+        <footer><span id="help">拖动物件调整位置 · 拖动空白处旋转</span><output id="picked-name" aria-live="polite">点击物件查看名称</output></footer>
+      </section>
+      <aside id="editor-panel" aria-label="展位面板">
+        <div class="panel-heading"><h2>展位面板</h2><button id="close-inspector" type="button" title="收起展位面板" aria-label="收起展位面板">›</button></div>
+        <div class="tabs" role="tablist" aria-label="展位工具">
+          <button type="button" id="tab-properties" role="tab" aria-controls="properties-panel" aria-selected="true">物件与属性</button>
+          <button type="button" id="tab-wiring" role="tab" aria-controls="wiring-panel" aria-selected="false" tabindex="-1">接线</button>
+        </div>
+        <div class="panel-scroll">
+          <section id="properties-panel" role="tabpanel" aria-labelledby="tab-properties">
+            <div class="workstation-controls" id="workstation-controls" hidden>
+              <label for="ndp-count"><span>NDP600 数量</span><input id="ndp-count" type="number" min="1" step="1" value="1"></label>
+              <label for="temp-has10"><span>临时 HAS10 空桌</span><input id="temp-has10" type="checkbox"></label>
+            </div>
+            <div class="field item-directory">
+              <label for="item-select">场景物件</label>
+              <div class="item-filter">
+                <input id="item-search" type="search" autocomplete="off" placeholder="搜索名称、型号或 ID" aria-label="搜索物件" aria-controls="item-select">
+                <button id="clear-item-search" type="button" aria-label="清空搜索" title="清空搜索" hidden>×</button>
+              </div>
+              <select id="item-select"></select>
+              <p id="no-item-matches" role="status" hidden>没有匹配的物件，请尝试型号或名称。</p>
+            </div>
+            <h3 id="selection-title"></h3>
+            <section id="selection-dimensions" aria-labelledby="dimensions-heading" hidden>
+              <div class="dimension-heading"><h4 id="dimensions-heading">外形尺寸</h4><span>长 × 宽 × 高</span></div>
+              <p><span data-speaker-label hidden>箱体</span><span data-receiver-label hidden>机身（不含天线）</span><bdi data-size="body" dir="ltr"></bdi></p>
+              <p data-mounted hidden><span>含支架的安装尺寸</span><bdi data-size="mounted" dir="ltr"></bdi></p>
+              <small data-estimate hidden>含暂估 / 待核对</small>
+            </section>
+            <div id="edit-fields"></div>
+            <button type="button" id="save-layout">保存当前布局</button>
+          </section>
+          <section id="wiring-panel" role="tabpanel" aria-labelledby="tab-wiring" hidden>
+            <div class="wiring-fields">
+              <label class="field"><span>线缆类型</span><select id="wiring-type"></select></label>
+              <label class="field"><span>追踪线路</span><select id="wiring-route"></select></label>
+            </div>
+            <div id="wiring-endpoints" class="wiring-endpoints" aria-live="polite" hidden>
+              <div><b>A</b><span id="wiring-source"></span></div>
+              <div><b>B</b><span id="wiring-target"></span></div>
+            </div>
+            <p id="wiring-length" hidden></p>
+            <div class="wiring-key"><span class="wiring-solid">明线</span><span class="wiring-dashed">暗线</span></div>
+            <p id="wiring-reference">海运录播和 HY300 已计入走线。图上长度不含接头和预留，安装前复核。</p>
+          </section>
+          <p id="height-note"></p>
+        </div>
+      </aside>
+    </div>
+    <p id="file-status" role="status" hidden></p>
+    <dialog id="booth-power" aria-labelledby="power-title">
+      <header class="power-head">
+        <div><small dir="ltr">GITEX GLOBAL · H3-A42</small><h2 id="power-title" data-power-text="power">展位用电</h2></div>
+        <form method="dialog"><button id="power-close" aria-label="关闭窗口" autofocus>×</button></form>
+      </header>
+      <section class="power-body">
+        <div class="power-figures">
+          <div><span data-power-text="load"></span><strong id="power-known" dir="ltr"></strong></div>
+          <div><span data-power-text="capacity"></span><strong id="power-capacity" dir="ltr"></strong></div>
+        </div>
+        <p class="power-note" data-power-text="note"></p>
+        <details id="power-pending"><summary><span data-power-text="pending"></span> · <b id="power-pending-count"></b></summary><p id="power-pending-items"></p></details>
+        <h3 data-power-text="zones"></h3>
+        <div id="power-zones"></div>
+        <div class="power-energy">
+          <label for="power-hours"><span data-power-text="hours"></span><input type="number" id="power-hours" min="0" step="any" inputmode="decimal" placeholder="h"></label>
+          <div><span data-power-text="energy"></span><output for="power-hours" id="power-energy" dir="ltr">—</output></div>
+        </div>
+        <details class="power-original">
+          <summary><span><span data-power-text="original"></span> · <bdi>H3-A52</bdi></span><bdi id="power-original-known"></bdi></summary>
+          <p data-power-text="originNote"></p><div id="power-original-zones"></div>
+        </details>
+      </section>
+    </dialog>
+    <dialog id="placement-warning" aria-labelledby="placement-heading" aria-describedby="placement-conflict">
+      <h2 id="placement-heading">请调整位置</h2>
+      <p id="placement-conflict"></p>
+      <form method="dialog"><button type="submit" class="primary" autofocus>继续调整</button></form>
+    </dialog>
   </main>
-  <footer><span><i class="dot"></i> THREE.JS / WEBGL</span><span>IQ × Q-NEX</span></footer>
-</body></html>
+</body>
+</html>

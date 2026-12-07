@@ -7,9 +7,9 @@
   <title>展位 3D</title>
   <script type="module" crossorigin src="./assets/plan-picker-CzHT3ozB.js"></script>
   <script type="module" crossorigin src="./assets/wiring-BNuLS0XR.js"></script>
-  <script type="module" crossorigin src="./assets/main-D8QggTRu.js"></script>
+  <script type="module" crossorigin src="./assets/main-DmOxS_7d.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/plan-picker-BrceOckA.css">
-  <link rel="stylesheet" crossorigin href="./assets/main-cihTotid.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-BJC9xijd.css">
 </head>
 <body data-booth-root="./" data-booth-plan="sea-freight">
   <main>
@@ -19,21 +19,21 @@
         <div><h1 id="scene-title">迪拜海运展</h1><p class="mode"><span>展位 3D</span><span id="size" dir="ltr"></span></p></div>
       </div>
       <div class="actions">
-        <a id="plan-link" href="sea-freight/"><span class="back-arrow" aria-hidden="true">←</span> 展位平面图</a>
-        <select id="booth-plan" aria-label="切换展位方案" title="切换展位方案"></select>
+        <a id="plan-link" data-mobile-tool href="sea-freight/"><span class="back-arrow" aria-hidden="true">←</span> 展位平面图</a>
+        <select id="booth-plan" data-mobile-tool aria-label="切换展位方案" title="切换展位方案"></select>
         <select id="language" aria-label="语言"></select>
-        <div class="history-group" role="group" aria-label="布局历史">
+        <div class="history-group" data-mobile-tool role="group" aria-label="布局历史">
           <button id="undo" type="button" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled>↶</button>
           <button id="redo" type="button" title="重做 (Ctrl+Shift+Z)" aria-label="重做" disabled>↷</button>
           <button id="reset-layout" type="button" disabled>重置布局</button>
         </div>
         <input id="scene-file" type="file" accept=".json,application/json" hidden>
-        <button id="open-scene" type="button">打开方案</button>
-        <button id="export-layout" type="button">导出布局 JSON</button>
-        <button id="export-png" class="primary" type="button" disabled>导出 PNG</button>
+        <button id="open-scene" data-mobile-tool type="button">打开方案</button>
+        <button id="export-layout" data-mobile-tool type="button">导出布局 JSON</button>
+        <button id="export-png" data-mobile-tool class="primary" type="button" disabled>导出 PNG</button>
         <details id="booth-more" hidden>
           <summary><span>更多</span> ▾</summary>
-          <div><button id="open-power" type="button" aria-haspopup="dialog" aria-controls="booth-power"><span>展位用电</span><bdi></bdi></button></div>
+          <div><section id="mobile-tools" hidden><div id="mobile-views" role="group"></div></section><button id="open-power" type="button" aria-haspopup="dialog" aria-controls="booth-power"><span>展位用电</span><bdi></bdi></button></div>
         </details>
       </div>
     </header>
@@ -41,14 +41,14 @@
       <section class="drawing" aria-label="三维展位场景">
         <div class="toolbar">
           <div class="view-group" role="group" aria-label="视角">
-            <button type="button" data-view="overview">鸟瞰剖视</button>
-            <button type="button" data-view="front">正视</button>
+            <button type="button" data-view="overview" data-mobile-tool="view">鸟瞰剖视</button>
+            <button type="button" data-view="front" data-mobile-tool="view">正视</button>
             <button type="button" data-view="entrance">入口视角</button>
             <button type="button" data-view="top">俯视</button>
-            <button type="button" data-view="left">左墙</button>
-            <button type="button" data-view="right">右墙</button>
+            <button type="button" data-view="left" data-mobile-tool="view">左墙</button>
+            <button type="button" data-view="right" data-mobile-tool="view">右墙</button>
           </div>
-          <div class="zoom-group">
+          <div class="zoom-group" data-mobile-tool>
             <button type="button" id="zoom-out" title="缩小" aria-label="缩小">−</button>
             <button type="button" id="zoom-in" title="放大" aria-label="放大">+</button>
             <button type="button" id="fit-view">适合窗口</button>

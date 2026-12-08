@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GITEX 2026 海运版布局快照</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#142f32;background:#edf4f2}body{margin:0}main{max-width:1120px;margin:auto;padding:clamp(14px,4vw,40px)}
+h1{font-size:clamp(1.65rem,3.7vw,2.8rem);margin:.6rem 0}.intro{line-height:1.55;max-width:54em;margin:.5rem 0 1.2rem}a{color:#145c63}nav a+ a{margin-left:1rem}
+#versions{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}button{font:inherit;color:#164b4c;background:#fff;border:1px solid #90aaa7;border-radius:9px;padding:.64em .78em;cursor:pointer}button[aria-selected=true]{background:#164b4c;color:white;border-color:#164b4c}
+figure{margin:0;overflow:hidden;border:1px solid #cad8d5;border-radius:12px;background:white}img{display:block;width:100%;height:auto}figcaption{padding:.7rem 1rem;line-height:1.5}figcaption a{white-space:nowrap}[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #b04c10;outline-offset:2px}
+</style></head><body><main>
+<nav><a href="../3d/?lang=zh&amp;quality=high">打开实时 3D</a><a href="../?lang=zh">回到海运平面图</a></nav>
+<h1>海运版 · 布局快照</h1>
+<p class="intro">GITEX 2026 · H3-A42。点击日期，以同一视角比较位置。只收录可核对的版本，不等同于从初稿开始的完整历史。快照只读，不影响 3D 页面里保存的布局。</p>
+<div id="versions" role="tablist" aria-label="布局版本"><button type="button" role="tab" id="tab-v1" aria-controls="v1" aria-selected="false" tabindex="-1">12/03 · 早期高保真</button>
+<button type="button" role="tab" id="tab-v2" aria-controls="v2" aria-selected="false" tabindex="-1">12/06 · 现场摆位</button>
+<button type="button" role="tab" id="tab-v3" aria-controls="v3" aria-selected="false" tabindex="-1">12/07 · 右墙调整</button>
+<button type="button" role="tab" id="tab-v4" aria-controls="v4" aria-selected="false" tabindex="-1">12/07 · 双层板</button>
+<button type="button" role="tab" id="tab-v5" aria-controls="v5" aria-selected="true" tabindex="0">12/08 · 现场位置</button></div><figure role="tabpanel" tabindex="0" id="v1" aria-labelledby="tab-v1" hidden><img loading=lazy src="01-2026-12-03-5284285.webp" alt="12/03 · 早期高保真：广告机仍是靠后墙右侧的早期模型位置。"><figcaption>广告机仍是靠后墙右侧的早期模型位置。 <a href="https://github.com/ToastmastersLee/q/commit/528428597d3fb08acce8cd2236e9a7228987e09b">发布记录 5284285</a></figcaption></figure>
+<figure role="tabpanel" tabindex="0" id="v2" aria-labelledby="tab-v2" hidden><img loading=lazy src="02-2026-12-06-b506892.webp" alt="12/06 · 现场摆位：入口右侧依次为广告机、HAS10 和展柜。"><figcaption>入口右侧依次为广告机、HAS10 和展柜。 <a href="https://github.com/ToastmastersLee/q/commit/b506892716276998ccaaac33afaccaccdbf17a25">发布记录 b506892</a></figcaption></figure>
+<figure role="tabpanel" tabindex="0" id="v3" aria-labelledby="tab-v3" hidden><img loading=lazy src="03-2026-12-07-743405e.webp" alt="12/07 · 右墙调整：HAS10 往内移，广告机仍在入口右侧。"><figcaption>HAS10 往内移，广告机仍在入口右侧。 <a href="https://github.com/ToastmastersLee/q/commit/743405e9ef6d68d3dcab37968a8ea7023eb42dbc">发布记录 743405e</a></figcaption></figure>
+<figure role="tabpanel" tabindex="0" id="v4" aria-labelledby="tab-v4" hidden><img loading=lazy src="04-2026-12-07-ffe0aa8.webp" alt="12/07 · 双层板：右墙加入 HY300 小层板和录播试摆层，广告机仍在右前。"><figcaption>右墙加入 HY300 小层板和录播试摆层，广告机仍在右前。 <a href="https://github.com/ToastmastersLee/q/commit/ffe0aa816f62fbb8a4bcca3378d7fb6f266f14f2">发布记录 ffe0aa8</a></figcaption></figure>
+<figure role="tabpanel" tabindex="0" id="v5" aria-labelledby="tab-v5"><img decoding=async src="05-2026-12-08-as-built.webp" alt="12/08 · 现场位置：广告机移到左墙后角，在后墙与左柜之间，屏面朝向展位内部。"><figcaption>广告机移到左墙后角，在后墙与左柜之间，屏面朝向展位内部。</figcaption></figure><script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function set(tab,save=false){
+ for(const t of tabs){const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on}
+ if(save)history.replaceState(null,'','#'+tab.getAttribute('aria-controls'));
+}
+function fromHash(){set(tabs.find(t=>'#'+t.getAttribute('aria-controls')===location.hash)||tabs.at(-1))}
+for (const [i,t] of tabs.entries()){t.addEventListener('click',()=>set(t,true));t.addEventListener('keydown',e=>{const ix={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(ix!==undefined){e.preventDefault();set(tabs[ix],true);tabs[ix].focus()}})}
+window.addEventListener('hashchange',fromHash);fromHash();
+</script></main></body></html>

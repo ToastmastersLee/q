@@ -7,7 +7,7 @@
   <title>展位 3D</title>
   <script type="module" crossorigin src="./assets/plan-picker-CzHT3ozB.js"></script>
   <script type="module" crossorigin src="./assets/wiring-BNuLS0XR.js"></script>
-  <script type="module" crossorigin src="./assets/main-CuVk-E-i.js"></script>
+  <script type="module" crossorigin src="./assets/main-D8_a0-FI.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/plan-picker-BrceOckA.css">
   <link rel="stylesheet" crossorigin href="./assets/main-lmFKQvcB.css">
 </head>
@@ -28,12 +28,16 @@
           <button id="reset-layout" type="button" disabled>重置布局</button>
         </div>
         <input id="scene-file" type="file" accept=".json,application/json" hidden>
-        <button id="open-scene" data-mobile-tool type="button">打开方案</button>
-        <button id="export-layout" data-mobile-tool type="button">导出布局 JSON</button>
         <button id="export-png" data-mobile-tool class="primary" type="button" disabled>导出 PNG</button>
-        <details id="booth-more" hidden>
+        <details id="booth-more">
           <summary><span>更多</span> ▾</summary>
-          <div><section id="mobile-tools" hidden><div id="mobile-views" role="group"></div></section><button id="open-power" type="button" aria-haspopup="dialog" aria-controls="booth-power"><span>展位用电</span><bdi></bdi></button><a class="history-link" href="sea-freight/history/" lang="zh-CN">布局快照</a></div>
+          <div>
+            <button id="open-scene" type="button">打开方案</button>
+            <button id="export-layout" type="button">导出布局 JSON</button>
+            <section id="mobile-tools" hidden><div id="mobile-views" role="group"></div></section>
+            <button id="open-power" type="button" aria-haspopup="dialog" aria-controls="booth-power"><span>展位用电</span><bdi></bdi></button>
+            <a class="history-link" href="sea-freight/history/" lang="zh-CN">布局快照</a>
+          </div>
         </details>
       </div>
     </header>

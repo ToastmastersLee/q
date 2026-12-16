@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>展位平面图</title>
+  <script type="module" crossorigin src="../assets/ise-plan-BuMuYqBm.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/saved-layout-AMeV2D32.js">
+  <link rel="modulepreload" crossorigin href="../assets/layout-edits-7ioKQld0.js">
+  <link rel="modulepreload" crossorigin href="../assets/floor-plan-BS5VkgSr.js">
+  <link rel="modulepreload" crossorigin href="../assets/scene-CEnkMsaV.js">
+  <link rel="stylesheet" crossorigin href="../assets/saved-layout-BrceOckA.css">
+  <link rel="stylesheet" crossorigin href="../assets/floor-plan-BVEhddlh.css">
+</head>
+<body data-booth-root="../" data-booth-plan="ise">
+  <main>
+    <header>
+      <nav><a id="booth-link" href="../">展位空间实验室</a><div class="plan-actions"><a id="scene-link" href="#">查看 3D</a><a id="history" hidden href="../sea-freight/history/" lang="zh-CN">布局快照</a><select id="booth-plan" aria-label="切换展位方案" title="切换展位方案"></select>
+        <select id="language" aria-label="语言"></select></div></nav>
+      <div class="title-row">
+        <div><span class="event" lang="en"></span><h1>展位平面图</h1></div>
+        <div class="sheet-meta"><p class="dimensions" dir="ltr"><b id="size"></b> <span id="area"></span></p><small>方案示意</small></div>
+      </div>
+      <div class="versions"><button id="initial" aria-pressed="true">初始布局</button><button id="saved" aria-pressed="false" disabled>已保存布局</button></div>
+    </header>
+    <section class="drawing" aria-label="展位平面图">
+      <div class="board">
+        <div id="viewport" tabindex="0" aria-label="展位平面图">
+          <div id="sheet"><img id="plan" alt="" draggable="false"></div>
+        </div>
+      </div>
+      <footer>
+        <ul class="legend" aria-label="图例">
+          <li><i class="wall"></i>墙体</li><li><i class="floor"></i>地面陈设</li><li><i class="overhead"></i>上部投影</li>
+        </ul>
+        <div class="zoom" dir="ltr">
+          <button id="out" type="button" aria-label="缩小" title="缩小">−</button>
+          <output id="scale" aria-live="polite">100%</output>
+          <button id="in" type="button" aria-label="放大" title="放大">+</button>
+          <button id="fit" type="button">适合窗口</button>
+        </div>
+      </footer>
+      <aside class="features" aria-labelledby="features-title">
+        <h2 id="features-title">图中编号</h2><ol id="features"></ol>
+        <p id="estimates">桌椅和讲台位置为示意。</p>
+      </aside>
+    </section>
+  </main>
+
+</body>
+</html>

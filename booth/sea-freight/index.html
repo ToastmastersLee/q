@@ -4,26 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="data:,">
-  <title>迪拜海运展平面图</title>
-  <script type="module" crossorigin src="../assets/sea-freight-plan-i2_SxC7-.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/plan-picker-DH7Rvq_O.js">
-  <link rel="stylesheet" crossorigin href="../assets/plan-picker-BrceOckA.css">
-  <link rel="stylesheet" crossorigin href="../assets/sea-freight-plan-W2EHQXFb.css">
+  <title>展位平面图</title>
+  <script type="module" crossorigin src="../assets/sea-freight-plan-DJDrQ3Oa.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/saved-layout-AMeV2D32.js">
+  <link rel="modulepreload" crossorigin href="../assets/layout-edits-7ioKQld0.js">
+  <link rel="modulepreload" crossorigin href="../assets/floor-plan-BS5VkgSr.js">
+  <link rel="modulepreload" crossorigin href="../assets/brief.json-DbFmzZDP.js">
+  <link rel="stylesheet" crossorigin href="../assets/saved-layout-BrceOckA.css">
+  <link rel="stylesheet" crossorigin href="../assets/floor-plan-BVEhddlh.css">
 </head>
 <body data-booth-root="../" data-booth-plan="sea-freight">
   <main>
     <header>
-      <nav><a id="booth-link" href="../">展位空间实验室</a><div class="plan-actions"><a id="scene-link" href="./3d/">查看 3D</a><a href="./history/" lang="zh-CN">布局快照</a><select id="booth-plan" aria-label="切换展位方案" title="切换展位方案"></select>
+      <nav><a id="booth-link" href="../">展位空间实验室</a><div class="plan-actions"><a id="scene-link" href="#">查看 3D</a><a id="history" hidden href="../sea-freight/history/" lang="zh-CN">布局快照</a><select id="booth-plan" aria-label="切换展位方案" title="切换展位方案"></select>
         <select id="language" aria-label="语言"></select></div></nav>
       <div class="title-row">
-        <div><span class="event" lang="en">GITEX GLOBAL DUBAI 2026</span><h1>迪拜海运展平面图</h1></div>
+        <div><span class="event" lang="en"></span><h1>展位平面图</h1></div>
         <div class="sheet-meta"><p class="dimensions" dir="ltr"><b id="size"></b> <span id="area"></span></p><small>方案示意</small></div>
       </div>
+      <div class="versions"><button id="initial" aria-pressed="true">初始布局</button><button id="saved" aria-pressed="false" disabled>已保存布局</button></div>
     </header>
     <section class="drawing" aria-label="展位平面图">
       <div class="board">
         <div id="viewport" tabindex="0" aria-label="展位平面图">
-          <div id="sheet"><img id="plan" src="../assets/plan-DRheBmc-.svg" alt="迪拜海运展平面图" draggable="false"></div>
+          <div id="sheet"><img id="plan" alt="" draggable="false"></div>
         </div>
       </div>
       <footer>
@@ -39,9 +43,10 @@
       </footer>
       <aside class="features" aria-labelledby="features-title">
         <h2 id="features-title">图中编号</h2><ol id="features"></ol>
-        <p>桌椅和讲台位置为示意。</p>
+        <p id="estimates">桌椅和讲台位置为示意。</p>
       </aside>
     </section>
-  </main>
+  </main>
+
 </body>
 </html>

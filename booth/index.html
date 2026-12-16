@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="data:,">
   <title>展位 3D</title>
-  <script type="module" crossorigin src="./assets/plan-picker-CzHT3ozB.js"></script>
+  <script type="module" crossorigin src="./assets/plan-picker-aDG5JI5N.js"></script>
   <script type="module" crossorigin src="./assets/wiring-B68bxKCD.js"></script>
-  <script type="module" crossorigin src="./assets/main-D7qhDq3f.js"></script>
+  <script type="module" crossorigin src="./assets/main-q9MxiXEQ.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/plan-picker-BrceOckA.css">
-  <link rel="stylesheet" crossorigin href="./assets/main-lmFKQvcB.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-BE8B66SW.css">
 </head>
 <body data-booth-root="./" data-booth-plan="sea-freight">
   <main>
@@ -33,6 +33,7 @@
           <summary><span>更多</span> ▾</summary>
           <div>
             <button id="open-scene" type="button">打开方案</button>
+            <button id="save-layout" type="button">保存方案</button>
             <button id="export-layout" type="button">导出布局 JSON</button>
             <section id="mobile-tools" hidden><div id="mobile-views" role="group"></div></section>
             <button id="open-power" type="button" aria-haspopup="dialog" aria-controls="booth-power"><span>展位用电</span><bdi></bdi></button>
@@ -98,7 +99,6 @@
               <small data-estimate hidden>含暂估 / 待核对</small>
             </section>
             <div id="edit-fields"></div>
-            <button type="button" id="save-layout">保存当前布局</button>
           </section>
           <section id="wiring-panel" role="tabpanel" aria-labelledby="tab-wiring" hidden>
             <div class="wiring-fields">

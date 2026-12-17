@@ -5,8 +5,9 @@
   let s = M.defaults(),
     drag = null, grabOffset;
   s.coverage = C.defaults();
-  s.s350Count = 1;
-  const panel = coveragePanel(s.coverage, draw);
+  s.s330Count = 1;
+  const panel = coveragePanel(s.coverage, draw, () => M.displaySpec(s));
+  M.bindEquipment(() => s, () => {panel(); draw()});
   const svg = $('#plan');
   const syncPresenter = MeetingPresenter.bindControls(() => s, draw);
   M.initTheme();
@@ -97,9 +98,9 @@
   };
   $('#apply').onclick = () => apply(false);
   $('#reset').onclick = () => apply(true);
-  $('#s350-count').onchange = (e) => {
-    s.s350Count = Number(e.target.value);
-    if (s.s350Count === 2 && (!s.devices.s350b || Math.hypot(s.devices.s350b.x-s.devices.s350.x,s.devices.s350b.z-s.devices.s350.z)<.26)) s.devices.s350b = C.secondMic(s.room, s.devices.s350);
+  $('#s330-count').onchange = (e) => {
+    s.s330Count = Number(e.target.value);
+    if (s.s330Count === 2 && (!s.devices.s330b || Math.hypot(s.devices.s330b.x-s.devices.s330.x,s.devices.s330b.z-s.devices.s330.z)<.26)) s.devices.s330b = C.secondMic(s.room, s.devices.s330);
     draw();
   };
   $('#door').onchange = (e) => {

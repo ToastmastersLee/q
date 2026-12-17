@@ -40,3 +40,13 @@ header .header-spacer {flex:1}
 #sample-dialog button,#sample-dialog a{font:500 14px system-ui;color:#203638;background:#fff;border:1px solid #aebaaf;border-radius:5px;padding:.4rem .65rem;text-decoration:none}
 #sample-dialog button[aria-pressed=true]{background:#d9eae3}
 #sample-dialog a{margin-inline-start:auto}
+
+.table-caption {fill:#fff;stroke:#443426;stroke-width:.046;paint-order:stroke;pointer-events:none}
+#pane-devices .field select {width:100%;min-width:0}
+#pane-devices [hidden],.coverage [hidden] {display:none}
+#pane-devices .field {margin-block:.48rem}
+#pane-devices .field span {font-weight:600}
+
+.label3d {transform:none;line-height:1.25}
+.label3d::before {content:'';position:absolute;left:var(--sx);top:var(--sy);height:1px;width:var(--length);background:var(--accent);transform-origin:left;transform:rotate(var(--angle));opacity:.8}
+@media (max-width:560px) {.label3d {font-size:10px;padding:3px 4px}}

@@ -15,6 +15,14 @@
     for (const [size, dimensions] of Object.entries({
         55:[1226,699,63], 65:[1447,823,63], 75:[1668,948,67]
     })) auxiliary[size] = register('auxiliary-tv/' + size, dimensions, 'television');
+    // IQTouch HN1000 Pro brochure, nominal panel envelope (excludes removable camera).
+    for (const [size, dimensions] of Object.entries({
+        65:[1501,930,115], 75:[1723,1055,115], 86:[1968,1194,115]
+    })) {
+        const id='hn1000-pro/'+size;
+        register(id, dimensions, 'interactive');
+        models[id].camera = {heightAboveTop:.047, lensOffset:.04, field:[110,70]};
+    }
     // Project-specific envelope from the Ethiopian Airlines classroom drawing.
     register('qa1400-pro/86-aviation', [1968,1194,87], 'interactive', [1895,1066]);
     const ledByName = Object.create(null);

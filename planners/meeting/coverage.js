@@ -3,6 +3,12 @@ window.MeetingCoverage = (() => {
   const optics = { wide: [80, 42], tele: [8, 3.5] };
   const defaults = () => ({ lens: 'wide', pan: 0, tilt: 0, camera: false, mic: false });
   const mount = (room) => ({ x: room.width / 2, y: Math.min(2.23, room.height - 0.19), z: 0.32 });
+  // Local +Z points into the room. Both views place the lens at the same panel offset.
+  function panelLens(spec, center={x:0,y:1.65,z:.0075+spec.depthMm/2000}, yaw=0) {
+    const depth = spec.depthMm/2000 + spec.camera.lensOffset;
+    return {x:center.x+Math.sin(yaw)*depth, y:center.y+spec.heightMm/2000+spec.camera.heightAboveTop,
+            z:center.z+Math.cos(yaw)*depth, field:spec.camera.field, yaw};
+  }
   const rad = (degrees) => (degrees * Math.PI) / 180;
   const dot = (a, b) => a.reduce((sum, n, i) => sum + n * b[i], 0);
   const add = (a, b, scale = 1) => a.map((n, i) => n + b[i] * scale);
@@ -27,13 +33,13 @@ window.MeetingCoverage = (() => {
   // Intersect the four optical half-spaces with the six room half-spaces.
   // Each plane is n.p <= k. Sorting its vertices gives the clipped mesh faces.
   function frustum(room, settings, anchor = mount(room), lensDepth = 0.2575 * 0.55) {
-    const pan = rad(settings.pan),
-      tilt = rad(settings.tilt);
+    const pan = anchor.field ? anchor.yaw : rad(settings.pan),
+      tilt = anchor.field ? 0 : rad(settings.tilt);
     const forward = [Math.sin(pan) * Math.cos(tilt), Math.sin(tilt), Math.cos(pan) * Math.cos(tilt)];
     const right = [Math.cos(pan), 0, -Math.sin(pan)],
       up = cross(forward, right);
-    const origin = add([anchor.x, anchor.y + 0.21 * 0.55, anchor.z], forward, lensDepth);
-    const [horizontal, vertical] = optics[settings.lens].map((a) => Math.tan(rad(a) / 2));
+    const origin = anchor.field ? [anchor.x,anchor.y,anchor.z] : add([anchor.x, anchor.y + 0.21 * 0.55, anchor.z], forward, lensDepth);
+    const [horizontal, vertical] = (anchor.field || optics[settings.lens]).map((a) => Math.tan(rad(a) / 2));
     const planes = [
       [[1, 0, 0], room.width],
       [[-1, 0, 0], 0],
@@ -120,5 +126,5 @@ window.MeetingCoverage = (() => {
     }
     return [...half(sorted), ...half([...sorted].reverse())];
   }
-  return { defaults, valid, optics, mount, secondMic, frustum, radius: 6 };
+  return { defaults, valid, optics, mount, panelLens, secondMic, frustum, radius: 5 };
 })();

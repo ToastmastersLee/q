@@ -9,7 +9,9 @@ window.drawMeetingPlan = function (s, svg, showTableSize) {
   svg.setAttribute('viewBox', `-1.5 -1.2 ${r.width + 3} ${r.depth + 2.4}`);
   let text = (x, y, v, size = 0.23) =>
     `<text class="plan-name" x="${x}" y="${y}" text-anchor="middle" fill="${document.documentElement.dataset.theme === 'dark' ? '#d8edf5' : '#173c50'}" font-size="${size}" font-family="sans-serif">${esc(v)}</text>`;
-  const micIds = ['s350', 's350b'].slice(0, s.s350Count);
+  const ifp = M.displaySpec(s), center = r.width/2;
+  const lens = ifp.camera ? C.panelLens(ifp, {x:center,y:1.65,z:.0075+ifp.depthMm/2000}) : C.mount(r);
+  const micIds = ['s330', 's330b'].slice(0, s.s330Count);
   let overlay =
     '<defs><clipPath id="bounds"><rect width="' +
     r.width +
@@ -17,7 +19,7 @@ window.drawMeetingPlan = function (s, svg, showTableSize) {
     r.depth +
     '"/></clipPath></defs><g pointer-events="none" clip-path="url(#bounds)">';
   if (s.coverage.camera) {
-    const view = C.frustum(r, s.coverage);
+    const view = C.frustum(r, s.coverage, lens);
     overlay += `<polygon points="${view.footprint.map((p) => p.join(',')).join(' ')}" fill="#429be5" fill-opacity=".16" stroke="#2279b9" stroke-width=".035"/><line x1="${view.origin[0]}" y1="${view.origin[2]}" x2="${view.end[0]}" y2="${view.end[2]}" stroke="#2279b9" stroke-width=".035" stroke-dasharray=".12 .08"/>`;
   }
   if (s.coverage.mic)
@@ -36,22 +38,26 @@ window.drawMeetingPlan = function (s, svg, showTableSize) {
       out += `<rect x="${x - 0.2}" y="${z - 0.25}" width=".4" height=".5" rx=".1" fill="${FurnitureCatalog.meeting.colors.seat}"/>`;
   }
   out += overlay;
-  if (s.showNdp600) {
+  if (s.showPodium) {
     const {id, width, depth, computerZ} = MeetingPresenter.stand(s);
     const {x, z} = MeetingPresenter.position(s);
-    const {computerWidth, computerDepth} = MeetingPresenter;
+    const desktop = s.podiumModel==='NDP600';
+    const computerWidth = desktop ? MeetingPresenter.computerWidth : width*.8;
+    const computerDepth = desktop ? MeetingPresenter.computerDepth : depth*.65;
     out += `<g class="device" data-device="presenter" transform="translate(${x} ${z})">
       <rect data-furniture="${id}" x="${-width/2}" y="${-depth/2}" width="${width}" height="${depth}" rx=".035" fill="#e5e5e0" stroke="#667d87" stroke-width=".025"/>
-      <rect data-model="NDP600" x="${-computerWidth/2}" y="${computerZ-computerDepth/2}" width="${computerWidth}" height="${computerDepth}" rx=".025" fill="#273741"/>
+      <rect data-model="${s.podiumModel}" x="${-computerWidth/2}" y="${computerZ-computerDepth/2}" width="${computerWidth}" height="${computerDepth}" rx=".025" fill="#273741"/>
       <rect x="${-computerWidth*.45}" y="${computerZ-computerDepth*.40}" width="${computerWidth*.72}" height="${computerDepth*.80}" fill="#50b3de"/>
-      ${text(0, depth/2+.21, 'NDP600', .18)}</g>`;
+      ${text(0, depth/2+.21, s.podiumModel, .18)}</g>`;
   }
-  const ifp=DisplayAssets.models['meeting/generic-ifp'];
-  out +=
-    `<rect data-screen-id="ifp" x="${r.width/2 - ifp.widthMm/2000}" y=".0075" width="${ifp.widthMm/1000}" height="${ifp.depthMm/1000}" fill="#167b8a"/>` +
-    text(r.width / 2 - ifp.widthMm/2000 + .02, .5, M.t('ifp'), .18) +
-    `<circle cx="${r.width / 2}" cy="${C.mount(r).z}" r=".12" fill="#23465d"/>` +
-    text(r.width / 2 + .9, .62, M.t('camera'), .18);
+  out += `<rect data-screen-id="ifp" data-model="${s.displayModel}" x="${center-ifp.widthMm/2000}" y=".0075" width="${ifp.widthMm/1000}" height="${ifp.depthMm/1000}" fill="#167b8a"/>`;
+  if (ifp.camera) {
+    out += `<rect x="${center-.115}" y=".03" width=".23" height=".135" rx=".045" fill="#192d3c"/>`
+      + text(center,.44,'HN1000 Pro',.20);
+  } else {
+    out += `<circle cx="${center}" cy="${lens.z}" r=".12" fill="#23465d"/>`
+      + text(center-.85,.45,'QA1400 Pro',.18)+text(center+.85,.45,'CV810 Gen 2',.18);
+  }
   let dx = s.door === 'left' ? 0 : r.width,
     sign = s.door === 'left' ? -1 : 1;
   for (const doorZ of s.doorCount === 2 ? [1.4, r.depth - 1.4] : [r.depth - 1.4])
@@ -59,19 +65,36 @@ window.drawMeetingPlan = function (s, svg, showTableSize) {
   out +=
     `<rect x="${dx + sign * 0.3 - 0.12}" y="${r.depth - 2.45}" width=".24" height=".35" fill="#198799"/>` +
     text(dx + sign * 0.8, r.depth - 2.55, M.t('booking'), 0.19);
-  for (const [id, col] of [['laptop', '#2f65aa'], ...micIds.map((id) => [id, '#e69838'])]) {
-    let p = s.devices[id];
-    out +=
-      `<g class="device" data-device="${id}" transform="translate(${p.x} ${p.z})">${id !== 'laptop' ? '<rect x="-.30" y="-.26" width=".60" height=".52" rx=".13" fill="#1d252b"/><rect x="-.23" y=".09" width=".46" height=".09" rx=".04" fill="#8b9499"/><circle cx="0" cy=".13" r=".025" fill="#eee"/>' : `<circle r=".32" fill="${col}"/><text text-anchor="middle" y=".07" fill="white" font-size=".16">PC</text>`}</g>` +
-      text(
-        p.x,
-        p.z + 0.58,
-        id === 'laptop' ? M.t(id) : 'S350' + (micIds.length === 2 ? ' ' + (micIds.indexOf(id) + 1) : ''),
-        0.19,
-      );
+  // A fine outline keeps labels legible on both the tabletop and the pickup overlay.
+  function caption(x,z,name) {
+    return text(x,z,name,.175).replace('class="plan-name"', 'class="plan-name table-caption"');
   }
-  let laptop = s.devices.laptop;
-  out += `<rect x="${laptop.x + 0.23}" y="${laptop.z - 0.12}" width=".26" height=".12" rx=".05" fill="#111c22"/>`;
+  function symbol(id,body) {
+    const p=s.devices[id];
+    return `<g class="device" data-device="${id}" transform="translate(${p.x} ${p.z})">${body}</g>`;
+  }
+  const wp=s.devices.wp50;
+  out+=symbol('wp50',`<rect x="-.18" y="-.10" width=".36" height=".20" rx=".035" fill="#262d32"/>
+    <path d="M-.14 -.09v-.10M.14 -.09v-.10" stroke="#23272a" stroke-width=".025"/>
+    <circle cx="-.13" cy=".05" r=".018" fill="#74ede2"/>`)+caption(wp.x,wp.z+.30,'WP50');
+  for (const id of micIds) {
+    const p=s.devices[id];
+    out+=symbol(id,`<rect x="-.16" y="-.16" width=".32" height=".32" rx=".09" transform="rotate(45)" fill="#212b36"/>
+      <circle cy=".05" r=".048" fill="#192735" stroke="#44ead5" stroke-width=".015"/>`)
+      + caption(p.x,p.z+.39,'S330'+(micIds.length>1?' '+(micIds.indexOf(id)+1):''));
+  }
+  const laptop=s.devices.laptop;
+  const button=`<path d="M-.115 0H0" stroke="#15222a" stroke-width=".026"/>
+    <circle r=".067" fill="#162629"/><circle r=".042" fill="none" stroke="#36dfc5" stroke-width=".012"/>`;
+  const plug=M.attachedButton(s);
+  const attached=s.dongleCount ? `<g data-button="1" transform="translate(${plug.x-laptop.x} 0) scale(${plug.side} 1)">${button}</g>` : '';
+  out+=symbol('laptop',`<rect x="-.19" y="-.135" width=".38" height=".27" rx=".028" fill="#305d82"/>
+    <path d="M-.18 .105H.18" stroke="#9acded" stroke-width=".03"/>${attached}`)
+    +caption(laptop.x,laptop.z+.33,M.t('laptop'));
+  for (const [i,id] of M.looseIds.slice(0,Math.max(0,s.dongleCount-1)).entries()) {
+    out+=symbol(id,`<g data-button="${i+2}"><circle r=".10" fill="transparent"/>${button}</g>`);
+  }
+  if(s.dongleCount) out+=text(b.x,b.z+b.d/2+.31,M.t('dongle')+' × '+s.dongleCount,.18);
   if (showTableSize) {
     const x = b.x, y = b.z - b.d / 2 - 0.12;
     out += `<text x="${x}" y="${y}" text-anchor="middle" fill="var(--text)" stroke="var(--surface)" stroke-width=".06" paint-order="stroke" font-size=".21">${b.w.toFixed(2)} × ${b.d.toFixed(2)} m</text>`;

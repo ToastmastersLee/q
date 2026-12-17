@@ -4,17 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Meeting room</title>
-    <link rel="stylesheet" href="styles.css?v=20261118-tabs" />
-    <script defer src="coverage.js?v=20261118-tabs"></script>
-    <script defer src="coverage-ui.js?v=20261118-pickup"></script>
+    <link rel="stylesheet" href="styles.css?v=20261217-room" />
+    <script defer src="coverage.js?v=20261217-room"></script>
+    <script defer src="coverage-ui.js?v=20261217-room"></script>
     <script defer src="catalog-furniture.js"></script>
     <script defer src="../shared-planning/handoff.js"></script>
-    <script defer src="presenter.js?v=20261205-ndp600"></script>
-    <script defer src="common.js?v=20261205-ndp600"></script>
-    <script defer src="catalog-displays.js"></script>
-    <script defer src="plan-svg.js?v=20261205-ndp600"></script>
-    <script defer src="planner.js?v=20261205-ndp600"></script>
-    <script defer src="sidebar.js?v=20261118-tabs"></script>
+    <script defer src="presenter.js?v=20261217-room"></script>
+    <script defer src="common.js?v=20261217-room"></script>
+    <script defer src="catalog-displays.js?v=20261217-room"></script>
+    <script defer src="plan-svg.js?v=20261217-room"></script>
+    <script defer src="planner.js?v=20261217-room"></script>
+    <script defer src="sidebar.js?v=20261217-room"></script>
   </head>
   <body>
     <header>
@@ -83,13 +83,28 @@
           <p class="hint" data-t="note"></p>
         </section>
         <section class="pane" role="tabpanel" id="pane-devices" aria-labelledby="tab-devices" tabindex="0" hidden>
-          <label><input type="checkbox" id="show-ndp600" /> <span></span></label>
+          <label class="field"><span data-t="ifp"></span>
+            <select id="display-model">
+              <option value="hn1000-pro">HN1000 Pro</option>
+              <option value="qa1400-pro">QA1400 Pro</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="show-podium" /> <span></span></label>
+          <div data-podium-picker hidden>
+            <label class="field"><span data-t="podiumModel"></span>
+              <select id="podium-model"><option>NDP600</option><option>SL100</option><option>NDP200</option></select>
+            </label>
+          </div>
           <div data-stand-picker hidden>
             <label class="field"><span></span><select id="teaching-stand"></select></label>
           </div>
           <label class="field">
-            <span data-t="s350Count"> </span>
-            <select id="s350-count">
+            <span data-t="buttonCount"></span>
+            <select id="dongle-count"></select>
+          </label>
+          <label class="field">
+            <span data-t="s330Count"> </span>
+            <select id="s330-count">
               <option>0</option>
               <option selected>1</option>
               <option>2</option>

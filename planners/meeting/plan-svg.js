@@ -55,7 +55,10 @@ window.drawMeetingPlan = function (s, svg, showTableSize) {
     out += `<rect x="${center-.115}" y=".03" width=".23" height=".135" rx=".045" fill="#192d3c"/>`
       + text(center,.44,'HN1000 Pro',.20);
   } else {
-    out += `<circle cx="${center}" cy="${lens.z}" r=".12" fill="#23465d"/>`
+    out += `<g transform="translate(${center} ${lens.z})">
+      <rect x="-.14" y="-.08" width=".28" height=".16" rx=".025" fill="#242529"/>
+      <g transform="rotate(${-s.coverage.pan})"><rect x="-.064" y="-.07" width=".128" height=".19" rx=".045" fill="#434549"/>
+      <rect x="-.06" y=".09" width=".12" height=".035" rx=".01" fill="#16181c"/></g></g>`
       + text(center-.85,.45,'QA1400 Pro',.18)+text(center+.85,.45,'CV810 Gen 2',.18);
   }
   let dx = s.door === 'left' ? 0 : r.width,

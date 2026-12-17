@@ -2,7 +2,7 @@
 window.MeetingCoverage = (() => {
   const optics = { wide: [80, 42], tele: [8, 3.5] };
   const defaults = () => ({ lens: 'wide', pan: 0, tilt: 0, camera: false, mic: false });
-  const mount = (room) => ({ x: room.width / 2, y: Math.min(2.23, room.height - 0.19), z: 0.32 });
+  const mount = (room) => ({ x: room.width / 2, y: Math.min(2.26, room.height - 0.16), z: 0.125 });
   // Local +Z points into the room. Both views place the lens at the same panel offset.
   function panelLens(spec, center={x:0,y:1.65,z:.0075+spec.depthMm/2000}, yaw=0) {
     const depth = spec.depthMm/2000 + spec.camera.lensOffset;
@@ -32,13 +32,13 @@ window.MeetingCoverage = (() => {
   }
   // Intersect the four optical half-spaces with the six room half-spaces.
   // Each plane is n.p <= k. Sorting its vertices gives the clipped mesh faces.
-  function frustum(room, settings, anchor = mount(room), lensDepth = 0.2575 * 0.55) {
+  function frustum(room, settings, anchor = mount(room), lensDepth = 0.0575) {
     const pan = anchor.field ? anchor.yaw : rad(settings.pan),
       tilt = anchor.field ? 0 : rad(settings.tilt);
     const forward = [Math.sin(pan) * Math.cos(tilt), Math.sin(tilt), Math.cos(pan) * Math.cos(tilt)];
     const right = [Math.cos(pan), 0, -Math.sin(pan)],
       up = cross(forward, right);
-    const origin = anchor.field ? [anchor.x,anchor.y,anchor.z] : add([anchor.x, anchor.y + 0.21 * 0.55, anchor.z], forward, lensDepth);
+    const origin = anchor.field ? [anchor.x,anchor.y,anchor.z] : add([anchor.x, anchor.y + 0.112, anchor.z], forward, lensDepth);
     const [horizontal, vertical] = (anchor.field || optics[settings.lens]).map((a) => Math.tan(rad(a) / 2));
     const planes = [
       [[1, 0, 0], room.width],

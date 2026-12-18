@@ -29,3 +29,24 @@
 /* The engineering preview keeps the saved installation fixed while orbiting or changing quality. */
 [data-engineering-preview] :is(.room-controls,#scene-sidebar,#classroom-mode,#sidebar-toggle) { display:none !important; }
 .engineering-legend { position:absolute; left:14px; bottom:42px; padding:5px 10px; border-radius:5px; background:var(--card); color:var(--text); font-size:12px; pointer-events:none; }
+
+/* Keep routing choices readable within the same narrow pane as the controls. */
+#reinforcement-config{display:grid;gap:10px;margin-top:12px;padding-top:12px}
+#reinforcement-config .select-row{display:grid;gap:4px;grid-template-columns:minmax(0,1fr);margin:0}
+#reinforcement-config select{width:100%;max-width:100%}
+#s210-controls{padding:13px}
+#s210-controls .select-row{margin:0}
+#s210-controls .check-row{margin:0;font-size:12px;line-height:1.45;align-items:center}
+#s210-controls .check-row input{width:16px;height:16px;margin:0}
+#s210-controls #student-count-row{margin-top:12px}
+#s210-count-status{margin:9px 0 0}
+#audio-plan-summary details{margin-top:9px;color:var(--muted)}
+#audio-plan-summary summary{color:var(--accent-text)}
+#student-pickup-status{display:grid;gap:3px;line-height:1.5;margin-top:10px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);overflow-wrap:anywhere}
+#student-pickup-status strong{color:var(--accent-text)}
+#student-pickup-status.pickup-alert,#student-pickup-warning{border:1px solid var(--warning-border);border-inline-start:4px solid var(--orange);border-radius:8px;background:var(--warning-bg);color:var(--warning-text);padding:8px 10px}
+#student-pickup-status.pickup-alert strong{color:inherit}
+#student-pickup-warning{position:absolute;inset-inline:16px;bottom:40px;width:fit-content;max-width:calc(100% - 32px);margin:auto;font-weight:700;line-height:1.4;font-size:12px;box-shadow:var(--shadow);pointer-events:none}
+[data-classroom-mode="simulation"] #student-pickup-warning,[data-engineering-preview] #student-pickup-warning{display:none}
+@container(max-width:560px){#student-pickup-warning{bottom:36px;padding:6px 8px;font-size:11px}}
+@media(pointer:coarse){#student-pickup-controls .check-row,#student-s210-count{min-height:44px}}

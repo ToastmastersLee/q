@@ -1978,6 +1978,24 @@
     };
   };
 
+  // src/domain/speaker-mount.js
+  function speakerMount(room, point, index, count) {
+    if (point.mount) return { ...point, depth: point.y ?? point.depth };
+    const front = index < 2;
+    const rear = !front && index >= count - 2;
+    const left = point.x < room.width / 2;
+    return {
+      x: front || rear ? point.x : left ? 0 : room.width,
+      depth: front ? 0 : rear ? room.depth : point.y,
+      mount: front ? "front-wall" : rear ? "rear-wall" : "side-wall",
+      direction: front ? "rear" : rear ? "front" : left ? "right" : "left"
+    };
+  }
+  function speakerPoint(room, point, index, count) {
+    const { x, depth: depth2 } = speakerMount(room, point, index, count);
+    return { ...point, x, y: depth2 };
+  }
+
   // src/domain/layout.js
   var clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   var s210DirectHostTarget = { best: 80, limit: 95 };
@@ -2169,17 +2187,22 @@
     }
     return buildCoverageOptimizedS210Layout(width3, length);
   };
-  var buildSpeakerLayout = (width3, length) => {
-    const pairCount = Math.max(2, Math.ceil(length / 9.5));
+  var buildSpeakerLayout = (width3, length, pairCount = Math.max(2, Math.ceil(length / 9.5)), displaySize = "55") => {
+    if (!Number.isInteger(pairCount) || pairCount < 1) throw new RangeError("Expected complete PS610 pairs");
     const leftX = clamp(0.8, 0.3, width3 / 2);
     const rightX = clamp(width3 - 0.8, width3 / 2, width3 - 0.3);
     const nextSpeakers = [];
+    const panels = pairCount > 2 ? buildAuxDisplays(width3, length, displaySize) : [];
     for (let i = 0; i < pairCount; i++) {
-      const y = pairCount === 1 ? length / 2 : 1.5 + i * (length - 3) / (pairCount - 1);
+      let y = length * i / Math.max(1, pairCount - 1);
+      if (i > 0 && i < pairCount - 1) {
+        const panel = panels.find((p) => Math.abs(p.y - y) < 1);
+        if (panel) y = panel.y + (y <= panel.y ? -1 : 1);
+      }
       nextSpeakers.push({ id: nextSpeakers.length, x: leftX, y });
       nextSpeakers.push({ id: nextSpeakers.length, x: rightX, y });
     }
-    return nextSpeakers;
+    return nextSpeakers.map((p, i) => speakerPoint({ width: width3, depth: length }, p, i, nextSpeakers.length));
   };
 
   // src/domain/presets.js
@@ -2193,12 +2216,7 @@
         length,
         teacherCam: { x: width3 / 2, y: 5 },
         studentCams: [{ id: 0, x: width3 / 2, y: 1 }],
-        speakers: [
-          { id: 0, x: 0.8, y: 1.5 },
-          { id: 1, x: width3 - 0.8, y: 1.5 },
-          { id: 2, x: 0.8, y: length - 1.5 },
-          { id: 3, x: width3 - 0.8, y: length - 1.5 }
-        ],
+        speakers: buildSpeakerLayout(width3, length, void 0, "55"),
         largeScreen: buildLargeScreen(width3),
         hub: { x: 1.5, y: 1 },
         displaySize: "55"
@@ -2212,14 +2230,7 @@
         length,
         teacherCam: { x: width3 / 2, y: 7 },
         studentCams: [{ id: 0, x: width3 / 2, y: 1 }],
-        speakers: [
-          { id: 0, x: 1, y: 2 },
-          { id: 1, x: width3 - 1, y: 2 },
-          { id: 2, x: 1, y: 9 },
-          { id: 3, x: width3 - 1, y: 9 },
-          { id: 4, x: 1, y: 16 },
-          { id: 5, x: width3 - 1, y: 16 }
-        ],
+        speakers: buildSpeakerLayout(width3, length, void 0, "65"),
         largeScreen: buildLargeScreen(width3),
         hub: { x: 1.5, y: 1 },
         displaySize: "65"
@@ -2233,12 +2244,7 @@
         length,
         teacherCam: { x: width3 / 2, y: 7 },
         studentCams: [{ id: 0, x: width3 / 2, y: 1 }],
-        speakers: [
-          { id: 0, x: 1, y: 2 },
-          { id: 1, x: width3 - 1, y: 2 },
-          { id: 2, x: 1, y: length - 2 },
-          { id: 3, x: width3 - 1, y: length - 2 }
-        ],
+        speakers: buildSpeakerLayout(width3, length, void 0, "65"),
         largeScreen: buildLargeScreen(width3),
         hub: { x: 1.5, y: 1 },
         displaySize: "65"
@@ -2252,16 +2258,7 @@
         length,
         teacherCam: { x: width3 / 2, y: 9 },
         studentCams: [{ id: 0, x: width3 / 2, y: 1 }],
-        speakers: [
-          { id: 0, x: 1.5, y: 3 },
-          { id: 1, x: width3 - 1.5, y: 3 },
-          { id: 2, x: 1.5, y: 15 },
-          { id: 3, x: width3 - 1.5, y: 15 },
-          { id: 4, x: 1.5, y: 27 },
-          { id: 5, x: width3 - 1.5, y: 27 },
-          { id: 6, x: 1.5, y: length - 3 },
-          { id: 7, x: width3 - 1.5, y: length - 3 }
-        ],
+        speakers: buildSpeakerLayout(width3, length, void 0, "75"),
         largeScreen: buildLargeScreen(width3),
         hub: { x: 2, y: 1.5 },
         displaySize: "75"
@@ -2298,7 +2295,7 @@
       teacherCam: cameras.teacher,
       studentCams: cameras.students,
       s210s: buildS210Layout(width3, depth2, s210s, s210Count),
-      speakers: buildSpeakerLayout(width3, depth2),
+      speakers: buildSpeakerLayout(width3, depth2, void 0, displaySize),
       displays: buildAuxDisplays(width3, depth2, displaySize),
       largeScreen: buildLargeScreen(width3)
     };
@@ -2563,18 +2560,6 @@
     const tables = furniturePositions(room, style.rearExtent);
     return { rows: tables.length / bank, bank, seats: tables.flatMap(([x, , z], i) => [-style.seatOffsetX, style.seatOffsetX].map((offset, j) => ({ x: x + offset, y: z + style.seatCenterZ, rise: 0, row: Math.floor(i / bank), column: i % bank * 2 + j }))) };
   }
-  function speakerMount(room, point, index, count) {
-    if (point.mount) return { ...point, depth: point.y ?? point.depth };
-    const front = !tieredRoom(room) && index < 2;
-    const rear = !tieredRoom(room) && !front && index >= count - 2;
-    const left = point.x < room.width / 2;
-    return {
-      x: front || rear ? point.x : left ? 0 : room.width,
-      depth: front ? 0 : rear ? room.depth : point.y,
-      mount: front ? "front-wall" : rear ? "rear-wall" : "side-wall",
-      direction: front ? "rear" : rear ? "front" : left ? "right" : "left"
-    };
-  }
   function arrivals(seat, main, fill) {
     const distance2 = (speaker) => Math.hypot(seat.x - speaker.x, seat.y - speaker.depth, seat.rise + 1.2 - speaker.height);
     const primary = distance2(main), secondary = distance2(fill);
@@ -2763,7 +2748,7 @@
   function reinforcementLayout(room, model, preset) {
     if (model === EBS630) return ceilingGrid(room);
     const { width: width3, depth: depth2, height: height3 } = room;
-    if (preset !== "hall26x15") return buildSpeakerLayout(width3, depth2);
+    if (preset !== "hall26x15") return buildSpeakerLayout(width3, depth2, void 0, room.displaySize);
     const pair = (y, mount, direction, fraction) => [fraction, 1 - fraction].map((f) => ({
       x: width3 * f,
       y,
@@ -4505,7 +4490,12 @@
     else if (isDragging.startsWith("spk-")) {
       const idx = parseInt(isDragging.split("-")[1]);
       const newSpks = [...speakers];
-      newSpks[idx] = { ...newSpks[idx], x: nx, y: ny };
+      newSpks[idx] = speakerPoint(
+        { width: roomWidth, depth: roomLength },
+        { ...newSpks[idx], x: nx, y: ny },
+        idx,
+        speakers.length
+      );
       setSpeakers(newSpks);
     } else if (isDragging.startsWith("disp-")) {
       const idParts = isDragging.split("-");
@@ -5736,20 +5726,47 @@
           const model = spk.model ?? audioConfig.speakerModel ?? ps610_default.label;
           const mount = speakerMount({ width: roomWidth, depth: roomLength }, spk, index, speakers.length);
           const angle = { rear: 0, front: 180, right: -90, left: 90 }[mount.direction] || 0;
-          return /* @__PURE__ */ React.createElement("g", { key: `spk-${spk.id}`, className: "draggable", onMouseDown: () => !spk.mount && setIsDragging(`spk-${spk.id}`), transform: `translate(${tx(spk.x)}, ${ty(spk.y)})` }, model === "EBS-630" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("circle", { r: 0.23 * scale, fill: "#fafafa", stroke: "#657a80" }), /* @__PURE__ */ React.createElement("circle", { cx: "0", cy: "0", r: "4", fill: "#94a3b8" })) : isPS610Model(model) && /* @__PURE__ */ React.createElement("g", { transform: `rotate(${angle})` }, /* @__PURE__ */ React.createElement("rect", { x: -0.4 * scale, y: -0.4 * scale, width: 0.8 * scale, height: 0.8 * scale, fill: "transparent" }), /* @__PURE__ */ React.createElement(
-            "rect",
+          return /* @__PURE__ */ React.createElement(
+            "g",
             {
-              "data-model-id": ps610_default.modelId,
-              x: -speakerWidth / 2,
-              y: -speakerDepth / 2,
-              width: speakerWidth,
-              height: speakerDepth,
-              fill: ps610_default.defaultColor,
-              stroke: ps610_default.defaultColor,
-              strokeWidth: ".9",
-              rx: "1"
-            }
-          )), /* @__PURE__ */ React.createElement("text", { y: "18", textAnchor: "middle", fill: themeKey === "light" ? "#475569" : "#94a3b8", className: "text-[8px] font-bold", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, model, " ", spk.id + 1));
+              key: `spk-${spk.id}`,
+              className: "draggable",
+              onMouseDown: () => !spk.mount && setIsDragging(`spk-${spk.id}`),
+              "data-speaker-mount": mount.mount,
+              "data-speaker-direction": mount.direction,
+              "data-mount-x": mount.x,
+              "data-mount-depth": mount.depth,
+              transform: `translate(${tx(mount.x)}, ${ty(mount.depth)})`
+            },
+            model === "EBS-630" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("circle", { r: 0.23 * scale, fill: "#fafafa", stroke: "#657a80" }), /* @__PURE__ */ React.createElement("circle", { cx: "0", cy: "0", r: "4", fill: "#94a3b8" })) : isPS610Model(model) && /* @__PURE__ */ React.createElement("g", { transform: `rotate(${angle})` }, /* @__PURE__ */ React.createElement("rect", { x: -0.4 * scale, y: -0.4 * scale, width: 0.8 * scale, height: 0.8 * scale, fill: "transparent" }), /* @__PURE__ */ React.createElement(
+              "rect",
+              {
+                "data-model-id": ps610_default.modelId,
+                x: -speakerWidth / 2,
+                y: mount.mount === "rear-overhead" ? -speakerDepth / 2 : ps610_default.mount.estimatedWallClearanceMm * scale / 1e3,
+                width: speakerWidth,
+                height: speakerDepth,
+                fill: ps610_default.defaultColor,
+                stroke: ps610_default.defaultColor,
+                strokeWidth: ".9",
+                rx: "1"
+              }
+            )),
+            /* @__PURE__ */ React.createElement(
+              "text",
+              {
+                x: mount.direction === "right" ? 24 : mount.direction === "left" ? -24 : 0,
+                y: mount.mount === "rear-wall" ? -speakerDepth - 10 : mount.mount === "front-wall" ? -5 : mount.mount === "side-wall" ? -7 : model === "EBS-630" ? 18 : speakerDepth + 13,
+                textAnchor: "middle",
+                fill: themeKey === "light" ? "#475569" : "#94a3b8",
+                className: "text-[8px] font-bold",
+                style: { fontFamily: "sans-serif", fontWeight: "bold" }
+              },
+              model,
+              " ",
+              spk.id + 1
+            )
+          );
         }), ndp200 ? /* @__PURE__ */ React.createElement("g", { "data-device": "ndp200", transform: `translate(${tx(podiumPosition.x)}, ${ty(podiumPosition.z)})`, pointerEvents: "none" }, /* @__PURE__ */ React.createElement("title", null, "Q-NEX NDP200"), podiumParts.map(({ part, x, z, width: width3, depth: depth2 }) => /* @__PURE__ */ React.createElement(
           "rect",
           {
@@ -5846,7 +5863,7 @@
             },
             `!  ${labels2.limit} ${coverage.limit - coverage.best}     \xD7  ${labels2.miss} ${coverage.total - coverage.limit}`
           )
-        ), /* @__PURE__ */ React.createElement("g", { transform: `translate(${padding - 20}, ${padding})` }, /* @__PURE__ */ React.createElement("line", { x1: "10", y1: "0", x2: "10", y2: roomLength * scale, stroke: th.rulerStroke, strokeWidth: "2" }), getRulerTicks().map((val, i) => /* @__PURE__ */ React.createElement("g", { key: i, transform: `translate(0, ${val * scale})` }, /* @__PURE__ */ React.createElement("line", { x1: "0", y1: "0", x2: "10", y2: "0", stroke: th.rulerTick, strokeWidth: "2" }), /* @__PURE__ */ React.createElement("text", { x: "-5", y: "4", textAnchor: "end", fill: themeKey === "light" ? "#475569" : "#94a3b8", className: "font-mono text-[10px] font-bold", style: { fontFamily: "monospace", fontWeight: "bold" } }, val, "m")))), /* @__PURE__ */ React.createElement("g", { transform: `translate(${padding}, ${padding - 20})` }, /* @__PURE__ */ React.createElement("line", { x1: "0", y1: "10", x2: roomWidth * scale, y2: "10", stroke: th.rulerStroke, strokeWidth: "2" }), getWidthTicks().map((val, i) => /* @__PURE__ */ React.createElement("g", { key: i, transform: `translate(${val * scale}, 0)` }, /* @__PURE__ */ React.createElement("line", { x1: "0", y1: "0", x2: "0", y2: "10", stroke: th.rulerTick, strokeWidth: "2" }), /* @__PURE__ */ React.createElement("text", { x: "0", y: "-5", textAnchor: "middle", fill: themeKey === "light" ? "#475569" : "#94a3b8", className: "font-mono text-[10px] font-bold", style: { fontFamily: "monospace", fontWeight: "bold" } }, val, "m")))))
+        ), /* @__PURE__ */ React.createElement("g", { transform: `translate(${padding - 20}, ${padding})` }, /* @__PURE__ */ React.createElement("line", { x1: "10", y1: "0", x2: "10", y2: roomLength * scale, stroke: th.rulerStroke, strokeWidth: "2" }), getRulerTicks().map((val, i) => /* @__PURE__ */ React.createElement("g", { key: i, transform: `translate(0, ${val * scale})` }, /* @__PURE__ */ React.createElement("line", { x1: "0", y1: "0", x2: "10", y2: "0", stroke: th.rulerTick, strokeWidth: "2" }), /* @__PURE__ */ React.createElement("text", { x: "-5", y: "4", textAnchor: "end", fill: themeKey === "light" ? "#475569" : "#94a3b8", className: "font-mono text-[10px] font-bold", style: { fontFamily: "monospace", fontWeight: "bold" } }, val, "m")))), /* @__PURE__ */ React.createElement("g", { transform: `translate(${padding}, ${padding - 27})` }, /* @__PURE__ */ React.createElement("line", { x1: "0", y1: "10", x2: roomWidth * scale, y2: "10", stroke: th.rulerStroke, strokeWidth: "2" }), getWidthTicks().map((val, i) => /* @__PURE__ */ React.createElement("g", { key: i, transform: `translate(${val * scale}, 0)` }, /* @__PURE__ */ React.createElement("line", { x1: "0", y1: "0", x2: "0", y2: "10", stroke: th.rulerTick, strokeWidth: "2" }), /* @__PURE__ */ React.createElement("text", { x: "0", y: "-5", textAnchor: "middle", fill: themeKey === "light" ? "#475569" : "#94a3b8", className: "font-mono text-[10px] font-bold", style: { fontFamily: "monospace", fontWeight: "bold" } }, val, "m")))))
       )
     );
   }

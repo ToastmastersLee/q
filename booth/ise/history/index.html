@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>ISE 2027 · 布局快照 · 1C500</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f7f6;color:#153438;font:16px/1.55 system-ui,sans-serif}
+    main{width:min(1140px,100%);margin:auto;padding:clamp(16px,3vw,32px)}
+    nav,header,figcaption,.views{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    header,figcaption{justify-content:space-between}
+    nav{padding-bottom:16px;border-bottom:1px solid #ccdcd8;font-weight:600;font-size:15px}
+    nav strong{margin-inline-end:auto;letter-spacing:.06em;color:#126360}
+    a{color:#116662;text-underline-offset:4px}
+    nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+    header{margin:20px 0 14px}
+    h1{font-size:clamp(24px,3.3vw,36px);line-height:1.25;letter-spacing:-.02em;margin:0}
+    p{margin:6px 0 0;color:#496564;font-size:14px}
+    .views{gap:4px;padding:4px;background:white;border:1px solid #cbdad6;border-radius:10px}
+    button{cursor:pointer;font:inherit;font-weight:600;font-size:14px;padding:10px 14px;min-height:44px;border-radius:7px;border:none;color:#204947;background:transparent}
+    button:hover{background:#e2f1ee}button[aria-pressed=true]{color:white;background:#087976}
+    figure{overflow:hidden;margin:0;border:1px solid #cad8d5;border-radius:12px;background:white}
+    .photo{display:block;background:#dedfda;cursor:zoom-in}
+    img{width:100%;height:min(66svh,73vw);object-fit:contain;display:block}
+    figcaption{padding:14px 18px;font-size:15px}figcaption a{white-space:nowrap;font-weight:600}
+    footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#526c6a;font-size:14px;margin:14px 0}
+    :focus-visible{outline:3px solid #ad5218;outline-offset:2px}
+    [hidden]{display:none!important}
+    @media(max-width:620px){
+      nav strong{width:100%}nav{gap:6px 16px}nav a{padding:6px 0}
+      .views{width:100%;display:grid;grid-template-columns:1fr 1fr}
+      button{padding:8px 4px}figcaption{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="展位导航">
+      <strong lang="en">ISE BARCELONA 2027 · 1C500</strong>
+      <a href="../?lang=zh">展位平面图</a>
+      <a href="../3d/?lang=zh&amp;quality=high">打开高保真 3D ↗</a>
+    </nav>
+    <header>
+      <div>
+        <h1>ISE 2027 · 布局快照</h1>
+        <p><time datetime="2026-12-18">2026 年 12 月 18 日</time> · 讲台展区更新 · 96 m²</p>
+      </div>
+      <div class="views" role="group" aria-label="切换快照视角">
+        <button aria-controls="v1" aria-pressed="true">北侧鸟瞰</button>
+        <button aria-controls="v1-south" aria-pressed="false">南侧鸟瞰</button>
+        <button aria-controls="v1-pd900" aria-pressed="false">PD900 近景</button>
+        <button aria-controls="v1-ldp100" aria-pressed="false">LDP100 近景</button>
+      </div>
+    </header>
+    <section aria-label="展位高保真快照" aria-live="polite">
+      <figure id="v1">
+        <img src="01-2026-12-18-04798f9.webp" width="2160" height="1600" alt="从北侧俯瞰 1C500 展位，左侧为讲台体验区，右侧为 SL100 和六块海报屏。">
+        <figcaption>北侧 · LDP100 讲台、中央洽谈区与 SL100 展区。六块海报屏并排，五块拼接、一块独立。</figcaption>
+      </figure>
+      <figure id="v1-south" hidden>
+        <img loading="lazy" src="01-2026-12-18-04798f9-south.webp" width="2160" height="1600" alt="从南侧俯瞰 PD900 讲台、录播展墙、软件演示区和玻璃会议室。">
+        <figcaption>南侧 · PD900 与录播展墙相邻，软件演示区和玻璃会议室分列通道两侧。</figcaption>
+      </figure>
+      <figure id="v1-pd900" hidden>
+        <img loading="lazy" src="01-2026-12-18-04798f9-pd900.webp" width="1840" height="1200" alt="PD900 安装在白色 HAS20 桌面支臂上，桌下可见设备仓和带脚轮的升降桌架。">
+        <figcaption>PD900 · Single-Cable Smart Lectern Display · HAS20 6U</figcaption>
+      </figure>
+      <figure id="v1-ldp100" hidden>
+        <img loading="lazy" src="01-2026-12-18-04798f9-ldp100.webp" width="1840" height="1200" alt="LDP100 位于 HAS10 讲桌上，背后为大屏和左右两只音箱。">
+        <figcaption>LDP100 · Smart Lectern for Teaching &amp; Presentations · HAS10 4U</figcaption>
+      </figure>
+    </section>
+    <footer>快照只读，不影响已保存的布局。<a href="https://github.com/ToastmastersLee/q/commit/04798f90ff711c2cf90d32495da296c28b8074e3">发布记录 04798f9</a></footer>
+  </main>
+  <script>
+    const buttons = [...document.querySelectorAll('.views button')];
+    for (const button of buttons) {
+      const id = button.getAttribute('aria-controls');
+      const figure = document.getElementById(id);
+      const image = figure.querySelector('img');
+      const link = document.createElement('a');
+      link.href = image.src;
+      link.className = 'photo';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.title = '查看原图';
+      image.replaceWith(link);
+      link.append(image);
+      const download = document.createElement('a');
+      download.href = image.src;
+      download.download = '';
+      download.textContent = '下载原图';
+      figure.querySelector('figcaption').append(download);
+      button.addEventListener('click', () => {
+        history.replaceState(null, '', '#' + id);
+        showView();
+      });
+    }
+    function showView() {
+      const active = buttons.find(b => '#' + b.getAttribute('aria-controls') === location.hash) || buttons[0];
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', button === active);
+        document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active;
+      }
+    }
+    window.addEventListener('hashchange', showView);
+    showView();
+  </script>
+</body>
+</html>

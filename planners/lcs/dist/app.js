@@ -4438,7 +4438,11 @@
       width: v.roomWidth,
       depth: v.roomLength,
       lines,
-      notes: audioPlanNotes(v.audioPlan, v.audioConfig),
+      notes: [
+        ...v.showStudentCam && v.studentDistanceWarning ? [`The farthest student is beyond the ${v.studentMaxDistance} m tracking range. Verify framing at the back row and adjust camera placement or lens selection.`] : [],
+        ...v.showTeacherCam && v.teacherDistanceWarning ? [`The teacher camera exceeds its ${v.teacherMaxDistance} m tracking range. Check the teaching area and camera position.`] : [],
+        ...audioPlanNotes(v.audioPlan, v.audioConfig)
+      ],
       audioPlan: v.audioPlan,
       summary: `Teaching, hybrid learning and unified room control with ${v.qnexModel} and LCS lecture capture.`,
       detail: window.Quotation.scenarioDetail(v.qnexModel, true)

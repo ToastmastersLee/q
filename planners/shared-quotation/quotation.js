@@ -92,77 +92,221 @@
             sheet.autoFilter={from:{row:1,column:1},to:{row:1,column:headers.length}};
         }
     }
-    async function exportPlan(plan) {
-        const engineering=plan?.engineering;
-        if (!plan || ![plan.width,plan.depth].every(n=>Number.isFinite(n)&&n>0) ||
-            plan.lines.some(l=>!(engineering && l.quantity===null) && (!Number.isFinite(l.quantity)||l.quantity<0))) throw new Error('Invalid plan');
+    const company=['IQ HOLDING (HK) LIMITED','IQ & Q-NEX Smart Education Solutions','6th Building, Pioneer Park I, Fuzhou High-technology Base, Shangjie Town, Minhou County, Fuzhou, China','TEL: 86-591-38202660   FAX: 86-591-38203003   WEB: WWW.IQBOARD.NET'];
+    // The browser sales proposal follows the eight-column presales template.
+    // Never infer a substitute SKU or photo from a similar product name.
+    const products = {
+        NDP600:'Q-NEX Digital Podium Set', NDP200:'Q-NEX Digital Podium', SL100:'Q-NEX Smart Podium',
+        NMP311:'Q-NEX Networked Media Processor', 'Hanyang University desk':'Teaching Desk for NDP600',
+        'JY-D03A':'Height-Adjustable Teaching Stand', HAS10:'Teaching Stand',
+        'NDP600 Height-Adjustable Stand':'Height-Adjustable Teaching Stand',
+        'LCS810 GEN2':'IQVideo Lecture Capture Station', 'LCS810 GEN 2':'IQVideo Lecture Capture Station',
+        CPL50:'Q-NEX Room Scheduler', D90:'Q-NEX Dual-Channel Wireless Microphone System',
+        '4-Channel Mini Line Mixer':'Four-Channel Audio Mixer', S210:'Ceiling Microphone for Recording',
+        A3006:'Recording Audio Processor and Mixer', PS610:'Q-NEX Wall Speaker',
+        'EBS-630':'Takstar Ceiling Speaker', 'EKA-415':'Takstar Four-Channel Power Amplifier',
+        'External PoE switch':'Network Switch for Cameras', 'Laser projector':'Presentation Projector',
+        '200-inch motorized projection screen':'200-inch Motorized Screen',
+        M100:'Dante Ceiling Microphone', M40:'Dante Ceiling Microphone', DU11:'Dante Audio Interface',
+        DC20:'Dante Ceiling Speaker', DP44:'Dante Audio Processor', DP88:'Dante Audio Processor',
+        'AIVIS-MT200':'Voice Tracking Controller', 'IRQK-60C':'IQBoard Smart Memo Board Set',
+        'E4521 GEN2':'Document Camera', 'SPM-6000F':'Power Sequencer', 'H3C ZX200P-24T2MS-400':'Network Switch'
+    };
+    function productName(item) {
+        if (item.product) return item.product;
+        const model=item.model;
+        if (Object.hasOwn(products,model)) return products[model];
+        const size=model.match(/(\d+)(?:-inch|″)/)?.[1];
+        if (/^Auxiliary Display/.test(model)) return (size?size+'-inch ':'')+'Auxiliary Display';
+        if (/^QA1400|^HN1000/.test(model)) return 'IQTouch '+(size?size+'-inch ':'')+'Interactive Display';
+        if (/^OPS\b/.test(model)) return 'Slot-in Computer';
+        if (/^(CV\d|PVC-G)/.test(model)) {
+            const role=(item.description+' '+model).match(/^(Teacher|Student) camera\b|· (Teacher|Student)$/i);
+            return role ? (role[1]||role[2])+' Camera' : 'Lecture Capture Camera';
+        }
+        if (/projector/i.test(model)) return 'Classroom Projector';
+        if (/screen/i.test(model)) return 'Projection Screen';
+        return 'Classroom AV Equipment';
+    }
+    function productPhoto(model) {
+        const photos=window.QUOTATION_IMAGES || {};
+        if (Object.hasOwn(photos,model)) return photos[model];
+        if (/^QA1400 Pro \d+(-inch|″)/i.test(model)) return photos['QA1400 Pro 86-inch'];
+        if (/^CV870 Pro · /.test(model)) return photos['CV870 Pro'];
+        if (model==='LCS810 GEN 2') return photos['LCS810 GEN2'];
+        if (model==='JY-D03A') return photos['NDP600 Height-Adjustable Stand'];
+    }
+    const quoteHeaders=['Product','Model','Picture','Description','Unit Price\n(USD/unit)','Qty per\nRoom','Rooms','Subtotal\n(USD)'];
+    const fill=color=>({type:'pattern',pattern:'solid',fgColor:{argb:'FF'+color}});
+    const font=(size=11,bold=false,color='19364E')=>({name:'Calibri',size,bold,color:{argb:'FF'+color}});
+    const aligned=(horizontal='center')=>({horizontal,vertical:'middle',wrapText:true,indent:horizontal==='center'?0:1});
+    const edge={style:'thin',color:{argb:'FFD6E1E9'}};
+    const grid={top:edge,bottom:edge,left:edge,right:edge};
+    const textLines=(value,width)=>String(value).split('\n').reduce((n,s)=>n+Math.max(1,Math.ceil(s.length/width)),0);
+    const currencyFormat='$#,##0.00';
+    function salesQuantity(ws,row,item) {
+        const cell=ws.getCell(row,6);
+        cell.dataValidation={type:'whole',operator:'greaterThanOrEqual',formulae:[0],allowBlank:false,
+            showErrorMessage:true,errorTitle:'Check quantity',error:'Enter a whole number of zero or more.'};
+        if(item.quantity===0) cell.note=item.model+' | Confirm the quantity '+(item.perRoom?'per room':'for the system')+
+            '. Deduct units already supplied in a bundle.';
+    }
+    async function salesProposal(wb,ws,plan,title,lines) {
+        const widths=[25,19,26,56,17,14,12,18];
+        widths.forEach((w,i)=>ws.getColumn(i+1).width=w);
+        const roomCount=plan.roomCount ?? 1;
+        if (!Number.isInteger(roomCount) || roomCount<1 || !lines.length) throw new Error('Invalid room count or empty quote');
+        ws.views=[{state:'normal',showGridLines:false,zoomScale:85,activeCell:'A1'}];
+        [25,17,15,16,36,Math.max(41,18*textLines(plan.summary,115)+12),184,180,38].forEach((h,i)=>ws.getRow(i+1).height=h);
+        for(let r=1;r<=6;r++) ws.mergeCells(r,1,r,8);
+        ws.mergeCells('A7:C8'); ws.mergeCells('D7:H8');
+        company.forEach((text,i)=>{
+            const cell=ws.getCell(i+1,1);
+            cell.value=text; cell.alignment=aligned(); cell.font=font([14,11,10,10][i],i<2,i<2?'163B55':'455D71');
+        });
+        const heading='DRAFT QUOTATION     /     01     '+title+'     /     '+roomCount+(roomCount===1?' room':' rooms');
+        ws.getRow(5).height=Math.max(36,textLines(heading,100)*22+8);
+        Object.assign(ws.getCell('A5'),{value:heading,font:font(15,true,'FFFFFF'),fill:fill('173C56'),alignment:aligned('left')});
+        Object.assign(ws.getCell('A6'),{value:plan.summary,font:font(12,true,'174F68'),fill:fill('EAF3F7'),alignment:aligned('left')});
+        Object.assign(ws.getCell('A7'),{value:'Solution Description\n\n'+plan.detail,font:font(12,false,'203C51'),alignment:aligned('left')});
+        const image=await capture3D(plan);
+        const px=widths.map(w=>Math.floor(w*7+5));
+        const sum=(a,b)=>a+b;
+        const top=[1,2,3,4,5,6].reduce((n,r)=>n+ws.getRow(r).height*4/3,0);
+        insertFittedImage(wb,ws,image,{x:px.slice(0,3).reduce(sum)+12,y:top+12,width:px.slice(3).reduce(sum)-24,height:(184+180)*4/3-24});
+        quoteHeaders.forEach((value,i)=>Object.assign(ws.getCell(9,i+1),{
+            value,alignment:aligned(),border:grid,font:font(11,true,'113750'),fill:fill('BDD7EE')
+        }));
+        const missing=new Set();
+        for (const [i,l] of lines.entries()) {
+            const r=10+i, product=productName(l);
+            const height=Math.min(409,Math.max(88,16*Math.max(textLines(l.description,44),textLines(product,19),textLines(l.model,15))+18));
+            ws.getRow(r).height=height;
+            const amount={formula:'E'+r+'*F'+r+(l.perRoom?'*G'+r:''),result:0};
+            const values=[product,l.model,null,l.description,0,l.quantity,l.perRoom?roomCount:null,amount];
+            values.forEach((value,j)=>{
+                const cell=ws.getCell(r,j+1);
+                cell.value=value; cell.border=grid; cell.font=font(11,j===0||j===7);
+                cell.alignment=aligned(j===0||j===3?'left':'center');
+                if (r%2 && j!==2) cell.fill=fill('F4F8FB');
+                if (j===4||j===7) cell.numFmt=currencyFormat;
+            });
+            salesQuantity(ws,r,l);
+            const asset=productPhoto(l.model);
+            if (asset) {
+                const pic=new Image(); pic.src=asset; await pic.decode();
+                const scale=Math.min(150/pic.width,92/pic.height);
+                const width=pic.width*scale,heightPx=pic.height*scale;
+                const offset=(x,y)=>({nativeCol:2,nativeRow:r-1,nativeColOff:Math.round(x*9525),nativeRowOff:Math.round(y*9525)});
+                const x=(px[2]-width)/2, y=(height*4/3-heightPx)/2;
+                ws.addImage(wb.addImage({base64:asset,extension:'png'}),{tl:offset(x,y),br:offset(x+width,y+heightPx),editAs:'oneCell'});
+            } else {
+                missing.add(l.model);
+                Object.assign(ws.getCell(r,3),{value:'Image pending',font:font(10,false,'62798A')});
+            }
+        }
+        const total=10+lines.length;
+        ws.addConditionalFormatting({ref:'F10:F'+(total-1),rules:[{type:'cellIs',operator:'equal',formulae:[0],
+            style:{fill:{...fill('FFD6D6'),bgColor:{argb:'FFFFD6D6'}},font:font(11,true,'AA0015')}}]});
+        ws.mergeCells(total,1,total,7); ws.getRow(total).height=28;
+        ws.getCell(total,1).value='Amount:';
+        ws.getCell(total,8).value={formula:'SUM(H10:H'+(total-1)+')',result:0};
+        ws.getCell(total,8).numFmt=currencyFormat;
+        for (const c of [1,8]) Object.assign(ws.getCell(total,c),{fill:fill('DCEAF1'),font:font(12,true,'143C53'),border:grid,alignment:aligned('right')});
+        let next=total+1;
+        function note(text,color,background,bold=false) {
+            const r=next++;
+            ws.mergeCells(r,1,r,8);
+            ws.getRow(r).height=Math.min(409,16*textLines(text,125)+12);
+            Object.assign(ws.getCell(r,1),{value:text,alignment:aligned('left'),font:font(bold?11:10,bold,color),fill:fill(background),border:grid});
+        }
+        if (plan.notes?.length) {
+            note('Technical Limitations & Required Actions','B42318','FFF0ED',true);
+            // Group short notes so the standard classroom fits one A3 sheet.
+            let block='';
+            for (const text of plan.notes) {
+                if (block && textLines(block+'\n'+text,125)>22) {
+                    note(block,'19364E','FFFFFF');
+                    block='';
+                }
+                block+=(block?'\n':'')+'• '+text;
+            }
+            note(block,'19364E','FFFFFF');
+        }
+        const notes=['Note:', 'Draft for review. Enter unit prices in column E. Red quantities in column F require review.',
+            'Prices are EXW unless otherwise agreed. Cables, brackets, installation and certificates are excluded unless listed.',
+            'Standard warranty is one year. Confirm final terms before issue. Force majeure may affect the quotation.'];
+        if (missing.size) notes.push('Product images pending for '+[...missing].join(', ')+'.');
+        note(notes.join('\n'),'41586B','F3F7FA');
+        const printHeight=Array.from({length:next-1},(_,i)=>ws.getRow(i+1).height).reduce(sum,0);
+        Object.assign(ws.pageSetup,{
+            paperSize:8, orientation:printHeight<950?'landscape':'portrait', horizontalCentered:true,
+            fitToPage:true, fitToWidth:1, fitToHeight:printHeight<2050?1:0, printArea:'A1:H'+(next-1),
+            margins:{left:0.30,right:0.30,top:0.35,bottom:0.35,header:0.15,footer:0.15}
+        });
+    }
+    async function engineeringProposal(wb,ws,plan,proposalTitle,lines) {
+        const engineering=plan.engineering;
         const currency=engineering?.currency || 'USD';
-        const format=engineering?'#,##0.00':'$#,##0.00';
-        const totals=engineering && pricedTotals({...engineering,lines:plan.lines});
-        const proposalTitle = plan.projectTitle || plan.title;
-        const wb = new ExcelJS.Workbook(); wb.calcProperties.fullCalcOnLoad = true;
-        const ws = wb.addWorksheet(plan.title.slice(0,31), {views:[{state:'normal',showGridLines:false}]});
+        const format='#,##0.00';
+        const totals=pricedTotals({...engineering,lines:plan.lines});
         const widths=[20.9,33.6,50.3,18.6,18.6,14.5,17.3]; widths.forEach((v,i)=>ws.getColumn(i+1).width=v);
         [18,14.25,14.25,14.25,45,55,160,160,45].forEach((v,i)=>ws.getRow(i+1).height=v);
         for(let r=1;r<=6;r++) ws.mergeCells(r,1,r,7);
         ws.mergeCells('A7:C8'); ws.mergeCells('D7:G8'); ws.mergeCells('A9:C9');
-        ['IQ HOLDING (HK) LIMITED','IQ & Q-NEX Smart Education Solutions','6th Building, Pioneer Park I, Fuzhou High-technology Base, Shangjie Town, Minhou County, Fuzhou, China','TEL: 86-591-38202660   FAX: 86-591-38203003   WEB: WWW.IQBOARD.NET',`Quotation Proposal: ${proposalTitle}`,`Solution Description\n${plan.summary}`].forEach((v,i)=>ws.getCell(i+1,1).value=v);
+        [...company,`Quotation Proposal: ${proposalTitle}`,`Solution Description\n${plan.summary}`].forEach((v,i)=>ws.getCell(i+1,1).value=v);
         ws.getCell('A7').value=plan.detail;
-        if (engineering) {
-            ws.getCell('D7').value=plan.scope;
-            ws.getRow(7).height=32;ws.getRow(8).height=32;
-        } else {
-            const image=await capture3D(plan);
-            const columnPx=c=>Math.floor(ws.getColumn(c).width*7+5);
-            const left=columnPx(1)+columnPx(2)+columnPx(3);
-            const top=[1,2,3,4,5,6].reduce((sum,r)=>sum+ws.getRow(r).height*4/3,0);
-            insertFittedImage(wb,ws,image,{x:left+12,y:top+12,width:[4,5,6,7].reduce((sum,c)=>sum+columnPx(c),0)-24,height:320*4/3-24});
-        }
-        [[1,'Model / Product'],[4,'Unit Price\n(USD/unit)'],[5,'Qty per Each Room'],[6,'Quantity for Rooms'],[7,'Sub Total\n(USD)']].forEach(([c,v])=>ws.getCell(9,c).value=v);
-        if (engineering) {
-            ws.getCell('D9').value='Unit price ('+currency+')';ws.getCell('E9').value='Order quantity';
-            ws.getCell('F9').value='Unit';ws.getCell('G9').value='Subtotal ('+currency+')';
-        }
-        const lines=engineering?plan.lines:plan.lines.filter(l=>l.quantity>0);
-        const missing=[];
+        ws.getCell('D7').value=plan.scope;
+        ws.getRow(7).height=32;ws.getRow(8).height=32;
+        ws.getCell('A9').value='Model / Product';
+        ws.getCell('D9').value='Unit price ('+currency+')';ws.getCell('E9').value='Order quantity';
+        ws.getCell('F9').value='Unit';ws.getCell('G9').value='Subtotal ('+currency+')';
         for(let i=0;i<lines.length;i++) {
             const l=lines[i],r=10+i; ws.getRow(r).height=82;
-            const amount=engineering ? {formula:`IF(COUNT(D${r}:E${r})=2,ROUND(D${r}*E${r},2),"")`,result:totals.amounts[i] ?? ''} :
-                {formula:`D${r}*E${r}${l.perRoom?'*F'+r:''}`,result:0};
-            [l.model,null,l.description,engineering?l.unitPrice:0,l.quantity,engineering?l.unit:(l.perRoom?1:null),amount].forEach((v,c)=>ws.getCell(r,c+1).value=v);
-            const asset=window.QUOTATION_IMAGES?.[engineering?l.imageKey:l.model];
+            const amount={formula:`IF(COUNT(D${r}:E${r})=2,ROUND(D${r}*E${r},2),"")`,result:totals.amounts[i] ?? ''};
+            [l.model,null,l.description,l.unitPrice,l.quantity,l.unit,amount].forEach((v,c)=>ws.getCell(r,c+1).value=v);
+            const asset=window.QUOTATION_IMAGES?.[l.imageKey];
             if(asset) {
                 const pic=new Image(); pic.src=asset; await pic.decode();
                 const s=Math.min(215/pic.width,94/pic.height), width=pic.width*s,height=pic.height*s;
                 const id=wb.addImage({base64:asset,extension:'png'});
                 const left=(240-width)/2,top=(109-height)/2;
                 ws.addImage(id,{tl:{nativeCol:1,nativeColOff:Math.round(left*9525),nativeRow:r-1,nativeRowOff:Math.round(top*9525)},br:{nativeCol:1,nativeColOff:Math.round((left+width)*9525),nativeRow:r-1,nativeRowOff:Math.round((top+height)*9525)},editAs:'oneCell'});
-            } else if (!engineering || l.imageKey) { missing.push(l.model); ws.getCell(r,3).value+=' Product image pending.'; }
+            } else if (l.imageKey) { ws.getCell(r,3).value+=' Product image pending.'; }
             ws.getCell(r,4).numFmt=format; ws.getCell(r,7).numFmt=format;
             ws.getCell(r,4).font={color:{argb:'FF0000FF'}};
         }
-        const total=10+lines.length; ws.mergeCells(total,1,total,6); ws.getCell(total,1).value='Amount:';
+        const total=10+lines.length; ws.mergeCells(total,1,total,6);
         ws.getCell(total,7).value={formula:lines.length?`SUM(G10:G${total-1})`:'0',result:totals?.subtotal ?? 0}; ws.getCell(total,7).numFmt=format;
-        let notesRow=total+1;
-        if (engineering) {
-            ws.getCell(total,1).value='Priced subtotal ('+currency+')';
-            const discount=total+1,tax=total+2,grand=total+3;
-            for (const [r,label,rate,formula,result] of [
-                [discount,'Discount',engineering.discountPercent,`ROUND(G${total}*F${discount},2)`,totals.discount],
-                [tax,'Tax',engineering.taxPercent,`ROUND((G${total}-G${discount})*F${tax},2)`,totals.tax],
-                [grand,'Priced total ('+currency+')',null,`G${total}-G${discount}+G${tax}`,totals.total]]) {
-                ws.mergeCells(r,1,r,5);ws.getCell(r,1).value=label;
-                if (rate!==null) {ws.getCell(r,6).value=rate/100;ws.getCell(r,6).numFmt='0.##%';}
-                ws.getCell(r,7).value={formula,result};ws.getCell(r,7).numFmt=format;
-            }
-            notesRow=grand+1;
-            addSchedules(wb,engineering.tables);
+        ws.getCell(total,1).value='Priced subtotal ('+currency+')';
+        const discount=total+1,tax=total+2,grand=total+3;
+        for (const [r,label,rate,formula,result] of [
+            [discount,'Discount',engineering.discountPercent,`ROUND(G${total}*F${discount},2)`,totals.discount],
+            [tax,'Tax',engineering.taxPercent,`ROUND((G${total}-G${discount})*F${tax},2)`,totals.tax],
+            [grand,'Priced total ('+currency+')',null,`G${total}-G${discount}+G${tax}`,totals.total]]) {
+            ws.mergeCells(r,1,r,5);ws.getCell(r,1).value=label;
+            if (rate!==null) {ws.getCell(r,6).value=rate/100;ws.getCell(r,6).numFmt='0.##%';}
+            ws.getCell(r,7).value={formula,result};ws.getCell(r,7).numFmt=format;
         }
+        const notesRow=grand+1;
+        addSchedules(wb,engineering.tables);
         ws.mergeCells(notesRow,1,notesRow,7); ws.getRow(notesRow).height=140 + (plan.notes || []).reduce((height,note)=>height + Math.max(18,Math.ceil(note.length/150)*18),0);
-        ws.getCell(notesRow,1).value=engineering ? plan.notes.join('\n') : `Notes:\n• Preliminary configuration; prices are zero for salesperson completion.\n• EXW unless otherwise agreed. Cables, brackets, installation and certificates excluded unless listed.\n• Standard warranty: 1 year; confirm final terms before issue. Force majeure may affect the quotation.\n• Product images pending: ${missing.join(', ')||'none'}.${(plan.notes || []).map(note=>'\n• '+note).join('')}`;
+        ws.getCell(notesRow,1).value=plan.notes.join('\n');
         ws.eachRow(row=>row.eachCell({includeEmpty:true},cell=>{cell.alignment={vertical:'middle',wrapText:true};cell.border={bottom:{style:'thin',color:{argb:'FFCBD5E1'}}};}));
         for(let r=1;r<=5;r++)ws.getCell(r,1).alignment={horizontal:'center',vertical:'middle',wrapText:true};
         ws.getRow(9).font={bold:true}; ws.getRow(9).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFDCE6F1'}};
+    }
+    async function exportPlan(plan) {
+        const engineering=plan?.engineering;
+        if (!plan || ![plan.width,plan.depth].every(n=>Number.isFinite(n)&&n>0) ||
+            plan.lines.some(l=>!(engineering && l.quantity===null) && (!Number.isFinite(l.quantity)||l.quantity<0))) throw new Error('Invalid plan');
+        const proposalTitle = plan.projectTitle || plan.title;
+        const wb = new ExcelJS.Workbook(); wb.calcProperties.fullCalcOnLoad = true;
+        const ws = wb.addWorksheet(plan.title.slice(0,31), {views:[{state:'normal',showGridLines:false}]});
+
+        const lines=engineering ? plan.lines : plan.lines.filter(l=>l.quantity>0 || l.pending===true);
+        if (engineering) await engineeringProposal(wb,ws,plan,proposalTitle,lines);
+        else await salesProposal(wb,ws,plan,proposalTitle,lines);
         const bytes=await wb.xlsx.writeBuffer();
         const date=new Date(),stamp=`${date.getFullYear()}${String(date.getMonth()+1).padStart(2,'0')}${String(date.getDate()).padStart(2,'0')}`;
         const fileTitle = Array.from(proposalTitle.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-')).slice(0, 120).join('');

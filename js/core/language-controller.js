@@ -37,7 +37,8 @@
             });
         },
         updatePlannerLinks() {
-            const language = `lang=${this.lang}`;
+            // A language choice belongs to the open page only.
+            const language = 'lang=en';
             for (const name of ['lcs', 'dante']) {
                 document.getElementById(`${name}-2d-link`).setAttribute('href',
                     `planners/${name}/index.html?${language}&theme=${this.theme}&home=../../index.html`);

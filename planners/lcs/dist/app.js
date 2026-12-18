@@ -5867,7 +5867,7 @@
     displaySize: standardCameraSeed.displaySize
   });
   var App = () => {
-    const [lang, setLang] = useState(i18n[new URLSearchParams(location.search).get("lang")] ? new URLSearchParams(location.search).get("lang") : "en");
+    const [lang, setLang] = useState("en");
     const [themeKey, setThemeKey] = useState(new URLSearchParams(location.search).get("theme") === "light" ? "light" : "dark");
     const t = { ...i18n.en, ...i18n[lang] || {} };
     const th = themes[themeKey];

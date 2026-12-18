@@ -73,9 +73,7 @@
         document.getElementById('langSelect').addEventListener('change', () => { App.refreshConfigurationUI(); App.updateBOM(); });
         const q = new URLSearchParams(location.search);
         if (q.get('theme') === 'light' && !document.body.classList.contains('light-mode')) App.toggleTheme();
-        if (q.get('lang') && [...document.getElementById('langSelect').options].some(o => o.value === q.get('lang'))) {
-            document.getElementById('langSelect').value = q.get('lang'); App.changeLanguage(q.get('lang'));
-        }
+        document.getElementById('langSelect').value = 'en';
         App.refreshConfigurationUI(); App.renderRoom();
     });
 })(window.AISpeech);

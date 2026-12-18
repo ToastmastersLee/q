@@ -30,7 +30,7 @@ const qualityCopy={
  fr:['Qualité du rendu','Standard','Haute fidélité','La haute fidélité est indisponible. Le mode standard est actif.'],
  ar:['جودة العرض','قياسي','عالية الدقة','وضع الدقة العالية غير متاح. تم تفعيل الوضع القياسي.']
 };
-const langs=['en','zh','ko','mn','ja','es','fr','ar']; let lang=new URLSearchParams(location.search).get('lang')||'en'; if(!langs.includes(lang))lang='en';
+const langs=['en','zh','ko','mn','ja','es','fr','ar']; let lang='en';
 const sidebarKeys=['setupTab','coverageTab','displayTab','tableSize','resetTable'];
 const sidebarCopy = {
   en: ["Setup", "Coverage", "Display", "Table dimensions", "Reset tabletop devices"],

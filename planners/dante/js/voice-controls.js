@@ -22,16 +22,16 @@
         const {opticalZoom, digitalZoom} = App.voice.studentLens;
         const zoom = `${opticalZoom}× / ${digitalZoom}×`;
         const notes = {
-            zh: `吊麦阵列通过波束成形定位发言者，MT200 驱动 CV870 转向取景。镜头支持 ${opticalZoom}× 光学变焦和 ${digitalZoom}× 数字变焦。10 m 仅适用于视觉动作跟踪。`,
-            en: `The microphone array locates the speaker by beamforming. The MT200 aims the CV870 with ${opticalZoom}× optical and ${digitalZoom}× digital zoom. The 10 m rule applies only to visual movement tracking.`,
-            fr: `Le réseau de micros localise la voix et le MT200 oriente la CV870. Zoom optique / numérique : ${zoom}. Le seuil de 10 m concerne uniquement le suivi visuel des mouvements.`,
-            es: `La matriz de micrófonos localiza al hablante y el MT200 orienta la CV870. Zoom óptico / digital: ${zoom}. Los 10 m se aplican solo al seguimiento visual del movimiento.`,
-            ja: `マイクアレイが発言者の位置を検出し、MT200 が CV870 を向けます。光学／デジタルズームは ${zoom}。10 m の目安は映像による動作追跡専用です。`,
-            ko: `마이크 배열이 발언자 위치를 찾으면 MT200이 CV870을 조준합니다. 광학 / 디지털 줌: ${zoom}. 10 m 기준은 영상 기반 동작 추적에만 적용됩니다.`,
-            it: `I microfoni localizzano chi parla e MT200 orienta la CV870. Zoom ottico / digitale: ${zoom}. I 10 m valgono solo per il tracciamento visivo del movimento.`,
-            hu: `A mikrofontömb meghatározza a beszélő helyét, az MT200 pedig ráirányítja a CV870 kamerát. Optikai / digitális zoom: ${zoom}. A 10 m-es szabály csak a vizuális mozgáskövetésre vonatkozik.`,
-            mn: `Микрофоны массив яригчийн байршлыг тогтоож, MT200 нь CV870 камерыг чиглүүлнэ. Оптик / дижитал томруулалт: ${zoom}. 10 м-ийн босго зөвхөн дүрсээр хөдөлгөөн дагахад хамаарна.`,
-            ar: `تحدد مصفوفة الميكروفونات موقع المتحدث ويوجّه MT200 كاميرا CV870 نحوه. التكبير البصري / الرقمي: ${zoom}. تنطبق قاعدة 10 أمتار على التتبع البصري للحركة فقط.`
+            zh: `吊麦阵列通过波束成形定位发言者，跟踪主机驱动 CV870 转向取景。镜头支持 ${opticalZoom}× 光学变焦和 ${digitalZoom}× 数字变焦。10 m 仅适用于视觉动作跟踪。`,
+            en: `The microphone array locates the speaker by beamforming. The tracking controller aims the CV870 with ${opticalZoom}× optical and ${digitalZoom}× digital zoom. The 10 m rule applies only to visual movement tracking.`,
+            fr: `Le réseau de micros localise la voix et le contrôleur oriente la CV870. Zoom optique / numérique : ${zoom}. Le seuil de 10 m concerne uniquement le suivi visuel des mouvements.`,
+            es: `La matriz de micrófonos localiza al hablante y el controlador orienta la CV870. Zoom óptico / digital: ${zoom}. Los 10 m se aplican solo al seguimiento visual del movimiento.`,
+            ja: `マイクアレイが発言者の位置を検出し、コントローラーが CV870 を向けます。光学／デジタルズームは ${zoom}。10 m の目安は映像による動作追跡専用です。`,
+            ko: `마이크 배열이 발언자 위치를 찾으면 컨트롤러가 CV870을 조준합니다. 광학 / 디지털 줌: ${zoom}. 10 m 기준은 영상 기반 동작 추적에만 적용됩니다.`,
+            it: `I microfoni localizzano chi parla e il controller orienta la CV870. Zoom ottico / digitale: ${zoom}. I 10 m valgono solo per il tracciamento visivo del movimento.`,
+            hu: `A mikrofontömb meghatározza a beszélő helyét, a vezérlő pedig ráirányítja a CV870 kamerát. Optikai / digitális zoom: ${zoom}. A 10 m-es szabály csak a vizuális mozgáskövetésre vonatkozik.`,
+            mn: `Микрофоны массив яригчийн байршлыг тогтоож, хянагч нь CV870 камерыг чиглүүлнэ. Оптик / дижитал томруулалт: ${zoom}. 10 м-ийн босго зөвхөн дүрсээр хөдөлгөөн дагахад хамаарна.`,
+            ar: `تحدد مصفوفة الميكروفونات موقع المتحدث ويوجّه المتحكم كاميرا CV870 نحوه. التكبير البصري / الرقمي: ${zoom}. تنطبق قاعدة 10 أمتار على التتبع البصري للحركة فقط.`
         };
         return notes[lang] || notes.en;
     }

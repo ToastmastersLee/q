@@ -50,7 +50,7 @@
             const text=room.label(d,lang); draw('title',{},tag,text);
             const offset={CS01:[.55,.64],D01:[0,-.24],D02:[0,.52],D03:[0,.52],R01:[0,.4],E01:[.54,.38],CT01:[0,-.27]};
             const [dx,dy]=offset[d.id]||[0,.39];
-            label(d.x+dx,d.y+dy,d.type==='ifp'?'QA1400 Pro':d.type==='board'?'IRQK-60C':d.model.split(' · ')[0],.19);
+            label(d.x+dx,d.y+dy,d.type==='ifp'?'QA1400 Pro':d.type==='board'?'IRQK-60C':room.label(d,lang).split(' · ')[0],.19);
         }
         App.updateBOM();
     };
@@ -63,11 +63,11 @@
             el(id+'Slider').step='.01';el(id+'Slider').value=v;el(id+'Val').textContent=v.toFixed(2)+' m';
         }
         el('presetSelect').value=room.key;
-        for(const id of ['settings-audio-button','settings-display-button','settings-coverage-button','display-layout','t_recalculate','processor-warning'])el(id).hidden=true;
+        for(const id of ['workspace-settings','t_reset','settings-display-button','settings-coverage-button','display-layout','t_recalculate','processor-warning'])el(id).hidden=true;
         document.querySelectorAll('#settings-room input,#settings-room select:not(#presetSelect),#settings-room button').forEach(control=>control.disabled=true);
         el('langSelect').addEventListener('change',()=>{el('presetSelect').value=room.key;App.renderSmartPlan();});
         Object.assign(state.radii,App.radiiForHeight(room.height,.15));
         App.commitAudioLayout(state,{mode:'fixed',counts:App.audioCounts(room.audio)});
-        App.refreshHeightUI();App.renderSmartPlan();
+        App.refreshHeightUI();App.renderSmartPlan();App.refreshWorkspace();App.openTab('workspace-bom');
     });
 })(window.AISpeech);

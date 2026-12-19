@@ -88,7 +88,7 @@
         document.getElementById('langSelect').addEventListener('change', (e) => changeLanguage(e.target.value));
         document.getElementById('presetSelect').addEventListener('change', (e) => {applyScenario(e.target.value);syncFurniture();});
         document.getElementById('show-models').addEventListener('change', (event) => {
-            state.showModels = event.target.checked;
+            state.showModels = false;
             changeLanguage(document.getElementById('langSelect').value);
         });
         document.getElementById('t_open3d').addEventListener('click', () => {
@@ -107,7 +107,7 @@
             }
         });
         document.getElementById('t_recalculate').addEventListener('click', () => App.recalculateProductPlan());
-        document.getElementById('t_reset').addEventListener('click', () => App.resetPositions());
+        document.getElementById('t_reset').addEventListener('click', () => App.restoreRecommended());
         document.getElementById('t_clearAll').addEventListener('click', () => App.clearAllDevices());
         App.toggleVisibility('all', false);
         document.querySelectorAll('[data-visibility], [data-legend]').forEach((checkbox) => {
@@ -183,17 +183,21 @@
         applyScenario(preset.value);
     });
 
-    // --- Theme Controller ---
-    function toggleTheme() {
-        const body = document.body;
-        if (body.classList.contains('light-mode')) {
-            body.classList.remove('light-mode');
-            state.theme = 'dark';
-        } else {
-            body.classList.add('light-mode');
-            state.theme = 'light';
-        }
+    // The URL overrides the local preference for this page load only.
+    const themeKey='dante-2d-theme';
+    const requested=new URLSearchParams(location.search).get('theme');
+    let saved;
+    try { saved=localStorage.getItem(themeKey); } catch { /* Storage can be disabled. */ }
+    function applyTheme(value) {
+        state.theme=value;
+        document.documentElement.dataset.theme=value;
+        document.body.classList.toggle('light-mode',value==='light');
+        App.refreshWorkspace?.();
     }
-
-    App.toggleTheme = toggleTheme;
+    function toggleTheme() {
+        applyTheme(state.theme==='dark'?'light':'dark');
+        try { localStorage.setItem(themeKey,state.theme); } catch { /* Keep the local selection. */ }
+    }
+    applyTheme(['light','dark'].includes(requested)?requested:saved==='dark'?'dark':'light');
+    App.toggleTheme=toggleTheme;
 })(window.AISpeech);

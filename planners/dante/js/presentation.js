@@ -24,7 +24,7 @@
     App.presentationCopy = lang => Object.fromEntries(keys.map((key, i) => [key, (rows[lang] || rows.en)[i]]));
     App.audioName = (type, lang = 'en', showModels = false) => {
         const key = type.toLowerCase();
-        return App.presentationCopy(lang)[key] + (showModels ? ` (${key.toUpperCase()})` : '');
+        return App.presentationCopy(lang)[key];
     };
     App.presentText = (text, lang, showModels = false) => String(text)
         .replace(/AISpeech|AI Speech|思必驰/gi, 'Dante')

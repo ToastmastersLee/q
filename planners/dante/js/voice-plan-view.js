@@ -12,7 +12,12 @@
             Object.assign(state, hall);
             App.idCounter = Math.max(App.idCounter, state.devices.length + 1);
         } else {
-            Object.assign(state, previous); previous = null;
+            if (!previous) {
+                Object.assign(state,{tracking:null,displayPlan:null,equipment:App.defaultEquipment(),teachingDevices:[],
+                    manualAux:false,audioLayout:{mode:'auto'},audioDraft:null});
+                previousPreset='medium';App.applyScenario(previousPreset);
+            } else Object.assign(state, previous);
+            previous = null;
         }
         el('presetSelect').value = enabled ? 'custom' : previousPreset;
         for (const [id, metres] of [['length', state.roomLength], ['width', state.roomWidth]]) {
@@ -20,7 +25,7 @@
             if (enabled) {
                 slider.dataset.previousMax ??= slider.max; slider.dataset.previousStep ??= slider.step;
                 slider.max = Math.max(Number(slider.max),metres); slider.step = '0.01';
-            } else { slider.max = slider.dataset.previousMax; slider.step = slider.dataset.previousStep;
+            } else { slider.max = slider.dataset.previousMax||40; slider.step = slider.dataset.previousStep||'.01';
                 delete slider.dataset.previousMax; delete slider.dataset.previousStep; }
             slider.value = metres;
             el(id+'Val').textContent = metres + ' m';
@@ -86,11 +91,11 @@
     window.addEventListener('DOMContentLoaded', () => {
         controls = App.bindVoiceControls(el('voice-panel'),{read:()=>state.tracking,area:()=>state.smart?0:state.roomLength*state.roomWidth,stageWidthMm:()=>state.displayPlan.stageMm,language:()=>el('langSelect').value,
             toggle,resize:n=>{state.tracking=App.voice.forTracking(state.tracking).create(n,state.tracking.seat);App.renderRoom();},
-            speak:id=>{state.tracking.seat=id;draw();}});
+            speak:id=>{state.tracking.seat=id;draw();App.link?.changed();}});
         el('voice-layer').onclick = e => { const id = e.target.closest('[data-seat]')?.dataset.seat; if (id) controls.pick(id); };
         el('langSelect').addEventListener('change',draw);
         if (new URLSearchParams(location.search).get('tracking') === '1') {
-            el('workspace-settings').click(); el('settings-display-button').click();
+            App.openTab('workspace-bom');
             controls.selectHall(App.voice.halls[new URLSearchParams(location.search).get('hall') === 'small' ? 'small' : 'large']);
         }
     });

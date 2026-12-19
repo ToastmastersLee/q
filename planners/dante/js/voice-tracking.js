@@ -30,6 +30,7 @@
         ar:['تتبع صوت الطلاب','كاميرات الطلاب','مقعد المتحدث','لقطة شاملة','عرض المناطق','إيقاف','إنهاء الحديث','لقطة طالب مقربة','المحاضر','لقطة شاملة للطلاب','وحدة التتبع','خرج محاكى','مقعد']};
     function words(lang) { return copy[lang] || en; }
     function label(d, lang) {
+        if (d.role === 'tracker') return words(lang)[10];
         return d.model + ' · ' + words(lang)[{student:7, teacher:8, panorama:9, tracker:10}[d.role]];
     }
 

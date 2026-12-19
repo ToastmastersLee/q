@@ -75,17 +75,18 @@
         widthDimText.setAttribute('transform', `rotate(-90 -28 ${pxWid / 2})`);
 
         const doors = App.sideWallDoors(wid);
-        const scheduler = App.hallScheduler(state);
+        const left=state.doorSide==='left';
+        const scheduler = App.hallScheduler(state,state.doorSide);
         const marker = document.getElementById('scheduler-marker');
         marker.setAttribute('display', scheduler ? 'inline' : 'none');
         if (scheduler) marker.setAttribute('transform', `translate(${scheduler.x * PPM} ${scheduler.y * PPM})`);
         const doorSize = doors.width * PPM;
         document.querySelectorAll('#doorGroup > g').forEach((door, index) => {
             const hingeY = doors.centers[index] * PPM - doorSize / 2;
-            door.setAttribute('transform', `translate(${pxLen} ${hingeY})`);
-            door.querySelector('use').setAttribute('transform', `scale(${doorSize})`);
+            door.setAttribute('transform', `translate(${left?0:pxLen} ${hingeY})`);
+            door.querySelector('use').setAttribute('transform', `scale(${left?-doorSize:doorSize} ${doorSize})`);
             const label = door.querySelector('text');
-            label.setAttribute('x', -doorSize / 2);
+            label.setAttribute('x', (left?1:-1)*doorSize / 2);
             label.setAttribute('y', doorSize / 2);
         });
 

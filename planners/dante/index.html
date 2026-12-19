@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="css/voice-tracking.css?v=20261122-voice-area">
     <link rel="stylesheet" href="css/wiring.css?v=20261128">
 </head>
-<body>
+<body class="light-mode">
 
     <div class="top-nav">
         <button class="theme-toggle" id="t_themeBtn">🌓 Theme</button>
@@ -107,7 +107,7 @@
 
         <section id="voice-panel" class="control-group voice-controls" data-settings-category="display"></section>
         <div id="display-options" class="control-group" data-settings-category="display">
-            <label class="model-toggle"><input type="checkbox" id="show-models"><span id="t_showModels">Show model numbers</span></label>
+            <label class="model-toggle" hidden><input type="checkbox" id="show-models"><span id="t_showModels">Show model numbers</span></label>
             <p id="t_reference" class="height-note">Reference configuration. Adjust parameters for customer-owned equipment.</p>
         </div>
 
@@ -334,6 +334,7 @@
     <script defer src="js/presets.js?v=20261126-cpl50"></script>
     <script defer src="js/bom.js?v=20261126-cpl50"></script>
     <script defer src="js/interactions.js?v=20261121-voice"></script>
+    <script defer src="../shared/sync/session.js"></script>
     <script defer src="js/main.js?v=20261203-classrooms"></script>
 <script defer src="js/quotation.js?v=20261218-english"></script>
 <script defer src="js/workspace.js?v=20261120-settings-groups"></script>
@@ -342,5 +343,6 @@
     <script defer src="../shared-planning/catalog/wiring/standard.js"></script>
     <script defer src="../shared-planning/catalog/wiring/routing.js"></script>
     <script defer src="js/wiring.js?v=20261128"></script>
+    <script defer src="js/linked-editor.js"></script>
 </body>
 </html>

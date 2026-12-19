@@ -1,5 +1,5 @@
 (() => {
-  // ../shared-planning/catalog/displays/profiles.js
+  // ../shared/planning/catalog/displays/profiles.js
   (function() {
     const models2 = /* @__PURE__ */ Object.create(null);
     const main = {}, auxiliary = {};
@@ -59,7 +59,7 @@
     globalThis.DisplayAssets = { models: models2, main, auxiliary, ledByName, styles, dimensions };
   })();
 
-  // ../shared-planning/catalog/devices/pd300.json
+  // ../shared/planning/catalog/devices/pd300.json
   var pd300_default = {
     modelId: "iqpodium.pd300",
     label: "IQPodium PD300",
@@ -98,10 +98,10 @@
     ]
   };
 
-  // ../shared-planning/catalog/devices/pd300.js
+  // ../shared/planning/catalog/devices/pd300.js
   var modelNames = new Set([pd300_default.modelId, pd300_default.label, ...pd300_default.aliases].map((s) => s.toLowerCase()));
 
-  // ../shared-planning/catalog/devices/irqk-60c.json
+  // ../shared/planning/catalog/devices/irqk-60c.json
   var irqk_60c_default = {
     modelId: "iqboard.irqk-60c",
     label: "IRQK-60C",
@@ -113,7 +113,7 @@
     portDefs: []
   };
 
-  // ../shared-planning/catalog/devices/irqk-60c.js
+  // ../shared/planning/catalog/devices/irqk-60c.js
   var writingBoardFootprint = {
     ...irqk_60c_default.dimensions,
     frameHeightRangeMm: irqk_60c_default.frameHeightRangeMm,
@@ -121,7 +121,7 @@
     centreOffsetMm: (irqk_60c_default.dimensions.depthMm - irqk_60c_default.frameDepthMm) / 2
   };
 
-  // ../shared-planning/catalog/ndp200.json
+  // ../shared/planning/catalog/ndp200.json
   var ndp200_default = {
     modelId: "qnex.ndp200",
     label: "NDP200",
@@ -140,7 +140,7 @@
     ]
   };
 
-  // ../shared-planning/catalog/devices/ndp200-scale.js
+  // ../shared/planning/catalog/devices/ndp200-scale.js
   function ndp200DimensionsM() {
     const { widthMm, depthMm, heightMm } = ndp200_default.dimensions;
     return { width: widthMm / 1e3, depth: depthMm / 1e3, height: heightMm / 1e3 };
@@ -170,7 +170,7 @@
     return parts;
   }
 
-  // ../shared-planning/catalog/devices/lcs810-gen2.json
+  // ../shared/planning/catalog/devices/lcs810-gen2.json
   var lcs810_gen2_default = {
     modelId: "qnex.lcs810-gen2",
     label: "LCS810 GEN2",
@@ -183,7 +183,7 @@
     portDefs: []
   };
 
-  // ../shared-planning/catalog/devices/sl100.json
+  // ../shared/planning/catalog/devices/sl100.json
   var sl100_default = {
     modelId: "qnex.sl100",
     label: "SL100",
@@ -204,11 +204,11 @@
     portDefs: []
   };
 
-  // ../shared-planning/catalog/devices/sl100.js
+  // ../shared/planning/catalog/devices/sl100.js
   var sl100PlanningSize = sl100_default.dimensions;
   var modelNames2 = new Set([sl100_default.modelId, sl100_default.label, ...sl100_default.aliases].map((name) => name.toLowerCase()));
 
-  // ../shared-planning/catalog/devices/teaching-stands.json
+  // ../shared/planning/catalog/devices/teaching-stands.json
   var teaching_stands_default = {
     "jy-d03a": {
       id: "jy-d03a",
@@ -259,7 +259,7 @@
     }
   };
 
-  // ../shared-planning/catalog/devices/footprints-entry.js
+  // ../shared/planning/catalog/devices/footprints-entry.js
   globalThis.TeachingStandCatalog = teaching_stands_default;
   var opened = ndp200Footprints({ slide: true, shelf: true });
   var openWidthMm = 1e3 * (Math.max(...opened.map((p) => p.x + p.width)) - Math.min(...opened.map((p) => p.x)));
@@ -270,7 +270,7 @@
     station: lcs810_gen2_default.dimensions
   };
 
-  // ../shared-planning/display-fit.js
+  // ../shared/planning/display-fit.js
   (function() {
     const zones = ["front", "left", "right"];
     const { main, auxiliary, models: models2, dimensions, ledByName } = globalThis.DisplayAssets;
@@ -292,16 +292,16 @@
         const inherited = screen.assetId ? screen.assetId === led && matchesStamp(screen, screen.assetStamp) : matchesStamp(screen, legacyLed[led]);
         return inherited ? bind(screen, led) : screen;
       }
-      const key = standardId(screen.zone, screen.size);
-      if (!models2[key]) return screen;
+      const key2 = standardId(screen.zone, screen.size);
+      if (!models2[key2]) return screen;
       const aviation = "qa1400-pro/86-aviation";
       if (screen.assetId) {
-        const allowed = screen.assetId === key || key === "qa1400-pro/86" && screen.assetId === aviation;
+        const allowed = screen.assetId === key2 || key2 === "qa1400-pro/86" && screen.assetId === aviation;
         return allowed && screen.assetStamp === stamp(screen) ? bind(screen, screen.assetId) : screen;
       }
       const saved = stamp(screen);
-      if (key === "qa1400-pro/86" && saved === "1968/1194/87") return bind(screen, aviation);
-      if (saved === stamp(models2[key]) || saved === (screen.zone === "front" ? legacyFront : legacyAux)[screen.size]) return bind(screen, key);
+      if (key2 === "qa1400-pro/86" && saved === "1968/1194/87") return bind(screen, aviation);
+      if (saved === stamp(models2[key2]) || saved === (screen.zone === "front" ? legacyFront : legacyAux)[screen.size]) return bind(screen, key2);
       return screen;
     }
     function resolvePlan(plan) {
@@ -358,7 +358,7 @@
     function groups(screens) {
       const grouped = /* @__PURE__ */ new Map();
       for (const screen of screens) {
-        const key = JSON.stringify([
+        const key2 = JSON.stringify([
           screen.zone === "front",
           screen.name,
           screen.size,
@@ -366,8 +366,8 @@
           screen.heightMm,
           screen.depthMm
         ]);
-        if (!grouped.has(key)) grouped.set(key, { screen, count: 0 });
-        grouped.get(key).count++;
+        if (!grouped.has(key2)) grouped.set(key2, { screen, count: 0 });
+        grouped.get(key2).count++;
       }
       return [...grouped.values()];
     }
@@ -604,7 +604,7 @@
     };
   })();
 
-  // ../shared-interiors/projection-case.js
+  // ../shared/interiors/projection-case.js
   var caseId = "hall26x15";
   var width = 200 * 0.0254 * 16 / Math.sqrt(337);
   var height = width * 9 / 16;
@@ -633,7 +633,7 @@
     return ceiling - bracketDrop - auxiliaryPanel(size).heightMm / 2e3;
   }
 
-  // ../shared-planning/display-editor.js
+  // ../shared/planning/display-editor.js
   (function() {
     const F2 = globalThis.DisplayFit;
     const words = {
@@ -740,9 +740,9 @@
       };
       function refresh(force = false) {
         const { plan, room, lang, frontWall } = read(), w = words[lang] || words.en;
-        const key = JSON.stringify([plan, room, lang, frontWall, zone, editing, notice, noticeState]);
-        if (!force && previous === key) return;
-        previous = key;
+        const key2 = JSON.stringify([plan, room, lang, frontWall, zone, editing, notice, noticeState]);
+        if (!force && previous === key2) return;
+        previous = key2;
         const base = repairPlan || plan;
         const result = F2.fit(base, room);
         const current = base.screens.filter((s) => s.zone === zone);
@@ -979,14 +979,13 @@
         output.dataset.state = notice ? noticeState : result.status;
         output.textContent = notice || message(result, lang, zone);
         if (!editing) {
-          let showLimit2 = function(text) {
+          let showLimit = function(text) {
             const hint = node("small", text);
             hint.className = "limit";
             box.append(hint);
           };
-          var showLimit = showLimit2;
           if (firstBlocked) {
-            showLimit2(
+            showLimit(
               (lang === "zh" ? "\u6309\u4E0B\u4E00\u53F0 " + seedSize + "\u2033 \u589E\u81F3 " + firstBlocked.n + " \u53F0\uFF1A" : "Increasing to " + firstBlocked.n + " with another " + seedSize + "\u2033: ") + message(firstBlocked.trial, lang, zone)
             );
           }
@@ -1032,7 +1031,7 @@
         form.append(node("legend", w[8]));
         box.insertBefore(form, output);
         const inputs = {};
-        for (const [key2, i, defaultValue] of [
+        for (const [key3, i, defaultValue] of [
           ["name", 9, ""],
           ["widthMm", 10, ""],
           ["heightMm", 11, ""],
@@ -1041,16 +1040,16 @@
         ]) {
           if (defaultValue === null) continue;
           const input = node("input");
-          input.type = key2 === "name" ? "text" : "number";
+          input.type = key3 === "name" ? "text" : "number";
           input.required = true;
           input.maxLength = 100;
           if (input.type === "number") {
-            input.min = key2 === "offsetMm" ? "0" : "1";
+            input.min = key3 === "offsetMm" ? "0" : "1";
             input.max = 1e5;
             input.step = "1";
           }
-          input.value = old?.[key2] ?? defaultValue;
-          inputs[key2] = field(w[i], input, form);
+          input.value = old?.[key3] ?? defaultValue;
+          inputs[key3] = field(w[i], input, form);
         }
         function candidate() {
           const screen = {
@@ -1189,10 +1188,10 @@
       toggleVis: "Visibility Controls",
       preset: "Room Preset",
       presetCustom: "Custom",
-      presetStandard: "Standard Classroom (10x8)",
+      presetStandard: "Standard Classroom (8 \xD7 10)",
       presetLarge: "Group classroom (10 \xD7 20)",
       presetLecture: "Large classroom (12 \xD7 15)",
-      presetUltra: "Ultra-large Hall (37x17)",
+      presetUltra: "Ultra-large Hall (17 \xD7 37)",
       s210Count: "S210 Mics Qty",
       recalculate: "Recalculate",
       deviceStats: "Device BOM Summary",
@@ -1244,10 +1243,10 @@
       toggleVis: "\u8BBE\u5907\u663E\u793A\u63A7\u5236 (\u53EF\u9690\u85CF)",
       preset: "\u623F\u95F4\u9884\u8BBE",
       presetCustom: "\u81EA\u5B9A\u4E49",
-      presetStandard: "\u6807\u51C6\u6559\u5BA4 (10x8)",
+      presetStandard: "\u6807\u51C6\u6559\u5BA4 (8 \xD7 10)",
       presetLarge: "\u96C6\u4F53\u6559\u5BA4 (10 \xD7 20)",
       presetLecture: "\u5927\u6559\u5BA4 (12 \xD7 15)",
-      presetUltra: "\u8D85\u5927\u578B\u6559\u5BA4 (37x17)",
+      presetUltra: "\u8D85\u5927\u578B\u6559\u5BA4 (17 \xD7 37)",
       s210Count: "S210\u9EA6\u514B\u98CE\u6570\u91CF",
       recalculate: "\u91CD\u65B0\u8BA1\u7B97",
       deviceStats: "\u8BBE\u5907\u6E05\u5355\u7EDF\u8BA1",
@@ -1299,10 +1298,10 @@
       toggleVis: "Controles de visibilidad",
       preset: "Preajuste de sala",
       presetCustom: "Personalizado",
-      presetStandard: "Aula est\xE1ndar (10x8)",
+      presetStandard: "Aula est\xE1ndar (8 \xD7 10)",
       presetLarge: "Aula para grupos (10 \xD7 20)",
       presetLecture: "Aula grande (12 \xD7 15)",
-      presetUltra: "Sal\xF3n ultra grande (37x17)",
+      presetUltra: "Sal\xF3n ultra grande (17 \xD7 37)",
       s210Count: "Cant. de micr\xF3fonos S210",
       deviceStats: "Resumen de BOM de dispositivos",
       addS210: "A\xF1adir S210",
@@ -1352,10 +1351,10 @@
       toggleVis: "\u8868\u793A\u30B3\u30F3\u30C8\u30ED\u30FC\u30EB",
       preset: "\u90E8\u5C4B\u306E\u30D7\u30EA\u30BB\u30C3\u30C8",
       presetCustom: "\u30AB\u30B9\u30BF\u30E0",
-      presetStandard: "\u6A19\u6E96\u6559\u5BA4 (10x8)",
+      presetStandard: "\u6A19\u6E96\u6559\u5BA4 (8 \xD7 10)",
       presetLarge: "\u96C6\u56E3\u6559\u5BA4 (10 \xD7 20)",
       presetLecture: "\u5927\u6559\u5BA4 (12 \xD7 15)",
-      presetUltra: "\u8D85\u5927\u578B\u30DB\u30FC\u30EB (37x17)",
+      presetUltra: "\u8D85\u5927\u578B\u30DB\u30FC\u30EB (17 \xD7 37)",
       s210Count: "S210\u30DE\u30A4\u30AF\u6570\u91CF",
       deviceStats: "\u69CB\u6210\u30C7\u30D0\u30A4\u30B9\u4E00\u89A7",
       addS210: "S210\u3092\u8FFD\u52A0",
@@ -1405,10 +1404,10 @@
       toggleVis: "\uD45C\uC2DC \uC81C\uC5B4",
       preset: "\uBC29 \uD504\uB9AC\uC14B",
       presetCustom: "\uC0AC\uC6A9\uC790 \uC815\uC758",
-      presetStandard: "\uD45C\uC900 \uAD50\uC2E4 (10x8)",
+      presetStandard: "\uD45C\uC900 \uAD50\uC2E4 (8 \xD7 10)",
       presetLarge: "\uB2E8\uCCB4 \uAD50\uC2E4 (10 \xD7 20)",
       presetLecture: "\uB300\uD615 \uAD50\uC2E4 (12 \xD7 15)",
-      presetUltra: "\uCD08\uB300\uD615 \uAC15\uB2F9 (37x17)",
+      presetUltra: "\uCD08\uB300\uD615 \uAC15\uB2F9 (17 \xD7 37)",
       s210Count: "S210 \uB9C8\uC774\uD06C \uC218\uB7C9",
       deviceStats: "\uC7A5\uBE44 BOM \uC694\uC57D",
       addS210: "S210 \uCD94\uAC00",
@@ -1458,10 +1457,10 @@
       toggleVis: "Controlli di visibilit\xE0",
       preset: "Preset stanza",
       presetCustom: "Personalizzato",
-      presetStandard: "Aula standard (10x8)",
+      presetStandard: "Aula standard (8 \xD7 10)",
       presetLarge: "Aula per gruppi (10 \xD7 20)",
       presetLecture: "Aula grande (12 \xD7 15)",
-      presetUltra: "Aula ultra grande (37x17)",
+      presetUltra: "Aula ultra grande (17 \xD7 37)",
       s210Count: "Q.t\xE0 microfoni S210",
       deviceStats: "Riepilogo BOM dispositivi",
       addS210: "Aggiungi S210",
@@ -1511,10 +1510,10 @@
       toggleVis: "L\xE1that\xF3s\xE1g vez\xE9rl\xE9se",
       preset: "Terem sablon",
       presetCustom: "Egyedi",
-      presetStandard: "Standard oszt\xE1lyterem (10x8)",
+      presetStandard: "Standard oszt\xE1lyterem (8 \xD7 10)",
       presetLarge: "Csoportos tanterem (10 \xD7 20)",
       presetLecture: "Nagy tanterem (12 \xD7 15)",
-      presetUltra: "Ultra-nagy terem (37x17)",
+      presetUltra: "Ultra-nagy terem (17 \xD7 37)",
       s210Count: "S210 mikrofonok sz\xE1ma",
       deviceStats: "Eszk\xF6z BOM \xF6sszes\xEDt\u0151",
       addS210: "S210 hozz\xE1ad\xE1sa",
@@ -1564,10 +1563,10 @@
       toggleVis: "\u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u062A\u062D\u0643\u0645 \u0641\u064A \u0627\u0644\u0631\u0624\u064A\u0629",
       preset: "\u0642\u0648\u0627\u0644\u0628 \u0627\u0644\u063A\u0631\u0641",
       presetCustom: "\u0645\u062E\u0635\u0635",
-      presetStandard: "\u0641\u0635\u0644 \u062F\u0631\u0627\u0633\u064A \u0642\u064A\u0627\u0633\u064A (10x8)",
+      presetStandard: "\u0641\u0635\u0644 \u062F\u0631\u0627\u0633\u064A \u0642\u064A\u0627\u0633\u064A (8 \xD7 10)",
       presetLarge: "\u0642\u0627\u0639\u0629 \u062A\u062F\u0631\u064A\u0633 \u062C\u0645\u0627\u0639\u064A (10 \xD7 20)",
       presetLecture: "\u0642\u0627\u0639\u0629 \u062F\u0631\u0627\u0633\u064A\u0629 \u0643\u0628\u064A\u0631\u0629 (12 \xD7 15)",
-      presetUltra: "\u0642\u0627\u0639\u0629 \u0636\u062E\u0645\u0629 (37x17)",
+      presetUltra: "\u0642\u0627\u0639\u0629 \u0636\u062E\u0645\u0629 (17 \xD7 37)",
       s210Count: "\u0643\u0645\u064A\u0629 \u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646\u0627\u062A S210",
       deviceStats: "\u0645\u0644\u062E\u0635 \u0641\u0627\u062A\u0648\u0631\u0629 \u0627\u0644\u0623\u062C\u0647\u0632\u0629",
       addS210: "\u0625\u0636\u0627\u0641\u0629 S210",
@@ -1709,10 +1708,10 @@
     toggleVis: "Commandes de visibilit\xE9",
     preset: "Pr\xE9r\xE9glage de salle",
     presetCustom: "Personnalis\xE9",
-    presetStandard: "Salle standard (10\xD78)",
+    presetStandard: "Salle standard (8 \xD7 10)",
     presetLarge: "Salle de cours en groupe (10 \xD7 20)",
     presetLecture: "Grande salle de classe (12 \xD7 15)",
-    presetUltra: "Tr\xE8s grand auditorium (37\xD717)",
+    presetUltra: "Tr\xE8s grand auditorium (17 \xD7 37)",
     s210Count: "Nombre de microphones S210",
     recalculate: "Recalculer",
     deviceStats: "R\xE9sum\xE9 de la nomenclature",
@@ -1871,7 +1870,7 @@
     }
   };
 
-  // src/domain/cameras.js
+  // ../shared/planning/cameras.js
   var cameraModels = {
     CV870: {
       label: "CV870 Pro",
@@ -1978,7 +1977,7 @@
     };
   };
 
-  // src/domain/speaker-mount.js
+  // ../shared/planning/speaker-mount.js
   function speakerMount(room, point, index, count) {
     if (point.mount) return { ...point, depth: point.y ?? point.depth };
     const front = index < 2;
@@ -2301,7 +2300,7 @@
     };
   }
 
-  // ../shared-planning/handoff.js
+  // ../shared/planning/handoff.js
   (() => {
     const prefix = "qnex:handoff:";
     const lifetime = 24 * 60 * 60 * 1e3;
@@ -2312,10 +2311,10 @@
     }
     function share(kind, text) {
       const ref = makeRef("ref", kind);
-      for (const key of Object.keys(localStorage)) {
-        if (!key.startsWith(prefix)) continue;
-        const match = pattern.exec(key.slice(prefix.length));
-        if (match && Date.now() - parseInt(match[3], 36) > lifetime) localStorage.removeItem(key);
+      for (const key2 of Object.keys(localStorage)) {
+        if (!key2.startsWith(prefix)) continue;
+        const match = pattern.exec(key2.slice(prefix.length));
+        if (match && Date.now() - parseInt(match[3], 36) > lifetime) localStorage.removeItem(key2);
       }
       localStorage.setItem(prefix + ref, text);
       return ref;
@@ -2329,8 +2328,8 @@
     function read(ref, kind) {
       const match = pattern.exec(ref);
       if (!match || match[2] !== kind) throw new Error("Invalid project reference / \u5DE5\u7A0B\u5F15\u7528\u65E0\u6548");
-      const key = prefix + ref;
-      const text = sessionStorage.getItem(key) ?? (match[1] === "ref" ? localStorage.getItem(key) : null);
+      const key2 = prefix + ref;
+      const text = sessionStorage.getItem(key2) ?? (match[1] === "ref" ? localStorage.getItem(key2) : null);
       if (text === null) throw new Error("Open the plan again or import its JSON / \u8BF7\u4ECE\u89C4\u5212\u5668\u91CD\u65B0\u6253\u5F00\u6216\u5BFC\u5165\u5DE5\u7A0B JSON");
       return text;
     }
@@ -2345,7 +2344,7 @@
     globalThis.QnexHandoff = { share, read, draft, retain, referenced };
   })();
 
-  // ../shared-planning/catalog/furniture/styles.js
+  // ../shared/planning/catalog/furniture/styles.js
   (() => {
     const pickerLabels = {
       en: "Student desks",
@@ -2440,17 +2439,41 @@
     globalThis.FurnitureCatalog = { standard, smart, teacher, meeting, classroom, roomTable, rows, pickerLabels };
   })();
 
-  // ../shared-planning/catalog/devices/audio/ebs630.json
+  // ../shared/planning/catalog/devices/audio/ebs630.json
   var ebs630_default = {
     modelId: "qnex.ebs-630",
     label: "EBS-630",
-    manufacturer: "Takstar",
+    electrical: { ratedPowerW: 60, lowImpedance: { ohms: 8, powerW: 60 } },
+    electricalSource: "Manufacturer specification, AES rating and nominal impedance, verified 2026-12-19",
     dimensions: null,
     nominalCoverageDegrees: 110,
     grilleDiameterMm: 235,
     visualSource: "Existing LCS ceiling loudspeaker rendering. Grille diameter is a drawing dimension.",
     portDefs: []
   };
+
+  // src/domain/audio-labels.js
+  var { lowImpedance, ratedPowerW } = ebs630_default.electrical;
+  var ceilingSpec = (lang) => lang === "zh" ? `\u5B9A\u963B ${lowImpedance.ohms} \u03A9\uFF0F\u53EA \xB7 ${ratedPowerW} W` : `Low impedance \xB7 ${lowImpedance.ohms} \u03A9 per speaker \xB7 ${ratedPowerW} W`;
+  var ceilingLabel = (lang) => lang === "zh" ? "\u5438\u9876\u97F3\u7BB1" : "Ceiling speaker";
+  var amplifierLabel = (lang) => lang === "zh" ? "\u56DB\u901A\u9053\u529F\u653E" : "4-channel amplifier";
+  function audioText(value, lang = globalThis.document?.documentElement.lang?.split("-")[0]) {
+    if (typeof value !== "string") return value;
+    return value.replace(/(?:(?:qnex|takstar|得胜)[. ]+)?ebs-?630/gi, ceilingLabel(lang)).replace(/(?:(?:takstar|得胜)[. ]+)?eka-?415/gi, amplifierLabel(lang)).replace(/(?:(?:takstar|得胜)[. ]+)?fe-?224n/gi, lang === "zh" ? "\u53CD\u9988\u6291\u5236\u5668" : "Feedback suppressor");
+  }
+  function audioQuoteFields(model) {
+    const customerModel = audioText(model, "en");
+    if (customerModel === model) return {};
+    const speaker = customerModel === ceilingLabel("en");
+    return { customerModel, customerProduct: customerModel, customerDescription: speaker ? ceilingSpec("en") : "One loudspeaker per amplifier output. Verify the gain and limiter settings on site." };
+  }
+  function customerBom(report, lang) {
+    return {
+      ...report,
+      lines: report.lines.map((line) => ({ ...line, ...audioQuoteFields(line.model), model: audioText(line.model, lang) })),
+      tables: report.tables.map((table) => ({ ...table, rows: table.rows.map((row) => row.map((cell) => audioText(cell, lang))) }))
+    };
+  }
 
   // src/domain/bom.js
   var requiresA3006 = (count) => count > S210_DIRECT_HOST_CAPACITY && count <= S210_MAX_COUNT;
@@ -2497,7 +2520,7 @@
     };
   }
 
-  // ../shared-planning/room-scheduler.js
+  // ../shared/planning/room-scheduler.js
   (function(root) {
     const isTiered = (width3, depth2, namedHall = false) => width3 > 0 && depth2 > 0 && (namedHall || width3 > 15 || depth2 > 15);
     function forRoom(width3, depth2, namedHall = false, doorSide = "right") {
@@ -2517,7 +2540,7 @@
     root.RoomScheduler = { forRoom, isTiered, label };
   })(globalThis);
 
-  // ../shared-planning/tiered-seating.js
+  // ../shared/planning/tiered-seating.js
   (function() {
     function hallLayout2({ width: width3, depth: depth2, height: height3 = 3 }) {
       if (!RoomScheduler.isTiered(width3, depth2) || width3 < 4 || width3 > 30 || depth2 < 5 || depth2 > 50) return null;
@@ -2542,7 +2565,7 @@
     globalThis.TieredSeating = { hallLayout: hallLayout2 };
   })();
 
-  // src/domain/lecture-hall.js
+  // ../shared/planning/lecture-hall.js
   var tieredRoom = ({ width: width3, depth: depth2 }) => RoomScheduler.isTiered(width3, depth2);
   var hallLayout = TieredSeating.hallLayout;
   var WALL_BASE_DEPTH = 0.08;
@@ -2604,7 +2627,7 @@
     return notes;
   }
 
-  // ../shared-planning/catalog/devices/audio/ps610.json
+  // ../shared/planning/catalog/devices/audio/ps610.json
   var ps610_default = {
     modelId: "qnex.ps610",
     label: "PS610",
@@ -2664,7 +2687,7 @@
     portDefs: []
   };
 
-  // ../shared-planning/catalog/devices/audio/ps610.js
+  // ../shared/planning/catalog/devices/audio/ps610.js
   var modelNames3 = new Set([ps610_default.modelId, ps610_default.label, ...ps610_default.aliases].map((name) => name.toLowerCase()));
   function isPS610Model(nameOrId) {
     return typeof nameOrId === "string" && modelNames3.has(nameOrId.trim().toLowerCase());
@@ -2714,9 +2737,9 @@
     const start = hall?.tiers[0].start ?? Math.max(0, Math.min(...seats.map((s) => s.y)) - 1.2);
     const span = depth2 - start;
     let best = [], bestMiss = Infinity;
-    for (let count = 1; count <= 100; count++) {
+    for (let count = 2; count <= 100; count += 2) {
       const shapes = [];
-      for (let rows = 1; rows <= count; rows++) if (count % rows === 0) {
+      for (let rows = 1; rows <= count / 2; rows++) if (count % (2 * rows) === 0) {
         const cols = count / rows;
         shapes.push({ rows, cols, aspect: Math.abs(Math.log(width3 / cols / (span / rows))) });
       }
@@ -2731,15 +2754,18 @@
         }
         if (missed >= bestMiss) continue;
         bestMiss = missed;
-        best = Array.from({ length: count }, (_, id) => ({
-          id,
-          model: EBS630,
-          mount: "ceiling",
-          direction: "down",
-          x: (id % cols + 0.5) * width3 / cols,
-          y: start + (Math.floor(id / cols) + 0.5) * span / rows,
-          height: height3
-        }));
+        best = Array.from({ length: count }, (_, id) => {
+          const left = Math.floor(id % cols / 2), col = id % 2 ? cols - 1 - left : left;
+          return {
+            id,
+            model: EBS630,
+            mount: "ceiling",
+            direction: "down",
+            x: (col + 0.5) * width3 / cols,
+            y: start + (Math.floor(id / cols) + 0.5) * span / rows,
+            height: height3
+          };
+        });
         if (!missed) return best;
       }
     }
@@ -2866,10 +2892,10 @@
       throw new RangeError("Invalid student S210 count");
     }
     const { width: width3, depth: depth2, height: height3, furnitureStyle } = room;
-    const key = JSON.stringify([width3, depth2, height3, furnitureStyle]);
-    if (lastKey !== key) {
+    const key2 = JSON.stringify([width3, depth2, height3, furnitureStyle]);
+    if (lastKey !== key2) {
       lastSearch = search(room);
-      lastKey = key;
+      lastKey = key2;
     }
     const { recommended, layouts } = lastSearch;
     const count = fixedCount ?? recommended;
@@ -2883,7 +2909,7 @@
   }
 
   // src/domain/audio-plan.js
-  var AUDIO_POLICY_VERSION = "2026-12-18";
+  var AUDIO_POLICY_VERSION = "2026-12-19";
   var BUILTIN_AMP_MODELS = ["NDP600", "NDP200", "NMP311", "SL100"];
   var emptyAudioConfig = () => ({ useBuiltInAmp: true, amplifier: {}, feedback: {} });
   function confirmedEquipment(item, requiredCapacity) {
@@ -2941,10 +2967,12 @@
     const review = acousticReview(room, mounts.filter((s) => s.mount !== "ceiling"));
     const model = audioConfig.speakerModel || "PS610";
     const ceiling = model === EBS630 ? ceilingCoverage(room, mounts) : null;
+    const amplifierLoads = Array.from({ length: amplifierQuantity }, (_, i) => Math.min(4, externalSpeakers - i * 4));
     return {
       review,
       model,
       ceiling,
+      amplifierLoads,
       wireless,
       d90: Boolean(audioConfig.d90 || wireless),
       miniMixer: qnexModel === "NDP200" && Boolean(audioConfig.d90 || wireless),
@@ -2958,7 +2986,7 @@
       reviewSuggested: !wireless && s210Count > 0 && minimum?.count >= 4,
       suggestedCount: !wireless && minimum ? Math.min(S210_MAX_COUNT, minimum.count + 2) : null,
       belowMinimum,
-      engineeringReview: belowMinimum || s210Count >= S210_MAX_COUNT || Boolean(reviewCoverage) || !wireless && !!minimum && (minimum.unmet || minimum.count >= S210_MAX_COUNT),
+      engineeringReview: belowMinimum || s210Count >= S210_MAX_COUNT || Boolean(reviewCoverage) || Boolean(ceiling && (!ceiling.total || speakerCount && ceiling.missed.length)) || !wireless && !!minimum && (minimum.unmet || minimum.count >= S210_MAX_COUNT),
       a3006Required: requiresA3006(s210Count),
       overCapacity: s210Count > S210_MAX_COUNT,
       amplifierRequired,
@@ -2979,14 +3007,21 @@
   function audioEquipmentSummary(plan, lang = "en") {
     const speakers = plan.builtInSpeakers + plan.externalSpeakers;
     const items = [
-      speakers && `${plan.model} \xD7${speakers}`,
+      speakers && `${audioText(plan.model, lang)} \xD7${speakers}`,
       plan.d90 && "D90 \xD71",
       plan.miniMixer && "4-Channel Mini Line Mixer \xD71",
       plan.actualCount && `S210 \xD7${plan.actualCount}`,
       plan.a3006Required && "A3006 \xD71",
-      plan.purchaseAmplifiers && `EKA-415 \xD7${plan.purchaseAmplifiers}`
+      plan.purchaseAmplifiers && `${amplifierLabel(lang)} \xD7${plan.purchaseAmplifiers}`
     ].filter(Boolean);
     return items.length ? (lang === "zh" ? "\u5FC5\u914D\u91C7\u8D2D\u3000" : "Required purchases \xB7 ") + items.join(" \xB7 ") : "";
+  }
+  function ceilingWarning(plan, lang = "en") {
+    if (!plan.ceiling) return "";
+    if (!plan.ceiling.total) return lang === "zh" ? "\u5F53\u524D\u5C3A\u5BF8\u6CA1\u6709\u53EF\u9A8C\u8BC1\u7684\u5EA7\u4F4D\u5E03\u5C40\uFF0C\u9700\u63D0\u4F9B\u5EA7\u4F4D\u56FE\u540E\u8BA1\u7B97\u3002" : "Provide a seating plan to size loudspeakers for these dimensions.";
+    const missing = plan.ceiling.missed.length;
+    if (!missing || !(plan.builtInSpeakers + plan.externalSpeakers)) return "";
+    return lang === "zh" ? `\u6709 ${missing} \u4E2A\u5EA7\u4F4D\u672A\u8986\u76D6\uFF0C\u8BF7\u590D\u6838\u97F3\u7BB1\u5E03\u70B9\u53CA\u5B89\u88C5\u9AD8\u5EA6\u3002` : `${missing} seats outside coverage. Review speaker positions and mounting heights.`;
   }
   function audioPlanNotes(plan, config = {}, lang = "en") {
     const zh = lang === "zh", notes = [];
@@ -3003,11 +3038,13 @@
       notes.push(zh ? "\u8986\u76D6\u6309\u5E73\u9762\u51E0\u4F55\u4F30\u7B97\uFF0C\u9700\u73B0\u573A\u590D\u6838\u5B89\u88C5\u9AD8\u5EA6\u3001\u6DF7\u54CD\u3001\u566A\u58F0\u4E0E\u6E05\u6670\u5EA6\u3002" : "Coverage is a floor projection. Verify mounting height, reverberation, noise and intelligibility on site.");
     }
     if (plan.miniMixer) notes.push(zh ? "\u9E45\u9888\u9EA6\u5E95\u5EA7\u4E0E D90 \u63A5\u6536\u673A \u2192 \u56DB\u901A\u9053\u7EBF\u8DEF\u6DF7\u97F3\u5668 \u2192 NMP311 MIC IN\u3002" : "Gooseneck base and D90 receiver \u2192 four-channel line mixer \u2192 NMP311 MIC IN.");
-    if (plan.ceiling && !plan.ceiling.total) notes.push(zh ? "\u5F53\u524D\u5C3A\u5BF8\u6CA1\u6709\u53EF\u9A8C\u8BC1\u7684\u5EA7\u4F4D\u5E03\u5C40\uFF0C\u9700\u63D0\u4F9B\u5EA7\u4F4D\u56FE\u540E\u8BA1\u7B97\u3002" : "Provide a seating plan to size loudspeakers for these dimensions.");
+    if (plan.ceiling) notes.push(ceilingSpec(lang));
+    const gap = ceilingWarning(plan, lang);
+    if (gap) notes.push(gap);
     if (plan.ceiling?.total) {
       const { total, missed, columns, rows } = plan.ceiling;
-      if (columns && rows) notes.push(zh ? `\u6A2A\u5411 ${columns} \u5217 \xD7 \u7EB5\u6DF1 ${rows} \u6392\uFF0C\u6309\u5404\u6392\u5EA7\u4F4D\u6807\u9AD8\u8BA1\u7B97\u3002` : `${columns} across \xD7 ${rows} rows, sized for the elevation of each seating row.`);
-      notes.push(zh ? `EBS-630 \u6807\u79F0 ${ebs630_default.nominalCoverageDegrees}\xB0\uFF0C\u5750\u59FF\u8033\u9AD8 1.2 m\u3002\u51E0\u4F55\u8986\u76D6 ${total - missed.length}/${total} \u5EA7\uFF1B\u73B0\u573A\u590D\u6838\u58F0\u538B\u548C\u6E05\u6670\u5EA6\u3002` : `EBS-630 nominal ${ebs630_default.nominalCoverageDegrees}\xB0 cone, seated ear height 1.2 m. Geometric coverage ${total - missed.length}/${total} seats; verify SPL and intelligibility on site.`);
+      if (columns && rows && columns * rows === plan.builtInSpeakers + plan.externalSpeakers) notes.push(zh ? `\u6A2A\u5411 ${columns} \u5217 \xD7 \u7EB5\u6DF1 ${rows} \u6392\uFF0C\u6309\u5404\u6392\u5EA7\u4F4D\u6807\u9AD8\u8BA1\u7B97\u3002` : `${columns} across \xD7 ${rows} rows, sized for the elevation of each seating row.`);
+      notes.push(zh ? `\u5438\u9876\u97F3\u7BB1\u6807\u79F0 ${ebs630_default.nominalCoverageDegrees}\xB0\uFF0C\u5750\u59FF\u8033\u9AD8 1.2 m\u3002\u51E0\u4F55\u8986\u76D6 ${total - missed.length}/${total} \u5EA7\uFF1B\u73B0\u573A\u590D\u6838\u58F0\u538B\u548C\u6E05\u6670\u5EA6\u3002` : `Ceiling speaker nominal ${ebs630_default.nominalCoverageDegrees}\xB0 cone, seated ear height 1.2 m. Geometric coverage ${total - missed.length}/${total} seats; verify SPL and intelligibility on site.`);
     }
     if (!plan.wireless && plan.actualCount > 0 && plan.minimum) {
       notes.push(zh ? `S210\uFF1A\u7B97\u6CD5\u6700\u4F4E ${plan.minimum.count} \u652F\uFF1B\u5F53\u524D\u91C7\u7528 ${plan.actualCount} \u652F\u3002` : `S210: calculated minimum ${plan.minimum.count}; selected ${plan.actualCount}.`);
@@ -3018,19 +3055,18 @@
     }
     if (plan.amplifierRequired) {
       if (plan.externalSpeakers > 4 && !plan.amplifierProvided) {
-        const n = plan.amplifierQuantity;
-        const loads = Array.from({ length: n }, (_, i) => Math.floor(plan.externalSpeakers / n) + (i < plan.externalSpeakers % n ? 1 : 0));
-        notes.push(zh ? "\u5404\u53F0 EKA-415 \u7684\u97F3\u7BB1\u6570\u91CF\u4E3A " + loads.join(" + ") + "\u3002" : "Speakers per EKA-415: " + loads.join(" + ") + ".");
+        const loads = plan.amplifierLoads;
+        notes.push(zh ? "\u5404\u53F0\u56DB\u901A\u9053\u529F\u653E\u7684\u97F3\u7BB1\u6570\u91CF\u4E3A " + loads.join(" + ") + "\u3002" : "Speakers per 4-channel amplifier: " + loads.join(" + ") + ".");
       }
-      notes.push(zh ? `\u5185\u7F6E\u529F\u653E\u5E26 ${plan.builtInSpeakers} \u53EA\uFF0C\u5916\u7F6E\u529F\u653E\u5E26 ${plan.externalSpeakers} \u53EA ${plan.model}\u3002EKA-415 \u6BCF\u901A\u9053\u4E00\u53EA\uFF0C\u5728\u7EBF\u8DEF\u7535\u5E73\u4FA7\u5206\u914D\u4FE1\u53F7\u3002\u8BF7\u6838\u5BF9\u9650\u5E45\u3001\u589E\u76CA\u4E0E AC220V/50Hz\u3002` : `Built-in amplifier: ${plan.builtInSpeakers}; external amplifier(s): ${plan.externalSpeakers} ${plan.model}. One speaker per EKA-415 channel, line-level distribution. Verify limiter, gain and AC220V/50Hz.`);
+      notes.push(zh ? `\u5185\u7F6E\u529F\u653E\u5E26 ${plan.builtInSpeakers} \u53EA\uFF0C\u5916\u7F6E\u529F\u653E\u5E26 ${plan.externalSpeakers} \u53EA${audioText(plan.model, lang)}\u3002\u6BCF\u901A\u9053\u4E00\u53EA\uFF0C\u5728\u7EBF\u8DEF\u7535\u5E73\u4FA7\u5206\u914D\u4FE1\u53F7\u3002\u8BF7\u6838\u5BF9\u9650\u5E45\u3001\u589E\u76CA\u4E0E AC220V/50Hz\u3002` : `Built-in amplifier: ${plan.builtInSpeakers}; external amplifier(s): ${plan.externalSpeakers} ${audioText(plan.model, lang)}. One speaker per channel, line-level distribution. Verify limiter, gain and AC220V/50Hz.`);
     }
     const amp = config.amplifier;
     if (plan.amplifierProvided && amp) notes.push(zh ? `\u5BA2\u6237\u63D0\u4F9B\u529F\u653E ${amp.model}\uFF0C\u5BB9\u91CF ${amp.capacity}\u3002${amp.notes}` : `Customer provided amplifier ${amp.model}, capacity ${amp.capacity}. ${amp.notes}`);
     if (plan.amplifierDeclarationInvalid) notes.push(zh ? "\u529F\u653E\u7684\u5DF2\u6709\u8BBE\u5907\u786E\u8BA4\u4E0D\u5B8C\u6574\u6216\u5BB9\u91CF\u4E0D\u8DB3\uFF0C\u4ECD\u8BA1\u5165\u91C7\u8D2D\u3002" : "Amplifier declaration is incomplete or capacity is insufficient. Purchase remains included.");
-    return notes.concat(reviewNotes(plan.review, config?.delayRouting, zh));
+    return notes.concat(reviewNotes(plan.review, config?.delayRouting, zh)).map((note) => audioText(note, lang));
   }
 
-  // ../shared-planning/catalog/devices/teaching-stands.js
+  // ../shared/planning/catalog/devices/teaching-stands.js
   var teachingStands = Object.freeze(teaching_stands_default);
   function resolveTeachingStand(model, standId, context = "standalone") {
     const name = String(model ?? "").toUpperCase().replace(/^QNEX\./, "");
@@ -3066,18 +3102,25 @@
     const { room, layout, cameraPlan, visibility } = snapshot;
     if (!room || ![room.width, room.depth, room.height].every(Number.isFinite) || room.width < 4 || room.width > 30 || room.depth < 5 || room.depth > 50 || room.height < 2.4 || room.height > 6) return "roomSize";
     if (snapshot.furnitureStyle !== void 0 && ![FurnitureCatalog.standard.id, FurnitureCatalog.smart.id].includes(snapshot.furnitureStyle)) return "snapshotInvalid";
-    if (!layout || !cameraPlan || !Object.hasOwn(cameraModels, cameraPlan.teacher) || !Object.hasOwn(cameraModels, cameraPlan.student) || !visibility || ["teacher", "student", "s210", "speaker", "display", "ifp"].some((key) => typeof visibility[key] !== "boolean") || typeof snapshot.projectTitle !== "string" || typeof snapshot.lang !== "string" || typeof snapshot.hubName !== "string" || typeof snapshot.displayName !== "string" || !["55", "65", "75"].includes(String(snapshot.displaySize))) return "snapshotInvalid";
-    if (!["studentCams", "s210s", "speakers", "displays"].every((key) => Array.isArray(layout[key])) || layout.studentCams.length < 1 || layout.studentCams.length > 3 || layout.s210s.length > S210_MAX_COUNT || layout.speakers.length > 100 || layout.displays.length > 100 || ![layout.teacherCam, layout.hub, layout.largeScreen, ...layout.studentCams, ...layout.s210s, ...layout.speakers, ...layout.displays].every((point) => pointIsValid(point, room)) || layout.s210s.some((mic2) => !["up", "down"].includes(mic2.facing)) || !Number.isFinite(layout.largeScreen.width) || layout.largeScreen.width <= 0 || !Number.isInteger(cameraPlan.studentQty) || cameraPlan.studentQty !== layout.studentCams.length || !cameraModels[cameraPlan.student].projectOnly && cameraPlan.studentQty !== 1) return "snapshotInvalid";
+    if (!layout || !cameraPlan || !Object.hasOwn(cameraModels, cameraPlan.teacher) || !Object.hasOwn(cameraModels, cameraPlan.student) || !visibility || ["teacher", "student", "s210", "speaker", "display", "ifp"].some((key2) => typeof visibility[key2] !== "boolean") || typeof snapshot.projectTitle !== "string" || typeof snapshot.lang !== "string" || typeof snapshot.hubName !== "string" || typeof snapshot.displayName !== "string" || !["55", "65", "75"].includes(String(snapshot.displaySize))) return "snapshotInvalid";
+    if (!["studentCams", "s210s", "speakers", "displays"].every((key2) => Array.isArray(layout[key2])) || layout.studentCams.length < 1 || layout.studentCams.length > 3 || layout.s210s.length > S210_MAX_COUNT || layout.speakers.length > 100 || layout.displays.length > 100 || ![layout.teacherCam, layout.hub, layout.largeScreen, ...layout.studentCams, ...layout.s210s, ...layout.speakers, ...layout.displays].every((point) => pointIsValid(point, room)) || layout.s210s.some((mic2) => !["up", "down"].includes(mic2.facing)) || !Number.isFinite(layout.largeScreen.width) || layout.largeScreen.width <= 0 || !Number.isInteger(cameraPlan.studentQty) || cameraPlan.studentQty !== layout.studentCams.length || !cameraModels[cameraPlan.student].projectOnly && cameraPlan.studentQty !== 1) return "snapshotInvalid";
     if (snapshot.qnexModel !== void 0 && !["NDP600", "SL100", "NMP311", "NDP200"].includes(snapshot.qnexModel)) return "snapshotInvalid";
+    if (snapshot.installation !== void 0) {
+      const setup = snapshot.installation;
+      const record = (v) => v && typeof v === "object" && !Array.isArray(v);
+      if (!record(setup) || setup.doorSide !== void 0 && !["left", "right"].includes(setup.doorSide)) return "snapshotInvalid";
+      if (setup.mountHeights !== void 0 && (!record(setup.mountHeights) || Object.values(setup.mountHeights).some((m) => !Number.isFinite(m) || m < 0 || m > 6))) return "snapshotInvalid";
+      for (const key2 of ["s210Aim", "cameraSettings"]) if (setup[key2] !== void 0 && (!record(setup[key2]) || Object.values(setup[key2]).some((v) => !record(v) || !Number.isFinite(v.pan) || !Number.isFinite(v.tilt)))) return "snapshotInvalid";
+    }
     if (snapshot.standId !== void 0 && (!Object.hasOwn(teachingStands, snapshot.standId) || !resolveTeachingStand(snapshot.qnexModel, snapshot.standId, "classroom"))) return "snapshotInvalid";
-    if (snapshot.podium !== void 0 && (!snapshot.podium || typeof snapshot.podium !== "object" || Array.isArray(snapshot.podium) || ["slide", "shelf", "d90"].some((key) => snapshot.podium[key] !== void 0 && typeof snapshot.podium[key] !== "boolean"))) return "snapshotInvalid";
+    if (snapshot.podium !== void 0 && (!snapshot.podium || typeof snapshot.podium !== "object" || Array.isArray(snapshot.podium) || ["slide", "shelf", "d90"].some((key2) => snapshot.podium[key2] !== void 0 && typeof snapshot.podium[key2] !== "boolean"))) return "snapshotInvalid";
     if (snapshot.s210Request !== void 0 && (!snapshot.s210Request || !["auto", "fixed"].includes(snapshot.s210Request.mode) || snapshot.s210Request.mode === "fixed" && (!Number.isInteger(snapshot.s210Request.count) || snapshot.s210Request.count < 0 || snapshot.s210Request.count > S210_MAX_COUNT))) return "snapshotInvalid";
     if (snapshot.audioConfig !== void 0) {
       const config = snapshot.audioConfig;
       if (!config || typeof config !== "object" || Array.isArray(config) || config.useBuiltInAmp !== void 0 && typeof config.useBuiltInAmp !== "boolean") return "snapshotInvalid";
       if (config.speakerModel !== void 0 && config.speakerModel !== "EBS-630" && !isPS610Model(config.speakerModel) || config.pickupMode !== void 0 && !["wireless", "distributed"].includes(config.pickupMode) || config.studentPickup !== void 0 && typeof config.studentPickup !== "boolean" || config.studentCount != null && (!Number.isInteger(config.studentCount) || config.studentCount < 1 || config.studentCount > S210_A3006_CAPACITY) || config.d90 !== void 0 && typeof config.d90 !== "boolean") return "snapshotInvalid";
-      for (const key of ["amplifier", "feedback"]) {
-        const item = config[key];
+      for (const key2 of ["amplifier", "feedback"]) {
+        const item = config[key2];
         if (item === void 0) continue;
         if (!item || typeof item !== "object" || Array.isArray(item) || item.confirmed !== void 0 && typeof item.confirmed !== "boolean" || item.model !== void 0 && (typeof item.model !== "string" || item.model.length > 120) || item.notes !== void 0 && (typeof item.notes !== "string" || item.notes.length > 1e3) || item.capacity !== void 0 && (!Number.isFinite(item.capacity) || item.capacity < 0 || item.capacity > 100)) return "snapshotInvalid";
       }
@@ -3085,14 +3128,14 @@
     if (snapshot.version === 2) {
       if (!DisplayFit.valid(snapshot.displayPlan)) return "snapshotInvalid";
       if (geometry) {
-        const fit = DisplayFit.fit(snapshot.displayPlan, lcsRoom(room.width, room.depth, room.height, layout.hub), { fixed: true });
+        const fit = DisplayFit.fit(snapshot.displayPlan, lcsRoom(room.width, room.depth, room.height, layout.hub, snapshot.installation?.doorSide), { fixed: true });
         if (fit.status === "blocked") return fit.reason === "height" ? "screenHeight" : "screenSpace";
       }
       return null;
     }
     if (geometry && visibility.ifp) {
       const seed = legacyDisplays(room.width, layout.largeScreen, true, [], snapshot.displaySize);
-      const fit = DisplayFit.fit(seed, lcsRoom(room.width, room.depth, room.height, layout.hub), { fixed: true });
+      const fit = DisplayFit.fit(seed, lcsRoom(room.width, room.depth, room.height, layout.hub, snapshot.installation?.doorSide), { fixed: true });
       if (fit.status === "blocked") return fit.reason === "height" ? "screenHeight" : "screenSpace";
     }
     return null;
@@ -3165,7 +3208,7 @@
     return QnexHandoff.share("lcs-plan", JSON.stringify(snapshot));
   }
 
-  // ../shared-planning/catalog/devices/common-ports.js
+  // ../shared/planning/catalog/devices/common-ports.js
   var net = (portKey) => ({ portKey, medium: "ethernet" });
   var hdmi = (portKey, direction) => ({ portKey, medium: "hdmi", direction });
   var numbered = (count, prefix, make) => Array.from({ length: count }, (_, i) => make(prefix + (i + 1)));
@@ -3187,6 +3230,7 @@
       mic("MIC 2", "in"),
       mic("LINE OUT", "out")
     ],
+    "qnex.ebs-630": [{ portKey: "SPK IN", medium: "speaker", direction: "in" }],
     "qnex.ps610": [{ portKey: "SPK IN", medium: "speaker", direction: "in" }],
     "qnex.s210": [mic("MIC OUT", "out")],
     "qnex.ndp600": [
@@ -3195,17 +3239,17 @@
       { portKey: "RS232", medium: "rs232" },
       mic("LINE IN", "in"),
       mic("AUDIO OUT", "out"),
-      ...numbered(3, "HDMI IN ", (key) => hdmi(key, "in")),
-      ...numbered(3, "HDMI OUT ", (key) => hdmi(key, "out")),
+      ...numbered(3, "HDMI IN ", (key2) => hdmi(key2, "in")),
+      ...numbered(3, "HDMI OUT ", (key2) => hdmi(key2, "out")),
       ...["L", "R"].map((side) => ({ portKey: "SPK " + side, medium: "speaker", direction: "out" }))
     ],
     "qnex.ndp200": numbered(4, "LAN ", net)
   };
 
-  // ../shared-planning/catalog/devices/audio/s210.js
+  // ../shared/planning/catalog/devices/audio/s210.js
   var s210 = { modelId: "qnex.s210", label: "S210", dimensions: null, portDefs: [] };
 
-  // ../shared-planning/catalog/devices/cv810-gen2.js
+  // ../shared/planning/catalog/devices/cv810-gen2.js
   var cv810Gen2 = {
     modelId: "iqmeet.cv810-gen2",
     label: "CV810 Gen 2",
@@ -3213,15 +3257,15 @@
     portDefs: []
   };
 
-  // ../shared-planning/catalog/devices/meeting/tabletop.js
+  // ../shared/planning/catalog/devices/meeting/tabletop.js
   var s330 = { modelId: "iqmeet.s330", label: "S330", dimensions: null, portDefs: [] };
   var wp50 = { modelId: "iqshare.wp50", label: "WP50", dimensions: null, portDefs: [] };
   var shareButton = { modelId: "iqshare.button", label: "IQShare Button", dimensions: null, portDefs: [] };
 
-  // ../shared-planning/catalog/devices/meeting/s350.js
+  // ../shared/planning/catalog/devices/meeting/s350.js
   var s350 = { modelId: "iqmeet.s350", label: "S350", dimensions: null, portDefs: [] };
 
-  // ../shared-planning/catalog/devices/ceiling-audio.json
+  // ../shared/planning/catalog/devices/ceiling-audio.json
   var ceiling_audio_default = {
     M100: {
       modelId: "aispeech.m100",
@@ -3240,7 +3284,7 @@
     }
   };
 
-  // ../shared-planning/catalog/devices/recording-cameras.js
+  // ../shared/planning/catalog/devices/recording-cameras.js
   var cv870 = { modelId: "qnex.cv870", label: "CV870 Pro", dimensions: { widthMm: 245, heightMm: 165, depthMm: 145 }, measurement: "specified" };
   var cv210 = { modelId: "qnex.cv210", label: "CV210", dimensions: { widthMm: 196, heightMm: 52, depthMm: 82 }, measurement: "estimated" };
   var pvc = { widthMm: 205, heightMm: 160, depthMm: 160 };
@@ -3255,7 +3299,7 @@
     return [widthMm, heightMm, depthMm].map((mm) => mm / 1e3);
   }
 
-  // ../shared-planning/catalog/devices/cpl50.json
+  // ../shared/planning/catalog/devices/cpl50.json
   var cpl50_default = {
     modelId: "qnex.cpl50",
     label: "CPL50",
@@ -3268,7 +3312,7 @@
     portDefs: []
   };
 
-  // ../shared-planning/catalog/devices/wp55.json
+  // ../shared/planning/catalog/devices/wp55.json
   var wp55_default = {
     modelId: "iqshare.wp55",
     label: "IQShare WP55",
@@ -3308,7 +3352,7 @@
     ]
   };
 
-  // ../shared-planning/catalog/devices/pd150-gen2.json
+  // ../shared/planning/catalog/devices/pd150-gen2.json
   var pd150_gen2_default = {
     modelId: "iqpodium.pd150-gen2",
     label: "PD150 GEN2",
@@ -3375,7 +3419,7 @@
     ]
   };
 
-  // ../shared-planning/catalog/devices/ndp300.json
+  // ../shared/planning/catalog/devices/ndp300.json
   var ndp300_default = {
     modelId: "qnex.ndp300",
     label: "NDP300",
@@ -3386,7 +3430,7 @@
     specificationStatus: "Dedicated mechanical and port data unverified. Hardware equivalence with PD150 GEN2 is unconfirmed."
   };
 
-  // ../shared-planning/catalog/devices/ndp600.json
+  // ../shared/planning/catalog/devices/ndp600.json
   var ndp600_default = {
     modelId: "qnex.ndp600",
     label: "NDP600",
@@ -3406,7 +3450,7 @@
     portDefs: []
   };
 
-  // ../shared-planning/device-catalog.js
+  // ../shared/planning/device-catalog.js
   var CATALOG_VERSION = "1";
   var labels = {
     "lcs.a3006": "A3006",
@@ -3459,7 +3503,7 @@
     return fromDevice !== toDevice && samePortMedium(fromPort.medium, toPort.medium) && !(fromDirection === toDirection && ["in", "out"].includes(fromDirection));
   }
 
-  // ../shared-planning/topology.js
+  // ../shared/planning/topology.js
   var samePort = (a, b) => a.instanceId === b.instanceId && a.portKey === b.portKey;
   function followCables(connections, ids, source, allowsHop = () => true) {
     let end = source;
@@ -3505,8 +3549,8 @@
       while (row.length) {
         const next = [];
         placeRow(row, 100);
-        row.forEach((key) => {
-          for (const other of neighbors.get(key)) {
+        row.forEach((key2) => {
+          for (const other of neighbors.get(key2)) {
             if (visited.has(other)) continue;
             visited.add(other);
             next.push(other);
@@ -3527,7 +3571,7 @@
     return positions;
   }
 
-  // ../shared-planning/project-schema.json
+  // ../shared/planning/project-schema.json
   var project_schema_default = {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     title: "Q-NEX AV Solution Designer project 1.0 / 1.1 / 1.2 / 1.3",
@@ -3766,7 +3810,7 @@
     }
   };
 
-  // ../shared-planning/project-data.js
+  // ../shared/planning/project-data.js
   var PROJECT_SCHEMA_VERSION = project_schema_default.properties.schemaVersion.enum.at(-1);
   function invalid(path, reason) {
     throw new TypeError(`${path}: ${reason}`);
@@ -3782,7 +3826,7 @@
     } else {
       const prototype = Object.getPrototypeOf(value);
       if (prototype !== Object.prototype && prototype !== null) invalid(path, "expected a plain JSON object");
-      for (const [key, item] of Object.entries(value)) assertJson(item, `${path}.${key}`, ancestors);
+      for (const [key2, item] of Object.entries(value)) assertJson(item, `${path}.${key2}`, ancestors);
     }
     ancestors.delete(value);
   }
@@ -3811,18 +3855,18 @@
       if (value.length < (rule.minItems ?? 0)) invalid(path, "at least one entry is required");
       value.forEach((item, i) => checkShape(item, rule.items, `${path}[${i}]`));
     }
-    for (const key of rule.required ?? []) {
-      if (!Object.hasOwn(value, key)) invalid(`${path}.${key}`, "required");
+    for (const key2 of rule.required ?? []) {
+      if (!Object.hasOwn(value, key2)) invalid(`${path}.${key2}`, "required");
     }
-    for (const [key, field] of Object.entries(rule.properties ?? {})) {
-      if (Object.hasOwn(value, key)) checkShape(value[key], field, `${path}.${key}`);
+    for (const [key2, field] of Object.entries(rule.properties ?? {})) {
+      if (Object.hasOwn(value, key2)) checkShape(value[key2], field, `${path}.${key2}`);
     }
   }
-  function indexBy(records, key, path) {
+  function indexBy(records, key2, path) {
     const index = /* @__PURE__ */ new Map();
     records.forEach((record, i) => {
-      if (index.has(record[key])) invalid(`${path}[${i}].${key}`, `duplicate ID ${record[key]}`);
-      index.set(record[key], record);
+      if (index.has(record[key2])) invalid(`${path}[${i}].${key2}`, `duplicate ID ${record[key2]}`);
+      index.set(record[key2], record);
     });
     return index;
   }
@@ -3948,13 +3992,13 @@
     return { x: preferredX, y: 0, z: stageEnd + footprint.depth / 2 + 0.03 };
   }
 
-  // ../shared-planning/catalog/devices/ndp600.js
+  // ../shared/planning/catalog/devices/ndp600.js
   function ndp600Size() {
     const { widthMm, heightMm, depthMm } = ndp600_default.dimensions;
     return [widthMm, heightMm, depthMm].map((mm) => mm / 1e3);
   }
 
-  // three-demo/src/fidelity-dimensions.js
+  // ../shared/interiors/fidelity-dimensions.js
   var FIDELITY_DIMENSIONS = {
     CV870: cameraSize("CV870"),
     CV210: cameraSize("CV210"),
@@ -4108,7 +4152,7 @@
       const model = isPS610Model(specified) ? ps610_default.label : specified;
       add(`${model.toLowerCase()}-${i + 1}`, "speaker", speaker, mount.x, mount.depth, mount.height ?? 2.5, mount.direction, {
         model,
-        name: `${model} ${i + 1}`,
+        name: `${audioText(model, "en")} ${i + 1}`,
         mount: mount.mount
       });
     });
@@ -4166,7 +4210,7 @@
     project.source.wiringPreset = standardWiringId;
     const enabled = devices.filter((d) => flags[d.role] !== false);
     const microphones = enabled.filter((d) => d.modelId === "qnex.s210");
-    const speakers = enabled.filter((d) => d.modelId === "qnex.ps610");
+    const speakers = enabled.filter((d) => d.modelId === "qnex.ps610" || d.modelId === "qnex.ebs-630");
     const screens = enabled.filter((d) => d.modelId === "lcs.ifp" || d.modelId === "lcs.display");
     function cable(a, portA, b, portB, medium) {
       const connectionId = "std-" + (physicalConnections.length + 1);
@@ -4219,7 +4263,7 @@
   function installationScene(snapshot) {
     const error = validatePlanSnapshot(snapshot);
     if (error) throw new Error(error);
-    const visibility = Object.fromEntries(Object.keys(snapshot.visibility).map((key) => [key, true]));
+    const visibility = Object.fromEntries(Object.keys(snapshot.visibility).map((key2) => [key2, true]));
     const complete = { ...snapshot, visibility };
     const scene = buildSnapshotScene(complete, { geometry: false });
     if (scene.error) throw new Error(scene.error);
@@ -4239,8 +4283,8 @@
       const index = ordinals.get(role) || 0;
       ordinals.set(role, index + 1);
       const point = snapshot.layout[collectionForRole[role]]?.[index];
-      const key = snapshot.version === 2 && device.panel ? device.panel.id : point?.id;
-      let instanceId = roomId + "/" + role + "/" + (key == null ? "legacy-" + device.id : "id-" + encodeURIComponent(key));
+      const key2 = snapshot.version === 2 && device.panel ? device.panel.id : point?.id;
+      let instanceId = roomId + "/" + role + "/" + (key2 == null ? "legacy-" + device.id : "id-" + encodeURIComponent(key2));
       while (used.has(instanceId)) instanceId += "~";
       used.add(instanceId);
       const record = {
@@ -4249,7 +4293,7 @@
         role,
         modelId: modelIdOf(device),
         legacyId: device.id,
-        positionM: { x: device.x, y: device.height, z: device.depth },
+        positionM: { x: device.x, y: snapshot.installation?.mountHeights?.[device.id] ?? device.height, z: device.depth },
         placementSource: "legacy-rule"
       };
       if (device.panel) {
@@ -4281,8 +4325,8 @@
   }
   function createLcsProject(snapshot, projectId) {
     const devices = importInstances(snapshot);
-    const addAudioUnit = (modelId, legacyId) => devices.push({
-      instanceId: roomId + "/" + modelId,
+    const addAudioUnit = (modelId, legacyId, ordinal = 1) => devices.push({
+      instanceId: roomId + "/" + modelId + (ordinal > 1 ? "/" + ordinal : ""),
       modelId,
       legacyId,
       roomId,
@@ -4306,6 +4350,18 @@
       source: { application: "LCS", snapshotVersion: snapshot.version, snapshot: JSON.parse(JSON.stringify(snapshot)) }
     };
     wireStandardClassroom(project);
+    if (snapshot.visibility.speaker && snapshot.audioConfig?.speakerModel === "EBS-630") {
+      const { purchaseAmplifiers } = evaluateAudioPlan({
+        ...snapshot.room,
+        qnexModel: snapshot.qnexModel,
+        audioConfig: snapshot.audioConfig,
+        speakerCount: snapshot.layout.speakers.length,
+        minimum: null,
+        s210Count: 0
+      });
+      const existing = devices.filter((d) => d.modelId === "takstar.eka415").length;
+      for (let i = existing + 1; i <= purchaseAmplifiers; i++) addAudioUnit("takstar.eka415", "EKA-415 " + i, i);
+    }
     return validateProject(project);
   }
   function restoreProjectScreen(screen, panel) {
@@ -4313,7 +4369,7 @@
     if (!panel) return current;
     const mm = (metres) => Number((metres * 1e3).toFixed(6));
     const cached = { widthMm: mm(panel.widthM), heightMm: mm(panel.heightM), depthMm: mm(panel.depthM) };
-    const matches = (spec) => Object.keys(cached).every((key) => cached[key] === spec[key]);
+    const matches = (spec) => Object.keys(cached).every((key2) => cached[key2] === spec[key2]);
     const inherited = panel.assetId ? panel.assetId === current.assetId && DisplayFit.matchesStamp(cached, panel.assetStamp) : matches(screen) || matches(current);
     if (current.assetId && panel.diagonalInches === screen.size && inherited) {
       return { ...current, offsetMm: mm(panel.offsetM) };
@@ -4343,8 +4399,8 @@
     const edits = /* @__PURE__ */ new Map();
     for (const device of project.devices) {
       if (device.role === "site-equipment" && ["site.switch", "takstar.eka415", "takstar.fe224n", "lcs.a3006", "lcs.d90"].includes(device.modelId)) continue;
-      const key = device.role + ":" + device.legacyId;
-      const old = originalById.get(device.instanceId) || originalByRole.get(key);
+      const key2 = device.role + ":" + device.legacyId;
+      const old = originalById.get(device.instanceId) || originalByRole.get(key2);
       if (!old || old.modelId !== device.modelId || old.role !== device.role || device.roomId !== project.rooms[0].roomId) {
         throw new Error("Unsupported LCS scene instance: " + device.instanceId);
       }
@@ -4402,9 +4458,9 @@
       lines.push(line("S210", v.s210s.length, zone + " pickup for recording only. Keep the recording mix out of local PA."));
     }
     if (v.audioPlan.a3006Required) lines.push(line("A3006", 1, "Recording input expansion for S210 microphones. Confirm GEN2 routing and USB conferencing compatibility."));
-    if (v.showSpeakers) lines.push(line(v.audioPlan.model, v.speakers.length, "Room sound reinforcement speaker. Amplification and load matching require confirmation."));
+    if (v.showSpeakers) lines.push({ ...line(v.audioPlan.model, v.speakers.length, "Room sound reinforcement speaker. Amplification and load matching require confirmation."), ...audioQuoteFields(v.audioPlan.model) });
     if (v.needsCameraPoEExpansion) lines.push(line("External PoE switch", 1, "Camera network expansion; select model, PoE budget, VLAN and control path."));
-    if (v.audioPlan.purchaseAmplifiers) lines.push(line("EKA-415", v.audioPlan.purchaseAmplifiers, `Required external amplifier. Q-NEX serves ${v.audioPlan.builtInSpeakers} speakers; external amplifier(s) serve ${v.audioPlan.externalSpeakers}. One speaker per channel; confirm limiter/gain commissioning and AC220V/50Hz supply.`));
+    if (v.audioPlan.purchaseAmplifiers) lines.push({ ...line("EKA-415", v.audioPlan.purchaseAmplifiers, `Required external amplifier. Q-NEX serves ${v.audioPlan.builtInSpeakers} speakers; external amplifier(s) serve ${v.audioPlan.externalSpeakers}. One speaker per channel; confirm limiter/gain commissioning and AC220V/50Hz supply.`), ...audioQuoteFields("EKA-415") });
     if (v.displayPlan) {
       const included = v.displayPlan.screens.filter((screen) => screen.zone === "front" ? v.showLargeScreen : v.showDisplays);
       for (const { screen, count } of DisplayFit.groups(included)) {
@@ -4417,7 +4473,7 @@
     return {
       sceneKind: "lcs",
       qnexModel: v.qnexModel,
-      sceneHash: () => sharePlanSnapshot(createPlanSnapshot({ ...v, lang: "en" })),
+      sceneHash: () => sharePlanSnapshot({ ...createPlanSnapshot({ ...v, lang: "en" }), installation: v.installation }),
       title: "LCS GEN2 Hybrid Learning",
       projectTitle: v.projectTitle.trim(),
       width: v.roomWidth,
@@ -4488,11 +4544,13 @@
     } else if (isDragging === "hub") setHub({ x: nx, y: ny });
     else if (isDragging === "largeScreen") setLargeScreen((screen) => ({ ...screen, x: nx, y: ny }));
     else if (isDragging.startsWith("spk-")) {
-      const idx = parseInt(isDragging.split("-")[1]);
+      const idx = speakers.findIndex((p) => String(p.id) === isDragging.slice(4));
+      if (idx < 0) return;
       const newSpks = [...speakers];
-      newSpks[idx] = speakerPoint(
+      const moved = { ...newSpks[idx], x: nx, y: ny };
+      newSpks[idx] = moved.mount === "ceiling" ? moved : speakerPoint(
         { width: roomWidth, depth: roomLength },
-        { ...newSpks[idx], x: nx, y: ny },
+        moved,
         idx,
         speakers.length
       );
@@ -4756,7 +4814,7 @@
   };
   function pickupLabels(lang) {
     const entries = copy[lang] || copy.en;
-    return Object.fromEntries(keys.map((key, i) => [key, entries[i]]));
+    return Object.fromEntries(keys.map((key2, i) => [key2, entries[i]]));
   }
 
   // src/components/AudioPlanning.jsx
@@ -4800,11 +4858,12 @@
     ), p.belowMinimum ? /* @__PURE__ */ React.createElement("strong", { role: "alert", className: "lcs-warning" }, zh ? "\u26A0 \u4F4E\u4E8E\u63A8\u8350\u4E0B\u9650\uFF0C\u8BF7\u590D\u6838\u62FE\u97F3\u8986\u76D6" : "\u26A0 Below minimum. Review pickup coverage.") : p.engineeringReview && /* @__PURE__ */ React.createElement("strong", null, zh ? "\u5BB9\u91CF\u6216\u8986\u76D6\u9700\u5DE5\u7A0B\u590D\u6838" : "Capacity / coverage needs engineering review"));
   }
   function AudioEquipmentControls({ children }) {
-    const { audioConfig, setAudioConfig, audioPlan, qnexModel, lang, th, studentPickup, changeStudentPickup, showS210, setShowS210 } = useApp();
+    const { audioConfig, setAudioConfig, setSpeakerModel, audioPlan, qnexModel, lang, th, studentPickup, changeStudentPickup, showS210, setShowS210 } = useApp();
     const zh = lang === "zh", labels2 = pickupLabels(lang);
-    const update = (key, field, value) => setAudioConfig((current) => ({ ...current, [key]: { ...current[key], [field]: value } }));
+    const update = (key2, field, value) => setAudioConfig((current) => ({ ...current, [key2]: { ...current[key2], [field]: value } }));
+    const gap = ceilingWarning(audioPlan, lang);
     const inputClass = `${th.inputBg} ${th.inputText} border rounded p-1 w-full`;
-    return /* @__PURE__ */ React.createElement("fieldset", { id: "audio-equipment", className: "lcs-audio-equipment" }, /* @__PURE__ */ React.createElement("legend", null, zh ? "\u5F55\u64AD\u62FE\u97F3\u4E0E\u73B0\u573A\u6269\u58F0" : "Recording and room audio"), /* @__PURE__ */ React.createElement("label", null, zh ? "\u97F3\u7BB1\u90E8\u7F72" : "Loudspeaker deployment", /* @__PURE__ */ React.createElement("select", { id: "speaker-model", className: inputClass, value: audioConfig.speakerModel, onChange: (e) => setAudioConfig((c) => ({ ...c, speakerModel: e.target.value })) }, /* @__PURE__ */ React.createElement("option", { value: "PS610" }, zh ? "PS610 \u58C1\u6302\u6269\u58F0" : "PS610 wall speakers"), /* @__PURE__ */ React.createElement("option", { value: "EBS-630" }, zh ? "\u5F97\u80DC EBS-630 \u5438\u9876\u6269\u58F0" : "Takstar EBS-630 ceiling speakers"))), /* @__PURE__ */ React.createElement("label", null, zh ? "\u8BDD\u7B52\u7528\u9014" : "Microphone routing", /* @__PURE__ */ React.createElement("select", { id: "pickup-mode", disabled: audioConfig.speakerModel === "EBS-630", className: inputClass, value: audioConfig.pickupMode, onChange: (e) => setAudioConfig((c) => ({ ...c, pickupMode: e.target.value, studentPickup: false, studentCount: null })) }, /* @__PURE__ */ React.createElement("option", { value: "distributed" }, labels2.distributed), /* @__PURE__ */ React.createElement("option", { value: "wireless", disabled: qnexModel === "SL100" && audioConfig.speakerModel !== "EBS-630" }, labels2.wireless))), children, audioPlan.wireless && /* @__PURE__ */ React.createElement("div", { className: "student-options" }, /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("fieldset", { id: "audio-equipment", className: "lcs-audio-equipment" }, /* @__PURE__ */ React.createElement("legend", null, zh ? "\u5F55\u64AD\u62FE\u97F3\u4E0E\u73B0\u573A\u6269\u58F0" : "Recording and room audio"), /* @__PURE__ */ React.createElement("label", null, zh ? "\u97F3\u7BB1\u90E8\u7F72" : "Loudspeaker deployment", /* @__PURE__ */ React.createElement("select", { id: "speaker-model", className: inputClass, value: audioConfig.speakerModel, onChange: (e) => setSpeakerModel(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "PS610" }, zh ? "PS610 \u58C1\u6302\u6269\u58F0" : "PS610 wall speakers"), /* @__PURE__ */ React.createElement("option", { value: "EBS-630" }, zh ? "\u5438\u9876\u6269\u58F0\u65B9\u6848" : "Ceiling speaker system"))), audioPlan.ceiling && /* @__PURE__ */ React.createElement("div", { "data-ceiling-spec": true }, ceilingSpec(lang)), gap && /* @__PURE__ */ React.createElement("p", { className: "lcs-warning", role: "alert" }, gap), /* @__PURE__ */ React.createElement("label", null, zh ? "\u8BDD\u7B52\u7528\u9014" : "Microphone routing", /* @__PURE__ */ React.createElement("select", { id: "pickup-mode", disabled: audioConfig.speakerModel === "EBS-630", className: inputClass, value: audioConfig.pickupMode, onChange: (e) => setAudioConfig((c) => ({ ...c, pickupMode: e.target.value, studentPickup: false, studentCount: null })) }, /* @__PURE__ */ React.createElement("option", { value: "distributed" }, labels2.distributed), /* @__PURE__ */ React.createElement("option", { value: "wireless", disabled: qnexModel === "SL100" && audioConfig.speakerModel !== "EBS-630" }, labels2.wireless))), children, audioPlan.wireless && /* @__PURE__ */ React.createElement("div", { className: "student-options" }, /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement(
       "input",
       {
         type: "checkbox",
@@ -4839,46 +4898,46 @@
         onChange: (e) => setAudioConfig((current) => ({ ...current, delayRouting: e.target.value }))
       },
       Object.entries(routingOptions).map(([k, v]) => /* @__PURE__ */ React.createElement("option", { key: k, value: k }, v[zh ? 0 : 1]))
-    )), /* @__PURE__ */ React.createElement("details", { className: "lcs-group" }, /* @__PURE__ */ React.createElement("summary", null, zh ? "\u97F3\u9891\u8DEF\u7531\u4E0E\u5DE5\u7A0B\u590D\u6838" : "Audio routing and engineering review"), /* @__PURE__ */ React.createElement("ul", null, audioPlanNotes(audioPlan, audioConfig, lang).map((note, i) => /* @__PURE__ */ React.createElement("li", { key: i }, note)))), /* @__PURE__ */ React.createElement("details", { className: "lcs-group", id: "customer-audio" }, /* @__PURE__ */ React.createElement("summary", null, zh ? "\u5BA2\u6237\u5DF2\u6709\u6269\u58F0\u8BBE\u5907" : "Existing PA equipment"), ["amplifier", "feedback"].map((key) => {
-      const item = audioConfig[key] || {};
-      const label = key === "amplifier" ? zh ? "\u529F\u653E" : "Amplifier" : zh ? "\u53CD\u9988\u6291\u5236\u5668" : "Feedback suppressor";
-      return /* @__PURE__ */ React.createElement("div", { key, className: "lcs-customer-equipment" }, /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement(
+    )), /* @__PURE__ */ React.createElement("details", { className: "lcs-group" }, /* @__PURE__ */ React.createElement("summary", null, zh ? "\u97F3\u9891\u8DEF\u7531\u4E0E\u5DE5\u7A0B\u590D\u6838" : "Audio routing and engineering review"), /* @__PURE__ */ React.createElement("ul", null, audioPlanNotes(audioPlan, audioConfig, lang).map((note, i) => /* @__PURE__ */ React.createElement("li", { key: i }, note)))), /* @__PURE__ */ React.createElement("details", { className: "lcs-group", id: "customer-audio" }, /* @__PURE__ */ React.createElement("summary", null, zh ? "\u5BA2\u6237\u5DF2\u6709\u6269\u58F0\u8BBE\u5907" : "Existing PA equipment"), ["amplifier", "feedback"].map((key2) => {
+      const item = audioConfig[key2] || {};
+      const label = key2 === "amplifier" ? zh ? "\u529F\u653E" : "Amplifier" : zh ? "\u53CD\u9988\u6291\u5236\u5668" : "Feedback suppressor";
+      return /* @__PURE__ */ React.createElement("div", { key: key2, className: "lcs-customer-equipment" }, /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement(
         "input",
         {
-          id: `existing-${key}`,
+          id: `existing-${key2}`,
           type: "checkbox",
           checked: item.confirmed === true,
-          onChange: (e) => update(key, "confirmed", e.target.checked)
+          onChange: (e) => update(key2, "confirmed", e.target.checked)
         }
       ), " ", zh ? `\u5BA2\u6237\u660E\u786E\u786E\u8BA4\u5DF2\u6709\u53EF\u590D\u7528${label}` : `Customer explicitly confirmed a reusable ${label.toLowerCase()}`), item.confirmed && /* @__PURE__ */ React.createElement("div", { className: "lcs-equipment-fields" }, /* @__PURE__ */ React.createElement("label", null, zh ? "\u578B\u53F7" : "Model", /* @__PURE__ */ React.createElement(
         "input",
         {
-          id: `${key}-model`,
+          id: `${key2}-model`,
           className: inputClass,
           maxLength: 120,
           value: item.model || "",
-          onChange: (e) => update(key, "model", e.target.value)
+          onChange: (e) => update(key2, "model", e.target.value)
         }
-      )), /* @__PURE__ */ React.createElement("label", null, key === "amplifier" ? zh ? "\u53EF\u5E26\u97F3\u7BB1\u6570\u91CF" : "Supported speaker quantity" : zh ? "\u53EF\u7528\u9EA6\u514B\u98CE\u901A\u9053" : "Usable microphone channels", /* @__PURE__ */ React.createElement(
+      )), /* @__PURE__ */ React.createElement("label", null, key2 === "amplifier" ? zh ? "\u53EF\u5E26\u97F3\u7BB1\u6570\u91CF" : "Supported speaker quantity" : zh ? "\u53EF\u7528\u9EA6\u514B\u98CE\u901A\u9053" : "Usable microphone channels", /* @__PURE__ */ React.createElement(
         "input",
         {
-          id: `${key}-capacity`,
+          id: `${key2}-capacity`,
           className: inputClass,
           type: "number",
           min: "1",
           max: "100",
           step: "1",
           value: item.capacity || "",
-          onChange: (e) => update(key, "capacity", Number(e.target.value))
+          onChange: (e) => update(key2, "capacity", Number(e.target.value))
         }
       )), /* @__PURE__ */ React.createElement("label", { className: "lcs-equipment-note" }, zh ? "\u786E\u8BA4\u4EBA/\u4F9D\u636E\u4E0E\u63A5\u7EBF\u517C\u5BB9\u6027\u8BF4\u660E" : "Confirmation source and routing / compatibility notes", /* @__PURE__ */ React.createElement(
         "textarea",
         {
-          id: `${key}-notes`,
+          id: `${key2}-notes`,
           className: inputClass,
           maxLength: 1e3,
           value: item.notes || "",
-          onChange: (e) => update(key, "notes", e.target.value)
+          onChange: (e) => update(key2, "notes", e.target.value)
         }
       ))));
     }), /* @__PURE__ */ React.createElement("p", null, zh ? "\u529F\u653E\u7684\u578B\u53F7\u3001\u5BB9\u91CF\u548C\u517C\u5BB9\u6027\u786E\u8BA4\u540E\u624D\u80FD\u4ECE\u91C7\u8D2D\u6E05\u5355\u4E2D\u6263\u9664\u3002\u53CD\u9988\u6291\u5236\u5668\u4EC5\u4F5C\u73B0\u573A\u8BBE\u5907\u8BB0\u5F55\uFF0CS210 \u59CB\u7EC8\u53EA\u9001\u5F55\u64AD\u3002" : "Confirm the amplifier model, capacity and compatibility to exclude it from purchases. Feedback suppressors are recorded for site inventory only. S210 always feeds recording only.")));
@@ -4976,14 +5035,14 @@
   function BomPanel() {
     const { quote, t, audioPlan, audioConfig, lang } = useApp();
     return /* @__PURE__ */ React.createElement("div", { className: "lcs-details-card" }, /* @__PURE__ */ React.createElement("h3", null, t.deviceStats), quote.lines.filter((line) => line.quantity > 0).map(
-      (line, index) => /* @__PURE__ */ React.createElement("div", { key: index, className: "flex justify-between gap-2 text-xs py-1" }, /* @__PURE__ */ React.createElement("span", null, line.model), /* @__PURE__ */ React.createElement("strong", null, line.quantity))
+      (line, index) => /* @__PURE__ */ React.createElement("div", { key: index, className: "flex justify-between gap-2 text-xs py-1" }, /* @__PURE__ */ React.createElement("span", null, audioText(line.model, lang)), /* @__PURE__ */ React.createElement("strong", null, line.quantity))
     ), /* @__PURE__ */ React.createElement("ul", { className: "lcs-audio-notes" }, audioPlanNotes(audioPlan, audioConfig, lang).map((note, index) => /* @__PURE__ */ React.createElement("li", { key: index }, note))), /* @__PURE__ */ React.createElement("p", { className: "mt-3" }, lang === "zh" ? "GEN2 \u63D0\u4F9B 2 \u8DEF HDMI \u8F93\u5165\u548C 2 \u8DEF\u8F93\u51FA\u30014 \u8DEF\u7F51\u7EDC\u89C6\u9891\u30013 \u4E2A PoE \u53E3\u53CA 2 \u8DEF\u5E7B\u8C61\u4F9B\u7535\u9EA6\u514B\u98CE\u8F93\u5165\u3002\u97F3\u9891\u5904\u7406\u4E0E\u4E92\u52A8\u6A21\u5757\u9009\u914D\u3002\u8986\u76D6\u4E3A\u4F30\u7B97\uFF0C\u517C\u5BB9\u6027\u4E0E\u4F9B\u8D27\u987B\u6838\u5B9E\u3002" : "GEN2 supports two HDMI inputs and two outputs, four network video channels, three PoE ports and two phantom-powered microphone inputs. Audio processing and interaction modules are optional. Coverage is estimated. Verify compatibility and availability."));
   }
 
   // src/components/DeviceSpecs.jsx
   function DeviceSpecs() {
-    const { getCameraSpecText, studentCameraModel, t, teacherCameraModel } = useApp();
-    return /* @__PURE__ */ React.createElement("div", { className: "lcs-details-card" }, /* @__PURE__ */ React.createElement("h3", null, t.paramTitle), /* @__PURE__ */ React.createElement("b", null, t.paramS210), /* @__PURE__ */ React.createElement("p", null, t.paramS210Best), /* @__PURE__ */ React.createElement("p", null, t.paramS210Limit), /* @__PURE__ */ React.createElement("b", { className: "block mt-3" }, t.paramTcam, " \xB7 ", teacherCameraModel.label), /* @__PURE__ */ React.createElement("p", null, getCameraSpecText(teacherCameraModel, t.paramTcamSpec, "teacher")), /* @__PURE__ */ React.createElement("b", { className: "block mt-3" }, t.paramScam, " \xB7 ", studentCameraModel.label), /* @__PURE__ */ React.createElement("p", null, getCameraSpecText(studentCameraModel, t.paramScamSpec, "student")));
+    const { getCameraSpecText, studentCameraModel, t, teacherCameraModel, lang, audioPlan } = useApp();
+    return /* @__PURE__ */ React.createElement("div", { className: "lcs-details-card" }, /* @__PURE__ */ React.createElement("h3", null, t.paramTitle), audioPlan.ceiling && /* @__PURE__ */ React.createElement("div", { className: "mb-3" }, /* @__PURE__ */ React.createElement("b", null, ceilingLabel(lang)), /* @__PURE__ */ React.createElement("p", null, ceilingSpec(lang))), /* @__PURE__ */ React.createElement("b", null, t.paramS210), /* @__PURE__ */ React.createElement("p", null, t.paramS210Best), /* @__PURE__ */ React.createElement("p", null, t.paramS210Limit), /* @__PURE__ */ React.createElement("b", { className: "block mt-3" }, t.paramTcam, " \xB7 ", teacherCameraModel.label), /* @__PURE__ */ React.createElement("p", null, getCameraSpecText(teacherCameraModel, t.paramTcamSpec, "teacher")), /* @__PURE__ */ React.createElement("b", { className: "block mt-3" }, t.paramScam, " \xB7 ", studentCameraModel.label), /* @__PURE__ */ React.createElement("p", null, getCameraSpecText(studentCameraModel, t.paramScamSpec, "student")));
   }
 
   // src/components/PlanningPanels.jsx
@@ -5024,7 +5083,7 @@
       (item) => /* @__PURE__ */ React.createElement("option", { key: item.id, value: item.id }, zh ? item.labelZh || item.label : item.label)
     ))), !RoomScheduler.isTiered(roomWidth, roomLength) && /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, FurnitureCatalog.pickerLabels[lang] || FurnitureCatalog.pickerLabels.en, /* @__PURE__ */ React.createElement("select", { id: "furniture-style", value: furnitureStyle, onChange: (e) => setFurnitureStyle(e.target.value) }, [FurnitureCatalog.standard, FurnitureCatalog.smart].map(
       (style) => /* @__PURE__ */ React.createElement("option", { key: style.id, value: style.id }, style.label[lang] || style.label.en)
-    ))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.hubRename, /* @__PURE__ */ React.createElement("input", { type: "text", value: hubName, onChange: (e) => setHubName(e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.cameraPackage, /* @__PURE__ */ React.createElement("select", { value: cameraPackage, onChange: (e) => handleCameraPackageChange(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "CV870" }, t.cv870Package), /* @__PURE__ */ React.createElement("option", { value: "CV210" }, t.cv210Package))), cameraPackage === "CV210" && /* @__PURE__ */ React.createElement("p", { className: "lcs-warning" }, t.cv210PackageNote), longRoomEnabled && /* @__PURE__ */ React.createElement("button", { id: "long-camera-plan", type: "button", onClick: () => setIsLongDistancePanelOpen(true) }, "\u{1F4F7} ", t.longDistancePlan)), /* @__PURE__ */ React.createElement("details", { className: "lcs-group" }, /* @__PURE__ */ React.createElement("summary", { id: "lcs-tab-displays" }, t.optionTabs[3]), preset !== "hall26x15" && /* @__PURE__ */ React.createElement(DisplayLayout, null), /* @__PURE__ */ React.createElement("div", { className: "lcs-options-grid" }, !displayPlan && /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.dispSize, /* @__PURE__ */ React.createElement("select", { value: displaySize, onChange: (e) => setDisplaySize(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "55" }, '55" (', t.maximumShort, " 4.1m)"), /* @__PURE__ */ React.createElement("option", { value: "65" }, '65" (', t.maximumShort, " 5.0m)"), /* @__PURE__ */ React.createElement("option", { value: "75" }, '75" (', t.maximumShort, " 5.6m)"))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.dispRename, /* @__PURE__ */ React.createElement("input", { type: "text", value: displayName, onChange: (e) => setDisplayName(e.target.value) })))), audioPlan.wireless && showS210 && /* @__PURE__ */ React.createElement("section", { className: "lcs-card" }, /* @__PURE__ */ React.createElement("h3", null, "S210 \xD7 ", s210s.length, " \xB7 ", zh ? "\u4EC5\u5F55\u64AD" : "Recording only"), /* @__PURE__ */ React.createElement("p", null, zh ? "\u8BB2\u53F0\u56FA\u5B9A 2 \u6839\uFF0C\u5B66\u751F\u533A " + (s210s.length - 2) + " \u6839\u3002" : "2 fixed on stage \xB7 " + (s210s.length - 2) + " in the student area."), s210s.length > 2 && /* @__PURE__ */ React.createElement("p", null, zh ? "\u53EF\u5728\u56FE\u4E0A\u62D6\u52A8\u5B66\u751F\u533A\u9EA6\u514B\u98CE\u3001\u6539\u53D8\u671D\u5411\u6216\u5220\u9664\u3002" : "Drag, turn or remove student microphones on the plan.")), /* @__PURE__ */ React.createElement("details", { className: "lcs-group" }, /* @__PURE__ */ React.createElement("summary", { className: "lcs-canvas-trigger", "aria-controls": "lcs-details" }, t.deviceStats, " \xB7 ", t.paramTitle), /* @__PURE__ */ React.createElement("div", { id: "lcs-details" }, /* @__PURE__ */ React.createElement(DeviceSpecs, null), /* @__PURE__ */ React.createElement(BomPanel, null))));
+    ))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.hubRename, /* @__PURE__ */ React.createElement("input", { type: "text", value: hubName, onChange: (e) => setHubName(e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.cameraPackage, /* @__PURE__ */ React.createElement("select", { value: cameraPackage, onChange: (e) => handleCameraPackageChange(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "CV870" }, t.cv870Package), /* @__PURE__ */ React.createElement("option", { value: "CV210" }, t.cv210Package))), cameraPackage === "CV210" && /* @__PURE__ */ React.createElement("p", { className: "lcs-warning" }, t.cv210PackageNote), longRoomEnabled && /* @__PURE__ */ React.createElement("button", { id: "long-camera-plan", type: "button", onClick: () => setIsLongDistancePanelOpen(true) }, "\u{1F4F7} ", t.longDistancePlan)), /* @__PURE__ */ React.createElement("details", { className: "lcs-group" }, /* @__PURE__ */ React.createElement("summary", { id: "lcs-tab-displays" }, t.optionTabs[3]), preset !== "hall26x15" && /* @__PURE__ */ React.createElement(DisplayLayout, null), /* @__PURE__ */ React.createElement("div", { className: "lcs-options-grid" }, !displayPlan && /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.dispSize, /* @__PURE__ */ React.createElement("select", { value: displaySize, onChange: (e) => setDisplaySize(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "55" }, '55" (', t.maximumShort, " 4.1m)"), /* @__PURE__ */ React.createElement("option", { value: "65" }, '65" (', t.maximumShort, " 5.0m)"), /* @__PURE__ */ React.createElement("option", { value: "75" }, '75" (', t.maximumShort, " 5.6m)"))), /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.dispRename, /* @__PURE__ */ React.createElement("input", { type: "text", value: displayName, onChange: (e) => setDisplayName(e.target.value) })))), audioPlan.wireless && showS210 && /* @__PURE__ */ React.createElement("section", { className: "lcs-card" }, /* @__PURE__ */ React.createElement("h3", null, "S210 \xD7 ", s210s.length, " \xB7 ", zh ? "\u4EC5\u5F55\u64AD" : "Recording only"), /* @__PURE__ */ React.createElement("p", null, zh ? "\u8BB2\u53F0\u56FA\u5B9A 2 \u6839\uFF0C\u5B66\u751F\u533A " + (s210s.length - 2) + " \u6839\u3002" : "2 fixed on stage \xB7 " + (s210s.length - 2) + " in the student area."), s210s.length > 2 && /* @__PURE__ */ React.createElement("p", null, zh ? "\u53EF\u5728\u56FE\u4E0A\u62D6\u52A8\u5B66\u751F\u533A\u9EA6\u514B\u98CE\u3001\u6539\u53D8\u671D\u5411\u6216\u5220\u9664\u3002" : "Drag, turn or remove student microphones on the plan.")), /* @__PURE__ */ React.createElement(DisplayPanel, { inventory: true }), /* @__PURE__ */ React.createElement("details", { className: "lcs-group" }, /* @__PURE__ */ React.createElement("summary", { className: "lcs-canvas-trigger", "aria-controls": "lcs-details" }, t.deviceStats, " \xB7 ", t.paramTitle), /* @__PURE__ */ React.createElement("div", { id: "lcs-details" }, /* @__PURE__ */ React.createElement(DeviceSpecs, null), /* @__PURE__ */ React.createElement(BomPanel, null))));
   }
   function CameraReport({ name, distance: distance2, width: width3, over, below, stage, limit }) {
     const { t, formatDistanceLimitWarning } = useApp();
@@ -5072,7 +5131,7 @@
       studentPickup
     } = useApp();
     const zh = lang === "zh";
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h2", null, t.coverageStatus), showS210 && /* @__PURE__ */ React.createElement("section", { className: "lcs-card" }, /* @__PURE__ */ React.createElement("h3", null, t.s210Mic, " \xD7 ", s210s.length), audioPlan.wireless ? studentPickup ? /* @__PURE__ */ React.createElement(StudentCoverage, { coverage: audioPlan.studentCoverage, zh }) : /* @__PURE__ */ React.createElement("p", null, zh ? "\u8BB2\u53F0\u56FA\u5B9A 2 \u6839\u3002\u53EF\u5728\u201C\u8BBE\u7F6E\u201D\u4E2D\u5F00\u542F\u5B66\u751F\u533A\u5F55\u64AD\u62FE\u97F3\u3002" : "2 fixed on stage. Enable student recording in Setup to check seat coverage.") : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "lcs-metrics" }, /* @__PURE__ */ React.createElement("span", null, t.bestRange, /* @__PURE__ */ React.createElement("b", null, coverage.best.toFixed(0), "%")), /* @__PURE__ */ React.createElement("span", null, t.limitRange, /* @__PURE__ */ React.createElement("b", null, coverage.limit.toFixed(0), "%"))), /* @__PURE__ */ React.createElement("div", { className: "lcs-range-bar" }, /* @__PURE__ */ React.createElement("div", { style: { width: coverage.best + "%" } }), /* @__PURE__ */ React.createElement("div", { style: { width: coverage.limit - coverage.best + "%" } })), s210OverCapacity && /* @__PURE__ */ React.createElement("p", { className: "lcs-error" }, t.s210OverCapacity), !s210OverCapacity && s210CoverageUnmet && /* @__PURE__ */ React.createElement("p", { className: "lcs-warning" }, t.s210CoverageUnmet)), !audioPlan.wireless && /* @__PURE__ */ React.createElement("button", { type: "button", onClick: handleAddS210, disabled: s210s.length >= S210_MAX_COUNT }, "+ ", t.addS210)), showTeacherCam && /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h2", null, t.coverageStatus), showS210 && /* @__PURE__ */ React.createElement("section", { className: "lcs-card" }, /* @__PURE__ */ React.createElement("h3", null, t.s210Mic, " \xD7 ", s210s.length), audioPlan.wireless ? studentPickup ? /* @__PURE__ */ React.createElement(StudentCoverage, { coverage: audioPlan.studentCoverage, zh }) : /* @__PURE__ */ React.createElement("p", null, zh ? "\u8BB2\u53F0\u56FA\u5B9A 2 \u6839\u3002\u53EF\u5728\u201C\u8BBE\u7F6E\u201D\u4E2D\u5F00\u542F\u5B66\u751F\u533A\u5F55\u64AD\u62FE\u97F3\u3002" : "2 fixed on stage. Enable student recording in Setup to check seat coverage.") : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "lcs-metrics" }, /* @__PURE__ */ React.createElement("span", null, t.bestRange, /* @__PURE__ */ React.createElement("b", null, coverage.best.toFixed(0), "%")), /* @__PURE__ */ React.createElement("span", null, t.limitRange, /* @__PURE__ */ React.createElement("b", null, coverage.limit.toFixed(0), "%"))), /* @__PURE__ */ React.createElement("div", { className: "lcs-range-bar" }, /* @__PURE__ */ React.createElement("div", { style: { width: coverage.best + "%" } }), /* @__PURE__ */ React.createElement("div", { style: { width: coverage.limit - coverage.best + "%" } })), s210OverCapacity && /* @__PURE__ */ React.createElement("p", { className: "lcs-error" }, t.s210OverCapacity), !s210OverCapacity && s210CoverageUnmet && /* @__PURE__ */ React.createElement("p", { className: "lcs-warning" }, t.s210CoverageUnmet)), !audioPlan.wireless && /* @__PURE__ */ React.createElement("button", { id: "add-s210", type: "button", onClick: handleAddS210, disabled: s210s.length >= S210_MAX_COUNT }, "+ ", t.addS210)), showTeacherCam && /* @__PURE__ */ React.createElement(
       CameraReport,
       {
         name: t.teacherCam + " \xB7 " + teacherCameraModel.label,
@@ -5095,7 +5154,8 @@
       }
     ), !showTeacherCam && !showStudentCam && !showS210 && /* @__PURE__ */ React.createElement("p", null, zh ? "\u8BF7\u5728\u201C\u663E\u793A\u201D\u4E2D\u52FE\u9009\u8981\u68C0\u67E5\u7684\u8BBE\u5907\u3002" : "Select a camera or microphone in Display to review coverage."));
   }
-  function DisplayPanel() {
+  function DisplayPanel({ inventory = false }) {
+    const { layers, setLayers } = useApp();
     const {
       t,
       lang,
@@ -5118,11 +5178,20 @@
       [t.tCamLbl, showTeacherCam, setShowTeacherCam],
       [t.sCamLbl, showStudentCam, setShowStudentCam],
       [t.s210Lbl, showS210, setShowS210],
-      [audioConfig.speakerModel === "EBS-630" ? "EBS-630" : t.ps610Speaker, showSpeakers, setShowSpeakers],
+      [audioConfig.speakerModel === "EBS-630" ? ceilingLabel(lang) : t.ps610Speaker, showSpeakers, setShowSpeakers],
       [displayName, showDisplays, setShowDisplays],
       [lang === "zh" ? "\u4E3B\u5C4F / IFP" : "Main screen / IFP", showLargeScreen, setShowLargeScreen]
     ];
-    return /* @__PURE__ */ React.createElement("fieldset", { id: "device-visibility" }, /* @__PURE__ */ React.createElement("legend", null, t.toggleVis), /* @__PURE__ */ React.createElement("p", { className: "lcs-warning" }, lang === "zh" ? "\u53D6\u6D88\u52FE\u9009\u4F1A\u9690\u85CF\u8BBE\u5907\uFF0C\u5E76\u4ECE\u6E05\u5355\u548C\u62A5\u4EF7\u4E2D\u79FB\u9664\u3002\u5B66\u751F\u533A\u62FE\u97F3\u8BF7\u5728\u201C\u8BBE\u7F6E\u201D\u4E2D\u8C03\u6574\u3002" : "Unchecked devices are hidden and excluded from the equipment list and quotation. Adjust student recording in Setup."), options.map(([name, checked, update], index) => /* @__PURE__ */ React.createElement("label", { key: index }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked, onChange: (e) => update(e.target.checked) }), name)));
+    if (!inventory) return /* @__PURE__ */ React.createElement("fieldset", { id: "view-layers" }, /* @__PURE__ */ React.createElement("legend", null, t.toggleVis), /* @__PURE__ */ React.createElement("p", null, lang === "zh" ? "\u56FE\u5C42\u4EC5\u5F71\u54CD\u5F53\u524D\u89C6\u56FE\u3002\u8C03\u6574\u6E05\u5355\u4E0E\u62A5\u4EF7\u8BF7\u5230\u201C\u8BBE\u5907\u201D\u3002" : "Layers affect this view only. Edit the equipment list and quote under Devices."), options.map(([name, configured], index) => /* @__PURE__ */ React.createElement("label", { key: index }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "checkbox",
+        disabled: !configured,
+        checked: configured && layers[index] !== false,
+        onChange: (e) => setLayers({ ...layers, [index]: e.target.checked })
+      }
+    ), name)));
+    return /* @__PURE__ */ React.createElement("fieldset", { id: "device-visibility" }, /* @__PURE__ */ React.createElement("legend", null, lang === "zh" ? "\u8BBE\u5907\u9009\u914D\u4E0E\u62A5\u4EF7" : "Equipment and quotation"), /* @__PURE__ */ React.createElement("p", { className: "lcs-warning" }, lang === "zh" ? "\u53D6\u6D88\u52FE\u9009\u4F1A\u9690\u85CF\u8BBE\u5907\uFF0C\u5E76\u4ECE\u6E05\u5355\u548C\u62A5\u4EF7\u4E2D\u79FB\u9664\u3002\u5B66\u751F\u533A\u62FE\u97F3\u8BF7\u5728\u201C\u8BBE\u7F6E\u201D\u4E2D\u8C03\u6574\u3002" : "Unchecked devices are hidden and excluded from the equipment list and quotation. Adjust student recording in Setup."), options.map(([name, checked, update], index) => /* @__PURE__ */ React.createElement("label", { key: index }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked, onChange: (e) => update(e.target.checked) }), name)));
   }
 
   // src/components/Controls.jsx
@@ -5152,10 +5221,10 @@
       handleReset
     } = useApp();
     return /* @__PURE__ */ React.createElement("div", { className: "lcs-room-controls" }, /* @__PURE__ */ React.createElement("label", null, t.preset, /* @__PURE__ */ React.createElement("select", { id: "room-preset", value: preset, onChange: (e) => handlePresetChange(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "custom" }, t.presetCustom), /* @__PURE__ */ React.createElement("option", { value: "standard" }, t.presetStandard), /* @__PURE__ */ React.createElement("option", { value: "large" }, t.presetLarge), /* @__PURE__ */ React.createElement("option", { value: "lecture" }, t.presetLecture), /* @__PURE__ */ React.createElement("option", { value: "hall26x15" }, lang === "zh" ? "\u9AD8\u6821\u9636\u68AF\u793C\u5802 \xB7 26 \xD7 15" : "Tiered auditorium \xB7 26 \xD7 15"), /* @__PURE__ */ React.createElement("option", { value: "ultra" }, t.presetUltra))), [["width", t.width, roomWidth], ["depth", t.length, roomLength], ["height", t.height, roomHeight]].map(
-      ([key, title, value]) => /* @__PURE__ */ React.createElement("label", { key, title: key === "height" ? t.heightNote : title }, /* @__PURE__ */ React.createElement("span", null, lang === "en" ? title.replace(/^Room /, "") : title), /* @__PURE__ */ React.createElement(
+      ([key2, title, value]) => /* @__PURE__ */ React.createElement("label", { key: key2, title: key2 === "height" ? t.heightNote : title }, /* @__PURE__ */ React.createElement("span", null, lang === "en" ? title.replace(/^Room /, "") : title), /* @__PURE__ */ React.createElement(
         "input",
         {
-          id: "room-" + key,
+          id: "room-" + key2,
           "aria-label": title,
           type: "number",
           key: value,
@@ -5163,7 +5232,7 @@
           min: "0.1",
           step: "0.1",
           onBlur: (e) => {
-            if (!changeRoomDimension(key, Number(e.target.value))) e.target.value = value;
+            if (!changeRoomDimension(key2, Number(e.target.value))) e.target.value = value;
           },
           onKeyDown: (e) => {
             if (e.key === "Enter") e.currentTarget.blur();
@@ -5260,7 +5329,7 @@
       await window.Quotation.download(button, quote);
       setExportStatus(button.textContent === window.Quotation.words(lang)[2] ? 2 : null);
     }
-    return /* @__PURE__ */ React.createElement("div", { className: "lcs-actions" }, /* @__PURE__ */ React.createElement(ToolbarMenu, { name: "project", title: t.optionTabs[1] }, /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.titleRename, /* @__PURE__ */ React.createElement("input", { id: "project-title", type: "text", value: projectTitle, onChange: (e) => setProjectTitle(e.target.value) })), /* @__PURE__ */ React.createElement("button", { type: "button", id: "save-project", disabled: blocked, onClick: saveProject }, zh ? "\u4FDD\u5B58\u5DE5\u7A0B JSON" : "Save project JSON"), /* @__PURE__ */ React.createElement("label", { className: "lcs-file-picker" }, zh ? "\u5728 3D \u4E2D\u6253\u5F00\u5DE5\u7A0B JSON" : "Open project JSON in 3D", /* @__PURE__ */ React.createElement("input", { id: "open-project", type: "file", accept: ".json,application/json", onChange: (e) => {
+    return /* @__PURE__ */ React.createElement("div", { className: "lcs-actions" }, /* @__PURE__ */ React.createElement(ToolbarMenu, { name: "project", title: t.optionTabs[1] }, /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.titleRename, /* @__PURE__ */ React.createElement("input", { id: "project-title", type: "text", value: projectTitle, onChange: (e) => setProjectTitle(e.target.value) })), /* @__PURE__ */ React.createElement("button", { type: "button", id: "save-project", disabled: blocked, onClick: saveProject }, zh ? "\u4FDD\u5B58\u5DE5\u7A0B JSON" : "Save project JSON"), /* @__PURE__ */ React.createElement("button", { id: "open-3d-button", type: "button", onClick: handleOpen3D }, zh ? "\u6253\u5F00\u72EC\u7ACB 3D \u5FEB\u7167" : "Open standalone 3D snapshot", " ", /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2197")), /* @__PURE__ */ React.createElement("label", { className: "lcs-file-picker" }, zh ? "\u5728 3D \u4E2D\u6253\u5F00\u5DE5\u7A0B JSON" : "Open project JSON in 3D", /* @__PURE__ */ React.createElement("input", { id: "open-project", type: "file", accept: ".json,application/json", onChange: (e) => {
       const file = e.target.files[0];
       e.target.value = "";
       openProject(file);
@@ -5270,7 +5339,7 @@
       ["bom", zh ? "\u5DE5\u7A0B\u6E05\u5355" : "Engineering BOM"]
     ].map(
       ([mode, label]) => /* @__PURE__ */ React.createElement("button", { key: mode, type: "button", id: "open-" + mode, disabled: blocked, onClick: () => openEngineering(mode) }, label, " ", /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2197"))
-    )), /* @__PURE__ */ React.createElement("button", { id: "open-3d-button", type: "button", onClick: handleOpen3D }, threeDCopy.open3D, " ", /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2197")), /* @__PURE__ */ React.createElement("select", { id: "language-button", "aria-label": t.language, title: t.language, value: lang, onChange: (e) => setLang(e.target.value) }, Object.entries(navigation).map(([code, [label]]) => /* @__PURE__ */ React.createElement("option", { key: code, value: code, lang: code }, label))), /* @__PURE__ */ React.createElement(ToolbarMenu, { name: "export", title: exportStatus ? window.Quotation.words(lang)[exportStatus] : exportLabel }, /* @__PURE__ */ React.createElement("button", { id: "export-png", type: "button", disabled: blocked, onClick: handleExportPNG }, t.exportPng), /* @__PURE__ */ React.createElement(
+    )), /* @__PURE__ */ React.createElement("div", { id: "lcs-sync" }), /* @__PURE__ */ React.createElement("select", { id: "language-button", "aria-label": t.language, title: t.language, value: lang, onChange: (e) => setLang(e.target.value) }, Object.entries(navigation).map(([code, [label]]) => /* @__PURE__ */ React.createElement("option", { key: code, value: code, lang: code }, label))), /* @__PURE__ */ React.createElement(ToolbarMenu, { name: "export", title: exportStatus ? window.Quotation.words(lang)[exportStatus] : exportLabel }, /* @__PURE__ */ React.createElement("button", { id: "export-png", type: "button", disabled: blocked, onClick: handleExportPNG }, t.exportPng), /* @__PURE__ */ React.createElement(
       "button",
       {
         id: "export-quotation",
@@ -5282,8 +5351,17 @@
     )));
   }
   function SetupPanel() {
-    const { audioPlan, s210s, t, handleS210CountChange } = useApp();
-    return /* @__PURE__ */ React.createElement(AudioEquipmentControls, null, !audioPlan.wireless && /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.s210Count, /* @__PURE__ */ React.createElement("select", { id: "s210-count", value: s210s.length, onChange: (e) => handleS210CountChange(e.target.value) }, Array.from({ length: S210_MAX_COUNT + 1 }, (_, n) => /* @__PURE__ */ React.createElement("option", { key: n, value: n }, n)))));
+    const { audioPlan, s210s, t, lang, s210Draft, setS210Draft } = useApp();
+    return /* @__PURE__ */ React.createElement(AudioEquipmentControls, null, !audioPlan.wireless && /* @__PURE__ */ React.createElement("label", { className: "lcs-option-field" }, t.s210Count, /* @__PURE__ */ React.createElement(
+      "select",
+      {
+        id: "s210-count",
+        "data-pending": s210Draft !== null,
+        value: s210Draft ?? s210s.length,
+        onChange: (e) => setS210Draft(Number(e.target.value))
+      },
+      Array.from({ length: S210_MAX_COUNT + 1 }, (_, n) => /* @__PURE__ */ React.createElement("option", { key: n, value: n }, n))
+    ), s210Draft !== null && /* @__PURE__ */ React.createElement("span", { role: "status", className: "lcs-warning" }, lang === "zh" ? "\u70B9\u51FB\u201C\u91CD\u65B0\u8BA1\u7B97\u201D\u5E94\u7528\u65B0\u6570\u91CF\u3002" : "Select Recalculate to apply this quantity.")));
   }
   function Controls({ heading, children }) {
     const {
@@ -5472,6 +5550,15 @@
     }));
   }
   function RoomCanvas() {
+    const app = useApp();
+    const [showTeacherCam, showStudentCam, showS210, showSpeakers, showDisplays, showLargeScreen] = [
+      app.showTeacherCam,
+      app.showStudentCam,
+      app.showS210,
+      app.showSpeakers,
+      app.showDisplays,
+      app.showLargeScreen
+    ].map((included, index) => included && app.layers[index] !== false);
     const {
       scheduler,
       preset,
@@ -5506,12 +5593,6 @@
       s210s,
       scale,
       setIsDragging,
-      showDisplays,
-      showLargeScreen,
-      showS210,
-      showSpeakers,
-      showStudentCam,
-      showTeacherCam,
       showWideFovCones,
       speakers,
       studentCameraMetrics,
@@ -5533,11 +5614,12 @@
       ty,
       vbH,
       vbW
-    } = useApp();
+    } = app;
     const hall = hallLayout({ width: roomWidth, depth: roomLength, height: roomHeight });
     const tiers = audioPlan.ceiling && hall?.tiers;
     const seats = showS210 && audioPlan.studentCoverage?.seats || hall?.seats || [];
     const coverage = showS210 && audioPlan.studentCoverage;
+    const rearTeacherLabel = showTeacherCam && roomLength - teacherCam.y < 1;
     const labels2 = pickupLabels(lang);
     const labelInk = themeKey === "light" ? "#33485f" : "#cfdeec";
     const bands = tiers ? [{ start: 0, end: tiers[0].start, top: 0 }, ...tiers] : [{ start: 0, end: roomLength, top: 0 }];
@@ -5591,7 +5673,7 @@
             rx: "2",
             fill: desk.topColor
           }
-        ))), displayPlan && DisplayFit.doorSpans(roomLength).map(([a, b]) => /* @__PURE__ */ React.createElement("path", { key: a, d: `M ${tx(roomWidth)} ${ty(a / 1e3)} v ${(b - a) * scale / 1e3}`, stroke: "#f39950", strokeWidth: "4" })), /* @__PURE__ */ React.createElement("rect", { x: tx((roomWidth - stageWidth) / 2), y: ty(0), width: stageWidth * scale, height: PLAN_STAGE_DEPTH * scale, fill: th.stageFill, stroke: th.pillarStroke, strokeWidth: "1" }), roomWidth >= 10 && /* @__PURE__ */ React.createElement("text", { x: tx(roomWidth * 0.73), y: ty(0.8), textAnchor: "middle", fill: labelInk, fontSize: "9", opacity: ".75" }, t.stage), !seats.length && /* @__PURE__ */ React.createElement("text", { x: tx(roomWidth / 2), y: ty(roomLength / 2 + 2), textAnchor: "middle", fill: labelInk, fontSize: "18", opacity: ".2" }, t.audience), showSpeakers && audioPlan.ceiling && /* @__PURE__ */ React.createElement("g", { clipPath: "url(#room-clip)", pointerEvents: "none" }, bands.map((band, i) => /* @__PURE__ */ React.createElement("g", { key: i, clipPath: "url(#speaker-band-" + i + ")" }, speakers.map((p) => /* @__PURE__ */ React.createElement("circle", { key: p.id, cx: tx(p.x), cy: ty(p.y), r: ceilingRadius(roomHeight, band.top) * scale, fill: "#44adaa", fillOpacity: ".035", stroke: "#44adaa", strokeOpacity: ".45", strokeDasharray: "4 3" }))))), showS210 && s210s.map((mic2) => /* @__PURE__ */ React.createElement("g", { key: `s210-range-${mic2.id}`, clipPath: "url(#room-clip)" }, /* @__PURE__ */ React.createElement(
+        ))), displayPlan && DisplayFit.doorSpans(roomLength).map(([a, b]) => /* @__PURE__ */ React.createElement("path", { key: a, d: `M ${tx(app.installation.doorSide === "left" ? 0 : roomWidth)} ${ty(a / 1e3)} v ${(b - a) * scale / 1e3}`, stroke: "#f39950", strokeWidth: "4" })), /* @__PURE__ */ React.createElement("rect", { x: tx((roomWidth - stageWidth) / 2), y: ty(0), width: stageWidth * scale, height: PLAN_STAGE_DEPTH * scale, fill: th.stageFill, stroke: th.pillarStroke, strokeWidth: "1" }), roomWidth >= 10 && /* @__PURE__ */ React.createElement("text", { x: tx(roomWidth * 0.73), y: ty(0.8), textAnchor: "middle", fill: labelInk, fontSize: "9", opacity: ".75" }, t.stage), !seats.length && /* @__PURE__ */ React.createElement("text", { x: tx(roomWidth / 2), y: ty(roomLength / 2 + 2), textAnchor: "middle", fill: labelInk, fontSize: "18", opacity: ".2" }, t.audience), showSpeakers && audioPlan.ceiling && /* @__PURE__ */ React.createElement("g", { clipPath: "url(#room-clip)", pointerEvents: "none" }, bands.map((band, i) => /* @__PURE__ */ React.createElement("g", { key: i, clipPath: "url(#speaker-band-" + i + ")" }, speakers.map((p) => /* @__PURE__ */ React.createElement("circle", { key: p.id, cx: tx(p.x), cy: ty(p.y), r: ceilingRadius(roomHeight, band.top) * scale, fill: "#44adaa", fillOpacity: ".035", stroke: "#44adaa", strokeOpacity: ".45", strokeDasharray: "4 3" }))))), showS210 && s210s.map((mic2) => /* @__PURE__ */ React.createElement("g", { key: `s210-range-${mic2.id}`, clipPath: "url(#room-clip)" }, /* @__PURE__ */ React.createElement(
           "path",
           {
             d: getCardioidPath2(mic2.x, mic2.y, s210LimitRange2, mic2.facing),
@@ -5731,7 +5813,7 @@
             {
               key: `spk-${spk.id}`,
               className: "draggable",
-              onMouseDown: () => !spk.mount && setIsDragging(`spk-${spk.id}`),
+              onMouseDown: () => (!spk.mount || spk.mount === "ceiling") && setIsDragging(`spk-${spk.id}`),
               "data-speaker-mount": mount.mount,
               "data-speaker-direction": mount.direction,
               "data-mount-x": mount.x,
@@ -5762,7 +5844,7 @@
                 className: "text-[8px] font-bold",
                 style: { fontFamily: "sans-serif", fontWeight: "bold" }
               },
-              model,
+              audioText(model, lang),
               " ",
               spk.id + 1
             )
@@ -5803,7 +5885,20 @@
             stroke: "#3b82f6",
             strokeWidth: ".7"
           }
-        ), /* @__PURE__ */ React.createElement("text", { textAnchor: hub.x < 1 ? "start" : "middle", y: "-8", fill: labelInk, fontSize: "9", fontWeight: "bold" }, hubName)), showTeacherCam && /* @__PURE__ */ React.createElement("g", { className: "draggable", onMouseDown: () => setIsDragging("teacher"), transform: `translate(${tx(teacherCam.x)}, ${ty(teacherCam.y)})` }, /* @__PURE__ */ React.createElement("circle", { r: 0.5 * scale, fill: "rgba(250, 204, 21, 0.3)" }), /* @__PURE__ */ React.createElement("circle", { r: 0.25 * scale, fill: "#facc15", stroke: teacherDistanceWarning || teacherBelowTypicalRange ? "#ef4444" : "#000000", strokeWidth: "2" }), /* @__PURE__ */ React.createElement("text", { y: "-16", textAnchor: "middle", fill: "#d97706", className: "font-black text-[10px] drop-shadow-md", style: { fontFamily: "sans-serif", fontWeight: "bold" } }, t.tCamLbl, " \xB7 ", teacherCameraModel.label)), showStudentCam && studentCameraMetrics.map((camera) => /* @__PURE__ */ React.createElement("g", { key: `student-camera-${camera.id}`, className: "draggable", onMouseDown: () => setIsDragging(`student-${camera.id}`), transform: `translate(${tx(camera.x)}, ${ty(camera.y)})` }, /* @__PURE__ */ React.createElement("circle", { r: 0.5 * scale, fill: "rgba(239, 68, 68, 0.3)" }), /* @__PURE__ */ React.createElement("circle", { r: 0.25 * scale, fill: "#ef4444", stroke: camera.overDistance || camera.belowTypicalRange ? "#ffffff" : "#000000", strokeWidth: "2" }), /* @__PURE__ */ React.createElement("text", { y: camera.y < 0.8 ? -48 - camera.y * scale : 24, textAnchor: "middle", fill: themeKey === "light" ? "#b91c1c" : "#fda4af", fontSize: "10", fontWeight: "bold" }, t.sCamLbl, " ", camera.id + 1, " \xB7 ", studentCameraModel.label))), showS210 && s210s.map((mic2) => {
+        ), /* @__PURE__ */ React.createElement("text", { textAnchor: hub.x < 1 ? "start" : "middle", y: "-8", fill: labelInk, fontSize: "9", fontWeight: "bold" }, hubName)), showTeacherCam && /* @__PURE__ */ React.createElement("g", { className: "draggable", onMouseDown: () => setIsDragging("teacher"), transform: `translate(${tx(teacherCam.x)}, ${ty(teacherCam.y)})` }, /* @__PURE__ */ React.createElement("circle", { r: 0.5 * scale, fill: "rgba(250, 204, 21, 0.3)" }), /* @__PURE__ */ React.createElement("circle", { r: 0.25 * scale, fill: "#facc15", stroke: teacherDistanceWarning || teacherBelowTypicalRange ? "#ef4444" : "#000000", strokeWidth: "2" }), /* @__PURE__ */ React.createElement(
+          "text",
+          {
+            y: rearTeacherLabel ? (roomLength - teacherCam.y) * scale + 27 : -16,
+            textAnchor: "middle",
+            fill: themeKey === "light" ? "#a45106" : "#fbbf24",
+            fontSize: "10",
+            fontFamily: "sans-serif",
+            fontWeight: "bold"
+          },
+          t.tCamLbl,
+          " \xB7 ",
+          teacherCameraModel.label
+        )), showStudentCam && studentCameraMetrics.map((camera) => /* @__PURE__ */ React.createElement("g", { key: `student-camera-${camera.id}`, className: "draggable", onMouseDown: () => setIsDragging(`student-${camera.id}`), transform: `translate(${tx(camera.x)}, ${ty(camera.y)})` }, /* @__PURE__ */ React.createElement("circle", { r: 0.5 * scale, fill: "rgba(239, 68, 68, 0.3)" }), /* @__PURE__ */ React.createElement("circle", { r: 0.25 * scale, fill: "#ef4444", stroke: camera.overDistance || camera.belowTypicalRange ? "#ffffff" : "#000000", strokeWidth: "2" }), /* @__PURE__ */ React.createElement("text", { y: camera.y < 0.8 ? -48 - camera.y * scale : 24, textAnchor: "middle", fill: themeKey === "light" ? "#b91c1c" : "#fda4af", fontSize: "10", fontWeight: "bold" }, t.sCamLbl, " ", camera.id + 1, " \xB7 ", studentCameraModel.label))), showS210 && s210s.map((mic2) => {
           const fixed = audioPlan.wireless && mic2.id < 2;
           const drag = () => !fixed && setIsDragging(`s210-${mic2.id}`);
           return /* @__PURE__ */ React.createElement("g", { key: `s210-${mic2.id}`, "data-mic": mic2.id, "data-locked": fixed, className: fixed ? "group" : "draggable group", transform: `translate(${tx(mic2.x)}, ${ty(mic2.y)})` }, /* @__PURE__ */ React.createElement("circle", { r: 0.4 * scale, fill: "rgba(52, 211, 153, 0.3)", stroke: "#10b981", strokeWidth: "2", strokeDasharray: "2 2", onMouseDown: drag }), /* @__PURE__ */ React.createElement("circle", { r: 0.25 * scale, fill: "#047d70", onMouseDown: drag }), /* @__PURE__ */ React.createElement(
@@ -5848,7 +5943,7 @@
           "g",
           {
             "data-layer": "pickup-legend",
-            transform: `translate(${tx(roomWidth / 2)},${ty(roomLength) + 37})`,
+            transform: `translate(${tx(roomWidth / 2)},${ty(roomLength) + (rearTeacherLabel ? 45 : 37)})`,
             textAnchor: "middle",
             fontSize: "10",
             pointerEvents: "none"
@@ -5868,6 +5963,98 @@
     );
   }
 
+  // src/useLinkedPlan.js
+  function useLinkedPlan({ read, apply, lang, dragging }) {
+    const link = React.useRef(null);
+    const latest = React.useRef();
+    const dragStart = React.useRef(null);
+    const incoming = React.useRef(false);
+    const previous = React.useRef();
+    latest.current = { read, apply, lang };
+    React.useLayoutEffect(() => {
+      const restore = (data) => {
+        const issue = validatePlanSnapshot(data);
+        if (issue) throw Error(issue);
+        incoming.current = true;
+        latest.current.apply(data);
+      };
+      const current = globalThis.QnexSync?.current("lcs");
+      if (current && !validatePlanSnapshot(current)) restore(current);
+      const api = globalThis.QnexSync?.connect({
+        kind: "lcs",
+        view: "2d",
+        target: "../../demos/lcs/index.html",
+        host: document.getElementById("lcs-sync"),
+        lang: () => latest.current.lang,
+        read: () => {
+          const data = latest.current.read();
+          const issue = validatePlanSnapshot(data);
+          if (issue) throw Error(issue);
+          return data;
+        },
+        apply: (data) => ReactDOM.flushSync(() => restore(data))
+      });
+      link.current = api;
+      const cancel = (event) => {
+        if (event.type === "keydown" && event.key !== "Escape" || !dragStart.current) return;
+        const original = dragStart.current;
+        dragStart.current = null;
+        restore(original);
+        api?.cancel();
+      };
+      window.addEventListener("keydown", cancel);
+      window.addEventListener("blur", cancel);
+      return () => {
+        window.removeEventListener("keydown", cancel);
+        window.removeEventListener("blur", cancel);
+        api?.close();
+      };
+    }, []);
+    React.useLayoutEffect(() => link.current?.refresh(), [lang]);
+    React.useLayoutEffect(() => {
+      const data = read(), text = JSON.stringify({ ...data, lang: void 0 });
+      const changed = previous.current !== void 0 && text !== previous.current;
+      const first = previous.current === void 0;
+      previous.current = text;
+      if (first) return;
+      if (incoming.current) {
+        incoming.current = false;
+        dragStart.current = null;
+      } else if (dragging) {
+        dragStart.current ?? (dragStart.current = data);
+        if (changed) link.current?.preview();
+      } else if (changed || dragStart.current) {
+        dragStart.current = null;
+        link.current?.changed();
+      }
+    });
+  }
+
+  // src/domain/quantity-draft.js
+  var key = (view) => "lcs-count-" + view + ":" + location.hash;
+  function readQuantityDraft(view) {
+    if (!globalThis.QnexSync?.current("lcs")) return null;
+    try {
+      const value = JSON.parse(sessionStorage.getItem(key(view)));
+      if (Number.isInteger(value) && value >= 0 && value <= S210_MAX_COUNT) return value;
+    } catch {
+    }
+    return null;
+  }
+  function keepQuantityDraft(view, read) {
+    function store() {
+      if (!location.hash.startsWith("#session=lcs.")) return;
+      try {
+        const value = read();
+        if (value === null) sessionStorage.removeItem(key(view));
+        else sessionStorage.setItem(key(view), JSON.stringify(value));
+      } catch {
+      }
+    }
+    window.addEventListener("pagehide", store);
+    return () => window.removeEventListener("pagehide", store);
+  }
+
   // src/App.jsx
   var { useState, useRef, useEffect } = React;
   var defaultProjectTitle = "Auditorium LCS Simulation";
@@ -5884,8 +6071,12 @@
     displaySize: standardCameraSeed.displaySize
   });
   var App = () => {
-    const [lang, setLang] = useState("en");
-    const [themeKey, setThemeKey] = useState(new URLSearchParams(location.search).get("theme") === "light" ? "light" : "dark");
+    const [lang, setLang] = useState(() => {
+      const linked = globalThis.QnexSync?.current("lcs");
+      const language = linked && (new URLSearchParams(location.search).get("lang") || linked.lang);
+      return language && Object.hasOwn(i18n, language) ? language : "en";
+    });
+    const [themeKey, setThemeKey] = useState(new URLSearchParams(location.search).get("theme") === "dark" ? "dark" : "light");
     const t = { ...i18n.en, ...i18n[lang] || {} };
     const th = themes[themeKey];
     const [roomWidth, setRoomWidth] = useState(standardCameraSeed.width);
@@ -5902,7 +6093,9 @@
     const [namedHall, setNamedHall] = useState(false);
     const [isRotated, setIsRotated] = useState(false);
     const [threeDError, setThreeDError] = useState("");
-    const [projectId] = useState(() => "lcs-" + Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(16).padStart(8, "0")).join(""));
+    const [projectId, setProjectId] = useState(() => "lcs-" + Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(16).padStart(8, "0")).join(""));
+    const [installation, setInstallation] = useState({});
+    const [layers, setLayers] = useState({});
     const [cameraPackage, setCameraPackage] = useState("CV870");
     useEffect(() => {
       document.documentElement.lang = lang;
@@ -5937,6 +6130,8 @@
     const [studentCams, setStudentCams] = useState(initialLayout.studentCams);
     const [distributedMics, setS210s] = useState(initialLayout.s210s);
     const [s210Request, setS210Request] = useState({ mode: "auto" });
+    const [s210Draft, setS210Draft] = useState(() => readQuantityDraft("2d"));
+    useEffect(() => keepQuantityDraft("2d", () => s210Draft), [s210Draft]);
     const [audioChoices, setAudioConfig] = useState(() => ({
       ...emptyAudioConfig(),
       ...studentExample && { pickupMode: "wireless", studentPickup: true }
@@ -5964,10 +6159,11 @@
       [studentRoom, audioConfig.studentCount]
     );
     const [studentEdits, setStudentEdits] = useState(null);
-    const s210s = !wireless ? distributedMics : !studentLayout ? stageMics(roomWidth, roomLength) : studentEdits?.room === studentRoom && studentEdits.count === audioConfig.studentCount ? studentEdits.mics : studentLayout.mics;
+    const matchesRoom = (point) => point && ["width", "depth", "height", "furnitureStyle"].every((k) => point[k] === room[k]);
+    const s210s = !wireless ? distributedMics : matchesRoom(studentEdits?.room) && studentEdits.count === audioConfig.studentCount && studentEdits.studentPickup === studentPickup ? studentEdits.mics : studentLayout?.mics || stageMics(roomWidth, roomLength);
     function setActiveMics(mics) {
       if (!wireless) setS210s(mics);
-      else if (studentLayout) setStudentEdits({ room: studentRoom, count: audioConfig.studentCount, mics });
+      else if (studentLayout) setStudentEdits({ room: studentRoom, studentPickup: true, count: audioConfig.studentCount, mics });
     }
     function changeStudentPickup(enabled, count = null) {
       if (!wireless) return;
@@ -5977,14 +6173,16 @@
       setIsDragging(null);
     }
     const calculatedSpeakers = React.useMemo(
-      () => roomIsValid && (audioConfig.speakerModel === EBS630 || preset === "hall26x15") ? reinforcementLayout({ width: roomWidth, depth: roomLength, height: roomHeight }, audioConfig.speakerModel, preset) : null,
-      [roomWidth, roomLength, roomHeight, preset, audioConfig.speakerModel, roomIsValid]
+      () => roomIsValid && (audioConfig.speakerModel === EBS630 || preset === "hall26x15") ? reinforcementLayout(room, audioConfig.speakerModel, preset) : null,
+      [roomWidth, roomLength, roomHeight, furnitureStyle, preset, audioConfig.speakerModel, roomIsValid]
     );
-    const speakers = calculatedSpeakers || wallSpeakers;
+    const [manualSpeakers, setManualSpeakers] = useState(null);
+    const speakers = calculatedSpeakers ? matchesRoom(manualSpeakers?.room) && manualSpeakers.model === audioConfig.speakerModel && manualSpeakers.preset === preset ? manualSpeakers.points : calculatedSpeakers : wallSpeakers;
+    const moveSpeakers = (points) => calculatedSpeakers ? setManualSpeakers({ room, model: audioConfig.speakerModel, preset, points }) : setSpeakers(points);
     const [displayPlan, setDisplayPlan] = useState(null);
     const stageWidth = displayPlan ? displayPlan.stageMm / 1e3 : roomWidth;
     const screenContext = {
-      room: lcsRoom(roomWidth, roomLength, roomHeight, hub),
+      room: lcsRoom(roomWidth, roomLength, roomHeight, hub, installation.doorSide),
       lang,
       plan: displayPlan || legacyDisplays(roomWidth, largeScreen, true, displays, displaySize)
     };
@@ -6004,11 +6202,13 @@
       applyDisplayPlan(fit.plan);
       return true;
     }
-    function changeRoomDimension(key, value) {
-      if (value === room[key]) return true;
-      if (!admitRoom({ ...screenContext.room, [key]: value })) return false;
-      ({ width: setRoomWidth, depth: setRoomLength, height: setRoomHeight })[key](value);
-      if (key !== "height") {
+    function changeRoomDimension(key2, value) {
+      if (value === room[key2]) return true;
+      if (!admitRoom({ ...screenContext.room, [key2]: value })) return false;
+      setManualSpeakers(null);
+      setStudentEdits(null);
+      ({ width: setRoomWidth, depth: setRoomLength, height: setRoomHeight })[key2](value);
+      if (key2 !== "height") {
         setPreset("custom");
         setNamedHall(false);
       }
@@ -6164,7 +6364,11 @@
     };
     const handleRecalculate = () => {
       if (!roomIsValid) return;
+      setManualSpeakers(null);
       setStudentEdits(null);
+      const request = !wireless && s210Draft !== null ? { mode: "fixed", count: s210Draft } : s210Request;
+      setS210Request(request);
+      if (!wireless) setS210Draft(null);
       const next = recalculateLayout({
         width: roomWidth,
         depth: roomLength,
@@ -6174,7 +6378,7 @@
         studentModel: activeCameraPlan.student,
         s210s: [],
         displaySize,
-        s210Count: s210Request.mode === "fixed" ? s210Request.count : null
+        s210Count: request.mode === "fixed" ? request.count : null
       });
       setTeacherCam(next.teacherCam);
       setStudentCams(next.studentCams);
@@ -6185,6 +6389,10 @@
     };
     const handleReset = () => {
       if (!roomIsValid) return;
+      setS210Draft(null);
+      setManualSpeakers(null);
+      setLayers({});
+      setInstallation({});
       setStudentEdits(null);
       setAudioConfig((c) => ({ ...c, studentCount: null }));
       const students = Array.from({ length: activeStudentQty }, (_, id) => ({ id, x: roomWidth * (id + 1) / (activeStudentQty + 1), y: 0 }));
@@ -6213,11 +6421,12 @@
       prevWidthRef.current = roomWidth;
       prevLengthRef.current = roomLength;
       previousCameraModels.current = { teacher: activeCameraPlan.teacher, student: activeCameraPlan.student };
-      setResetKey((key) => key + 1);
+      setResetKey((key2) => key2 + 1);
     };
     const handleAdoptSuggested = () => {
       if (!roomIsValid || !audioPlan.reviewSuggested || audioPlan.suggestedCount <= s210s.length) return;
       const count = audioPlan.suggestedCount;
+      setS210Draft(null);
       const next = recalculateLayout({
         width: roomWidth,
         depth: roomLength,
@@ -6268,7 +6477,12 @@
         if (roomLength > 0) prevLengthRef.current = roomLength;
       }
     }, [roomWidth, roomLength, preset]);
+    const linkedDisplayKey = useRef(null);
     useEffect(() => {
+      if (linkedDisplayKey.current) {
+        if (linkedDisplayKey.current === JSON.stringify([roomWidth, roomLength, displaySize])) linkedDisplayKey.current = null;
+        return;
+      }
       setDisplays(roomIsValid ? buildAuxDisplays(roomWidth, roomLength, displaySize) : []);
     }, [displaySize, roomLength, roomWidth, roomIsValid]);
     const [isDragging, setIsDragging] = useState(null);
@@ -6313,6 +6527,8 @@
       }
       if (!admitRoom(lcsRoom(layout.width, layout.length, roomHeight, layout.hub))) return;
       setPreset(p);
+      setS210Draft(null);
+      setManualSpeakers(null);
       setNamedHall(p === "lecture");
       setAudioConfig((current) => ({ ...current, pickupMode: void 0, d90: void 0, studentPickup: false, studentCount: null }));
       setStudentEdits(null);
@@ -6346,40 +6562,11 @@
       setHub(layout.hub);
       setDisplaySize(layout.displaySize);
     };
-    const handleS210CountChange = (count) => {
-      if (wireless) return;
-      const newCount = parseInt(count);
-      if (!Number.isInteger(newCount) || newCount < 0 || newCount > S210_MAX_COUNT) return;
-      setS210Request({ mode: "fixed", count: newCount });
-      const currentCount = s210s.length;
-      let newS210s = [...s210s];
-      if (newCount > currentCount) {
-        let maxId = s210s.length > 0 ? Math.max(...s210s.map((m) => m.id)) : -1;
-        for (let i = currentCount; i < newCount; i++) {
-          maxId++;
-          let newX = roomWidth / 2;
-          let newY = roomLength * 0.25 + (i - currentCount) * 1.8;
-          if (newY >= roomLength - 1.5) {
-            newY = roomLength - 2;
-          }
-          newS210s.push({
-            id: maxId,
-            x: newX,
-            y: newY,
-            label: `S${maxId + 1}`,
-            facing: "up"
-            // default all new mics to point UP
-          });
-        }
-      } else if (newCount < currentCount) {
-        newS210s = newS210s.slice(0, newCount);
-      }
-      setS210s(newS210s);
-    };
     const handleAddS210 = () => {
       if (stageOnly) return;
       if (s210s.length >= S210_MAX_COUNT) return;
       if (studentPickup) return changeStudentPickup(true, s210s.length - 1);
+      setS210Draft(null);
       setS210Request({ mode: "fixed", count: s210s.length + 1 });
       const maxId = s210s.length > 0 ? Math.max(...s210s.map((m) => m.id)) : -1;
       const nextId = maxId + 1;
@@ -6401,9 +6588,10 @@
         const mics = s210s.filter((mic2) => mic2.id !== id);
         const remaining = mics.length - 2;
         changeStudentPickup(remaining > 0, remaining);
-        if (remaining) setStudentEdits({ room: studentRoom, count: remaining, mics });
+        if (remaining) setStudentEdits({ room: studentRoom, studentPickup: true, count: remaining, mics });
         return;
       }
+      setS210Draft(null);
       setS210Request({ mode: "fixed", count: s210s.filter((m) => m.id !== id).length });
       setS210s(s210s.filter((mic2) => mic2.id !== id));
     };
@@ -6446,39 +6634,93 @@
     };
     const handleExportPNG = () => exportSvgPng({ svgRef, isRotated, vbW, vbH, projectTitle });
     const threeDCopy = snapshotMessages[lang] || snapshotMessages.en;
-    const currentSnapshot = () => createPlanSnapshot({
-      projectTitle,
-      lang,
-      roomWidth,
-      roomLength,
-      roomHeight,
-      activeCameraPlan,
-      activeStudentQty,
-      teacherCam,
-      studentCams,
-      s210s,
-      speakers,
-      displays,
-      largeScreen,
-      hub,
-      hubName,
-      displayName,
-      displaySize,
-      showTeacherCam,
-      showStudentCam,
-      showS210,
-      showSpeakers,
-      showDisplays,
-      showLargeScreen,
-      namedHall,
-      preset,
-      qnexModel,
-      standId,
-      furnitureStyle,
-      audioConfig,
-      s210Request: wireless ? { mode: "auto" } : s210Request,
-      displayPlan
+    const currentSnapshot = () => ({
+      ...createPlanSnapshot({
+        projectTitle,
+        lang,
+        roomWidth,
+        roomLength,
+        roomHeight,
+        activeCameraPlan,
+        activeStudentQty,
+        teacherCam,
+        studentCams,
+        s210s,
+        speakers,
+        displays,
+        largeScreen,
+        hub,
+        hubName,
+        displayName,
+        displaySize,
+        showTeacherCam,
+        showStudentCam,
+        showS210,
+        showSpeakers,
+        showDisplays,
+        showLargeScreen,
+        namedHall,
+        preset,
+        qnexModel,
+        standId,
+        furnitureStyle,
+        audioConfig,
+        s210Request: wireless ? { mode: "auto" } : s210Request,
+        displayPlan
+      }),
+      installation,
+      ...qnexModel === "NDP200" && installation.podium && { podium: installation.podium }
     });
+    useLinkedPlan({ lang, dragging: isDragging, read: () => ({ ...currentSnapshot(), preset, projectId }), apply: (data) => {
+      const { room: r, layout: l, visibility: v, cameraPlan: camera } = data;
+      const model = data.qnexModel || "NDP600", config = audioProfile(r, data.audioConfig, model);
+      const style = data.furnitureStyle || FurnitureCatalog.standard.id;
+      const restoredRoom = { ...r, furnitureStyle: style };
+      const name = data.preset || "custom";
+      prevWidthRef.current = r.width;
+      prevLengthRef.current = r.depth;
+      if (roomWidth !== r.width || roomLength !== r.depth || displaySize !== data.displaySize)
+        linkedDisplayKey.current = JSON.stringify([r.width, r.depth, data.displaySize]);
+      previousCameraModels.current = camera;
+      setRoomWidth(r.width);
+      setRoomLength(r.depth);
+      setRoomHeight(r.height);
+      setFurnitureStyle(style);
+      setNamedHall(Boolean(data.namedHall));
+      setPreset(name);
+      if (data.projectId) setProjectId(data.projectId);
+      setInstallation(data.installation || {});
+      setProjectTitle(data.projectTitle);
+      setQnexModel(model);
+      setStandId(data.standId);
+      setHub(l.hub);
+      setHubName(data.hubName);
+      setDisplayName(data.displayName);
+      setDisplaySize(data.displaySize);
+      setDisplays(l.displays);
+      setLargeScreen(l.largeScreen);
+      setDisplayPlan(data.displayPlan || null);
+      setCameraPackage(camera.teacher === "CV210" ? "CV210" : "CV870");
+      setLongDistanceCameras(camera);
+      setTeacherCam(l.teacherCam);
+      setStudentCams(l.studentCams);
+      setAudioConfig({ ...emptyAudioConfig(), ...config });
+      setS210Request(data.s210Request || { mode: "auto" });
+      const wireless2 = config.pickupMode === "wireless";
+      if (!wireless2) setS210s(l.s210s);
+      setStudentEdits(wireless2 ? { room: restoredRoom, studentPickup: config.studentPickup, count: config.studentCount, mics: l.s210s } : null);
+      const fixed = config.speakerModel === EBS630 || name === "hall26x15";
+      if (!fixed) setSpeakers(l.speakers);
+      setManualSpeakers(fixed ? { room: restoredRoom, model: config.speakerModel, preset: name, points: l.speakers } : null);
+      setShowTeacherCam(v.teacher);
+      setShowStudentCam(v.student);
+      setShowSpeakers(v.speaker);
+      setShowS210(v.s210);
+      setShowDisplays(v.display);
+      setShowLargeScreen(v.ifp);
+      setIsDragging(null);
+      setThreeDError("");
+    } });
     const handleOpen3D = () => {
       if (screenError) {
         setThreeDError(screenError);
@@ -6559,7 +6801,7 @@
       moveDisplay,
       setLargeScreen,
       speakers,
-      setSpeakers,
+      setSpeakers: moveSpeakers,
       displays,
       setDisplays
     });
@@ -6578,6 +6820,9 @@
       saveProject,
       openProject,
       openEngineering,
+      layers,
+      setLayers,
+      installation,
       audioPlan,
       audioConfig,
       setAudioConfig,
@@ -6594,7 +6839,11 @@
       standId,
       setStandId,
       furnitureStyle,
-      setFurnitureStyle,
+      setFurnitureStyle: (value) => {
+        setFurnitureStyle(value);
+        setManualSpeakers(null);
+        setStudentEdits(null);
+      },
       activeStudentQty,
       studentCams,
       cameraBomLines,
@@ -6619,7 +6868,8 @@
       handleOpen3D,
       handlePresetChange,
       handleRecalculate,
-      handleS210CountChange,
+      s210Draft,
+      setS210Draft,
       handleToggleS210Facing,
       hub,
       hubName,
@@ -6708,12 +6958,16 @@
       vbH,
       vbW
     };
+    view.setSpeakerModel = (model) => {
+      setManualSpeakers(null);
+      setAudioConfig((c) => ({ ...c, speakerModel: model }));
+    };
     view.quote = quotationForPlan(view);
     window.currentLcsQuote = view.quote;
-    return /* @__PURE__ */ React.createElement(AppContext.Provider, { value: view }, /* @__PURE__ */ React.createElement("div", { "data-theme": themeKey, className: `lcs-app flex flex-col h-screen overflow-hidden select-none ${th.appBg} ${th.text}`, onMouseMove: handleMouseMove }, /* @__PURE__ */ React.createElement(Controls, { key: `controls-${resetKey}`, heading: projectTitle === defaultProjectTitle ? "LCS 2D" : projectTitle }, /* @__PURE__ */ React.createElement(LongDistancePanel, null), /* @__PURE__ */ React.createElement(RoomCanvas, { key: `canvas-${resetKey}` })), /* @__PURE__ */ React.createElement("footer", { className: "mt-2 text-center flex-shrink-0 pointer-events-none" }, /* @__PURE__ */ React.createElement("p", { className: `${th.subText} text-[10px] italic opacity-80 px-4` }, t.disclaimer))));
+    return /* @__PURE__ */ React.createElement(AppContext.Provider, { value: view }, /* @__PURE__ */ React.createElement("div", { "data-theme": themeKey, className: `lcs-app flex flex-col h-screen overflow-hidden select-none ${th.appBg} ${th.text}`, onMouseMove: handleMouseMove }, /* @__PURE__ */ React.createElement(Controls, { heading: projectTitle === defaultProjectTitle ? "LCS 2D" : projectTitle }, /* @__PURE__ */ React.createElement(LongDistancePanel, null), /* @__PURE__ */ React.createElement(RoomCanvas, { key: `canvas-${resetKey}` })), /* @__PURE__ */ React.createElement("footer", { className: "mt-2 text-center flex-shrink-0 pointer-events-none" }, /* @__PURE__ */ React.createElement("p", { className: `${th.subText} text-[10px] italic opacity-80 px-4` }, t.disclaimer))));
   };
 
-  // ../shared-planning/catalog/wiring/standard.js
+  // ../shared/planning/catalog/wiring/standard.js
   (function() {
     const cables = {
       lan: { name: "LAN / Ethernet / PoE+", label: "LAN / Ethernet", color: "#0074D9", media: ["ethernet", "lan", "poe", "poe+", "poe++"] },
@@ -6732,8 +6986,8 @@
       for (const medium of [...style.media, style.label, style.name]) byMedium.set(medium.toLowerCase(), style);
     }
     function cableStyle2(medium) {
-      const key = medium.trim().toLowerCase();
-      return byMedium.get(key) || { id: "custom:" + key, label: medium, color: "#596776", custom: true };
+      const key2 = medium.trim().toLowerCase();
+      return byMedium.get(key2) || { id: "custom:" + key2, label: medium, color: "#596776", custom: true };
     }
     globalThis.QnexWiring = { cables, wireless, cableStyle: cableStyle2 };
   })();
@@ -6759,20 +7013,20 @@
       groups.get(group).push(c);
     }
     function endName(end2) {
-      const d = devices.get(end2.instanceId), id = d.legacyId || d.instanceId;
+      const d = devices.get(end2.instanceId), id = audioText(d.legacyId || d.instanceId);
       if (d.role === "teacher") return getDeviceModel(d.modelId).label + " \xB7 " + t("\u6559\u5E08\u673A", "Teacher");
       if (d.role === "student") return getDeviceModel(d.modelId).label + " \xB7 " + t("\u5B66\u751F\u673A ", "Student ") + id.split("-").pop();
       if (d.role === "ifp") return t("\u524D\u65B9\u4E92\u52A8\u5C4F", "Front IFP") + " \xB7 " + id;
       if (d.role === "speaker" || d.role === "s210" || d.role === "display") return id;
-      return d.modelId === "site.switch" ? id : getDeviceModel(d.modelId).label;
+      return d.modelId === "site.switch" ? id : audioText(getDeviceModel(d.modelId).label);
     }
     function end(point) {
       return /* @__PURE__ */ React.createElement("span", { className: "wire-end" }, /* @__PURE__ */ React.createElement("b", null, endName(point)), /* @__PURE__ */ React.createElement("small", null, point.portKey || "\u2014"));
     }
-    return /* @__PURE__ */ React.createElement("section", { className: "wiring-overview" }, /* @__PURE__ */ React.createElement("div", { className: "eng-section-title" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, t("10 \xD7 8 m \u6559\u5BA4\u63A5\u7EBF\u603B\u89C8", "10 \xD7 8 m classroom wiring")), /* @__PURE__ */ React.createElement("p", null, links.length, t(" \u6839\u7269\u7406\u7EBF\u7F06", " physical cables"), " \xB7 ", t("\u5DF2\u63A5\u8BBE\u5907 ", "Connected devices "), active.filter((d) => wired.has(d.instanceId)).length, " / ", active.length)), /* @__PURE__ */ React.createElement("button", { id: "show-port-diagram", onClick: showPorts }, t("\u67E5\u770B\u6216\u8C03\u6574\u7AEF\u53E3\u56FE", "View or edit port diagram"))), /* @__PURE__ */ React.createElement("div", { className: "wire-groups" }, Array.from(groups, ([group, rows]) => /* @__PURE__ */ React.createElement("section", { key: group }, /* @__PURE__ */ React.createElement("h3", null, group), rows.map((c) => /* @__PURE__ */ React.createElement("div", { className: "wire-row", key: c.connectionId, "data-wire": c.connectionId }, end(c.from), /* @__PURE__ */ React.createElement("span", { className: "wire-line", "aria-label": c.medium, style: { borderColor: QnexWiring.cableStyle(c.medium).color } }), end(c.to)))))), pending.length > 0 && /* @__PURE__ */ React.createElement("p", null, t("\u5F85\u63A5\u8BBE\u5907\uFF1A", "Awaiting connection: "), pending.map((d) => d.legacyId || d.instanceId).join(" \xB7 ")));
+    return /* @__PURE__ */ React.createElement("section", { className: "wiring-overview" }, /* @__PURE__ */ React.createElement("div", { className: "eng-section-title" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, t("10 \xD7 8 m \u6559\u5BA4\u63A5\u7EBF\u603B\u89C8", "10 \xD7 8 m classroom wiring")), /* @__PURE__ */ React.createElement("p", null, links.length, t(" \u6839\u7269\u7406\u7EBF\u7F06", " physical cables"), " \xB7 ", t("\u5DF2\u63A5\u8BBE\u5907 ", "Connected devices "), active.filter((d) => wired.has(d.instanceId)).length, " / ", active.length)), /* @__PURE__ */ React.createElement("button", { id: "show-port-diagram", onClick: showPorts }, t("\u67E5\u770B\u6216\u8C03\u6574\u7AEF\u53E3\u56FE", "View or edit port diagram"))), /* @__PURE__ */ React.createElement("div", { className: "wire-groups" }, Array.from(groups, ([group, rows]) => /* @__PURE__ */ React.createElement("section", { key: group }, /* @__PURE__ */ React.createElement("h3", null, group), rows.map((c) => /* @__PURE__ */ React.createElement("div", { className: "wire-row", key: c.connectionId, "data-wire": c.connectionId }, end(c.from), /* @__PURE__ */ React.createElement("span", { className: "wire-line", "aria-label": c.medium, style: { borderColor: QnexWiring.cableStyle(c.medium).color } }), end(c.to)))))), pending.length > 0 && /* @__PURE__ */ React.createElement("p", null, t("\u5F85\u63A5\u8BBE\u5907\uFF1A", "Awaiting connection: "), pending.map((d) => audioText(d.legacyId || d.instanceId)).join(" \xB7 ")));
   }
 
-  // ../shared-planning/engineering.js
+  // ../shared/planning/engineering.js
   var noReserve = { percent: 0, fixedM: 0, order: "percent-first" };
   var toleranceM = 1e-6;
   var axes = ["x", "y", "z"];
@@ -6856,7 +7110,7 @@
     route.status = "planned";
   }
 
-  // ../shared-planning/engineering-bom.js
+  // ../shared/planning/engineering-bom.js
   var keyOf = (...parts) => JSON.stringify(parts);
   var millimetres = (n) => Number(n.toFixed(3));
   function displayModel(device, project) {
@@ -6914,13 +7168,13 @@
     const t = (cn, en) => zh ? cn : en;
     const includes = (id) => !roomId2 || id === roomId2;
     const lines = /* @__PURE__ */ new Map(), devices = [], cables = [], materials = [], byMedium = /* @__PURE__ */ new Map();
-    function add(key, model, quantity, unit, description, imageKey) {
-      const group = keyOf(key, quantity === null);
+    function add(key2, model, quantity, unit, description, imageKey) {
+      const group = keyOf(key2, quantity === null);
       if (lines.has(group)) {
         const row = lines.get(group);
         if (quantity !== null) row.quantity += quantity;
       } else {
-        lines.set(group, { key, model, quantity, unit, description, imageKey });
+        lines.set(group, { key: key2, model, quantity, unit, description, imageKey });
       }
     }
     const deviceById = new Map(project.devices.map((d) => [d.instanceId, d]));
@@ -6951,8 +7205,8 @@
       const unit = policy ? fixed ? t("\u6839", "ea") : "m" : "\u2014";
       const name = policy ? label + (fixed ? " \xB7 " + policy.lengthM + " m" : t(" \xB7 \u6309\u7C73", " \xB7 bulk")) : label;
       const rule = policy?.kind === "bulk" && policy.stepM ? t("\u6BCF\u6839\u5411\u4E0A\u53D6\u6574\u81F3 ", "Round each cut up to ") + policy.stepM + " m" : "";
-      const key = keyOf("cable", medium, policy?.kind || "pending", fixed ? policy.lengthM : null);
-      add(key, name, q.quantity, unit, q.quantity === null ? t("\u91C7\u8D2D\u6570\u91CF\u5F85\u786E\u8BA4\uFF0C\u89C1\u7EBF\u7F06\u660E\u7EC6", "Quantity pending; see cable schedule") : t("\u5DE5\u7A0B\u7EBF\u7F06", "Project cable"));
+      const key2 = keyOf("cable", medium, policy?.kind || "pending", fixed ? policy.lengthM : null);
+      add(key2, name, q.quantity, unit, q.quantity === null ? t("\u91C7\u8D2D\u6570\u91CF\u5F85\u786E\u8BA4\uFF0C\u89C1\u7EBF\u7F06\u660E\u7EC6", "Quantity pending; see cable schedule") : t("\u5DE5\u7A0B\u7EBF\u7F06", "Project cable"));
       cables.push([
         room,
         c.connectionId,
@@ -7011,7 +7265,7 @@
     const cable = connections.find((c) => c.connectionId === id) || connections[0];
     const [kind, setKind] = React.useState(cable?.purchase?.kind || "");
     if (!cable) return null;
-    const endpoint = (e) => (project.devices.find((d) => d.instanceId === e.instanceId)?.legacyId || e.instanceId) + " / " + (e.portKey || "\u2014");
+    const endpoint = (e) => audioText(project.devices.find((d) => d.instanceId === e.instanceId)?.legacyId || e.instanceId) + " / " + (e.portKey || "\u2014");
     function select(next) {
       setId(next);
       setKind(connections.find((c) => c.connectionId === next)?.purchase?.kind || "");
@@ -7100,7 +7354,7 @@
   function EngineeringBom({ project, save, t, zh, freshId: freshId2, onError }) {
     const [roomId2, setRoomId] = React.useState("");
     const [busy, setBusy] = React.useState(false);
-    const report = React.useMemo(() => engineeringBom(project, roomId2, zh), [project, roomId2, zh]);
+    const report = React.useMemo(() => customerBom(engineeringBom(project, roomId2, zh), zh ? "zh" : "en"), [project, roomId2, zh]);
     let totals, amountError;
     try {
       totals = window.Quotation.pricedTotals(report);
@@ -7152,7 +7406,7 @@
   // src/components/EngineeringInputs.jsx
   var suggestedMedia = [...Object.values(globalThis.QnexWiring.cables).map((style) => style.media[0]), "rs485", "fiber"];
   function deviceName(d) {
-    return getDeviceModel(d.modelId).label + " \xB7 " + (d.legacyId || d.instanceId);
+    return audioText(getDeviceModel(d.modelId).label + " \xB7 " + (d.legacyId || d.instanceId));
   }
   function Coordinates({ label, value, onChange, unit, prefix }) {
     return /* @__PURE__ */ React.createElement("fieldset", { className: "eng-coords" }, /* @__PURE__ */ React.createElement("legend", null, label, " (", unit, ")"), ["x", "y", "z"].map((axis) => /* @__PURE__ */ React.createElement("label", { key: axis }, axis.toUpperCase(), axis === "y" ? " \u2191" : "", /* @__PURE__ */ React.createElement(
@@ -7183,9 +7437,9 @@
     const zero = { x: 0, y: 0, z: 0 };
     const [offset, setOffset] = React.useState(() => scaledFields(null, factor));
     const ports = instancePorts(device);
-    function selectPort(key) {
-      setPortKey(key);
-      const existing = ports.find((p) => p.portKey === key);
+    function selectPort(key2) {
+      setPortKey(key2);
+      const existing = ports.find((p) => p.portKey === key2);
       if (existing) setMedium(existing.medium);
       setOffset(scaledFields(existing?.offsetM, factor));
     }
@@ -7195,11 +7449,11 @@
     function savePort() {
       const typed = portKey.trim();
       const match = ports.find((p) => p.portKey === typed) || ports.find((p) => p.portKey.toLowerCase() === typed.toLowerCase());
-      const key = match?.portKey || typed;
+      const key2 = match?.portKey || typed;
       update((d) => {
-        if (!key || !medium.trim()) throw new Error("portName");
-        const surveyed = { portKey: key, medium: medium.trim().toLowerCase(), offsetM: readFields(offset, factor) };
-        d.sitePorts = [...(d.sitePorts || []).filter((p) => p.portKey !== key), surveyed];
+        if (!key2 || !medium.trim()) throw new Error("portName");
+        const surveyed = { portKey: key2, medium: medium.trim().toLowerCase(), offsetM: readFields(offset, factor) };
+        d.sitePorts = [...(d.sitePorts || []).filter((p) => p.portKey !== key2), surveyed];
       });
     }
     return /* @__PURE__ */ React.createElement("div", { className: "eng-stack" }, /* @__PURE__ */ React.createElement(Coordinates, { prefix: "install", label: zh ? "\u5B89\u88C5\u70B9" : "Installation point", value: position, onChange: setPosition, unit }), /* @__PURE__ */ React.createElement("button", { id: "apply-install", onClick: () => update((d) => {
@@ -7354,14 +7608,14 @@
               }
             }
           },
-          /* @__PURE__ */ React.createElement("title", null, device.legacyId || device.instanceId)
+          /* @__PURE__ */ React.createElement("title", null, audioText(device.legacyId || device.instanceId, zh ? "zh" : "en"))
         );
       }),
       /* @__PURE__ */ React.createElement("text", { x: "18", y: "20", fill: "#405b66", fontSize: "13" }, view === "plan" ? "X / Z" : view === "side" ? "Z / Y" : view === "front" ? "X / Y" : "X / Y / Z")
     ), /* @__PURE__ */ React.createElement("div", { className: "eng-inline" }, /* @__PURE__ */ React.createElement("span", null, zh ? "\u5BBD \xD7 \u6DF1 \xD7 \u9AD8" : "W \xD7 D \xD7 H", "\u3000", [w, d, h].map(fmt).join(" \xD7 "), " ", unit), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: walls, onChange: (e) => setWalls(e.target.checked) }), zh ? "\u900F\u660E\u5899" : "Walls"), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: ceiling, onChange: (e) => setCeiling(e.target.checked) }), zh ? "\u540A\u9876" : "Ceiling")));
   }
 
-  // ../shared-planning/catalog/wiring/routing.js
+  // ../shared/planning/catalog/wiring/routing.js
   (() => {
     const pitch = 14;
     const horizontal = 3, vertical = 12;
@@ -7458,12 +7712,12 @@
             const next = neighbors[dir], axis = dir >> 1, mask = axis ? vertical : horizontal;
             if (next < 0 || blocked[next] || next !== goal && reserved.has(next)) continue;
             if (occupied[n] & mask || occupied[next] & mask) continue;
-            const q = point(next), key = next * 2 + axis;
+            const q = point(next), key2 = next * 2 + axis;
             const score = item.cost + distance2(p, q) + (axis !== item.key % 2 ? 24 : 0) + (occupied[next] ? 90 : 0);
-            if (score >= (cost.get(key) ?? Infinity)) continue;
-            cost.set(key, score);
-            prev.set(key, item.key);
-            enqueue(heap, { key, cost: score, rank: score + distance2(q, end) });
+            if (score >= (cost.get(key2) ?? Infinity)) continue;
+            cost.set(key2, score);
+            prev.set(key2, item.key);
+            enqueue(heap, { key: key2, cost: score, rank: score + distance2(q, end) });
           }
         }
         if (finish === void 0) continue;
@@ -7627,15 +7881,15 @@
     const banks = new Map(project.devices.map((d) => [d.instanceId, showPorts ? portsByDevice.get(d.instanceId).map((port) => ({ port })) : []]));
     const connections = [];
     function addWire(record, i, logical) {
-      const key = logical ? "S" + (i + 1) : cableNumber(i);
+      const key2 = logical ? "S" + (i + 1) : cableNumber(i);
       function terminal(end) {
         const bank = banks.get(end.instanceId);
         let index = logical ? -1 : bank.findIndex((cell) => cell.port && cell.port.portKey === end.portKey);
         if (index < 0) index = bank.push({ label: logical ? record.signalType || label("\u4FE1\u53F7", "Signal") : label("\u7AEF\u53E3\u5F85\u5B9A", "TBD") }) - 1;
-        bank[index].key = key;
+        bank[index].key = key2;
         return { id: end.instanceId, index };
       }
-      connections.push({ record, key, logical, from: terminal(record.from), to: terminal(record.to) });
+      connections.push({ record, key: key2, logical, from: terminal(record.from), to: terminal(record.to) });
     }
     if (showPorts) cables.forEach((c, i) => addWire(c, i, false));
     if (showSignals) flows.forEach((f, i) => addWire(f, i, true));
@@ -7691,7 +7945,7 @@
     const endpointName = (end, compact = false) => {
       const d = project.devices.find((d2) => d2.instanceId === end.instanceId);
       const camera = cameraLabel(d, label);
-      let name = d.legacyId || d.instanceId;
+      let name = audioText(d.legacyId || d.instanceId);
       if (camera) name = getDeviceModel(d.modelId).label + " \xB7 " + camera;
       if (d.role === "ifp") name = label("\u524D\u65B9\u4E92\u52A8\u5C4F", "Front IFP") + " \xB7 " + name;
       if (d.modelId === "qnex.lcs810-gen2" || d.modelId === "qnex.ndp600") name = getDeviceModel(d.modelId).label;
@@ -7826,15 +8080,15 @@
       const pos = offset(event, g);
       if (save && Math.hypot(pos.x - g.origin.x, pos.y - g.origin.y) > 2) savePosition(g.id, pos);
     }
-    function edge({ record, key, logical }) {
+    function edge({ record, key: key2, logical }) {
       const id = logical ? record.flowId : record.connectionId;
       const selected = logical ? flow?.flowId === id : route?.connectionId === id;
       const style = logical ? null : cableStyle(record.medium);
       const color = logical ? inks.signal : style.color;
       const name = logical ? record.signalType || record.flowId : style.label;
-      const { path } = geometry.get(key);
+      const { path } = geometry.get(key2);
       const click = () => logical ? selectFlow(id) : selectCable(id);
-      return /* @__PURE__ */ React.createElement("g", { key, "data-wire-number": key, "data-edge": id, "data-kind": logical ? "signal" : "physical", "data-medium": style?.id, onClick: click, style: { cursor: "pointer" } }, /* @__PURE__ */ React.createElement("title", null, key + " \xB7 " + name + " \xB7 " + endpointName(record.from) + (logical ? " \u2192 " : " \u2014 ") + endpointName(record.to) + " \xB7 " + id), /* @__PURE__ */ React.createElement("path", { d: path, stroke: "transparent", strokeWidth: "15", fill: "none" }), logical ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("path", { d: path, stroke: "#fbfcfc", strokeWidth: selected ? 6.5 : 5.5, fill: "none" }), /* @__PURE__ */ React.createElement("path", { d: path, stroke: color, strokeWidth: selected ? 3.1 : 2, fill: "none", strokeDasharray: "5 4", markerEnd: "url(#signal-arrow)" })) : cableStrokes(style, selected).map((stroke, i) => /* @__PURE__ */ React.createElement("path", { key: i, d: path, stroke: stroke.color, strokeWidth: stroke.width, fill: "none" })));
+      return /* @__PURE__ */ React.createElement("g", { key: key2, "data-wire-number": key2, "data-edge": id, "data-kind": logical ? "signal" : "physical", "data-medium": style?.id, onClick: click, style: { cursor: "pointer" } }, /* @__PURE__ */ React.createElement("title", null, key2 + " \xB7 " + name + " \xB7 " + endpointName(record.from) + (logical ? " \u2192 " : " \u2014 ") + endpointName(record.to) + " \xB7 " + id), /* @__PURE__ */ React.createElement("path", { d: path, stroke: "transparent", strokeWidth: "15", fill: "none" }), logical ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("path", { d: path, stroke: "#fbfcfc", strokeWidth: selected ? 6.5 : 5.5, fill: "none" }), /* @__PURE__ */ React.createElement("path", { d: path, stroke: color, strokeWidth: selected ? 3.1 : 2, fill: "none", strokeDasharray: "5 4", markerEnd: "url(#signal-arrow)" })) : cableStrokes(style, selected).map((stroke, i) => /* @__PURE__ */ React.createElement("path", { key: i, d: path, stroke: stroke.color, strokeWidth: stroke.width, fill: "none" })));
     }
     return /* @__PURE__ */ React.createElement("section", { className: "topo-diagram" }, /* @__PURE__ */ React.createElement("div", { className: "eng-section-title" }, /* @__PURE__ */ React.createElement("div", { className: "topo-heading" }, /* @__PURE__ */ React.createElement("h2", null, showPorts ? label("\u8BBE\u5907\u7AEF\u53E3\u56FE", "Device port diagram") : label("\u903B\u8F91\u4FE1\u53F7\u56FE", "Signal flow diagram")), showOverview && /* @__PURE__ */ React.createElement("button", { type: "button", className: "topo-back", onClick: showOverview }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2190 "), label("\u8FD4\u56DE\u63A5\u7EBF\u603B\u89C8", "Back to wiring overview"))), /* @__PURE__ */ React.createElement("div", { className: "eng-inline" }, ["svg", "png"].map((format) => /* @__PURE__ */ React.createElement(
       "button",
@@ -7848,7 +8102,7 @@
     )))), /* @__PURE__ */ React.createElement("div", { className: "eng-inline topo-options" }, /* @__PURE__ */ React.createElement("select", { "aria-label": label("\u8FDE\u7EBF\u56FE\u5C42", "Connection layer"), id: "topology-layer", value: layer, onChange: (e) => {
       cancelPairing();
       setLayer(e.target.value);
-    } }, [["both", "\u7269\u7406\u7EBF\u4E0E\u4FE1\u53F7", "Cables and signals"], ["physical", "\u7269\u7406\u7EBF", "Physical cables"], ["signal", "\u903B\u8F91\u4FE1\u53F7", "Logical signals"]].map(([key, cn, en]) => /* @__PURE__ */ React.createElement("option", { key, value: key }, label(cn, en)))), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "checkbox", id: "topology-all", checked: all, onChange: (e) => setAll(e.target.checked) }), label("\u663E\u793A\u5168\u90E8\u8BBE\u5907", "All devices")), /* @__PURE__ */ React.createElement("button", { id: "topology-auto", onClick: () => mutate((p) => {
+    } }, [["both", "\u7269\u7406\u7EBF\u4E0E\u4FE1\u53F7", "Cables and signals"], ["physical", "\u7269\u7406\u7EBF", "Physical cables"], ["signal", "\u903B\u8F91\u4FE1\u53F7", "Logical signals"]].map(([key2, cn, en]) => /* @__PURE__ */ React.createElement("option", { key: key2, value: key2 }, label(cn, en)))), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "checkbox", id: "topology-all", checked: all, onChange: (e) => setAll(e.target.checked) }), label("\u663E\u793A\u5168\u90E8\u8BBE\u5907", "All devices")), /* @__PURE__ */ React.createElement("button", { id: "topology-auto", onClick: () => mutate((p) => {
       for (const d of p.devices) delete d.topologyPosition;
     }) }, label("\u81EA\u52A8\u5E03\u5C40", "Auto layout")), /* @__PURE__ */ React.createElement("button", { id: "topology-add-switch", onClick: () => {
       setNotice("");
@@ -7901,8 +8155,8 @@
           /* @__PURE__ */ React.createElement("rect", { width: cardWidth, height: heightOf(d.instanceId), rx: "9", fill: "white", stroke: selected ? "#187e75" : "#a4b9bc", strokeWidth: selected ? 2.5 : 1.4 }),
           /* @__PURE__ */ React.createElement("rect", { x: "12", y: "14", width: "35", height: "35", rx: "8", fill: "#e4f2f0" }),
           /* @__PURE__ */ React.createElement("path", { d: icons[iconFor(d)], transform: "translate(18 21)", stroke: "#24665e", strokeWidth: "1.6", strokeLinejoin: "round", fill: "none" }),
-          /* @__PURE__ */ React.createElement("text", { x: "56", y: "24", fill: inks.node, fontSize: "16", fontWeight: "650" }, short(d.role === "ifp" ? label("\u524D\u65B9\u4E92\u52A8\u5C4F \xB7 IFP", "Front IFP") : d.modelId === "site.switch" ? label("\u4EA4\u6362\u673A", "Network switch") : getDeviceModel(d.modelId).label, 20)),
-          /* @__PURE__ */ React.createElement("text", { x: "56", y: "44", fill: "#4c6571", fontSize: "12" }, short(cameraLabel(d, label) || d.legacyId || d.instanceId, 26)),
+          /* @__PURE__ */ React.createElement("text", { x: "56", y: "24", fill: inks.node, fontSize: "16", fontWeight: "650" }, short(d.role === "ifp" ? label("\u524D\u65B9\u4E92\u52A8\u5C4F \xB7 IFP", "Front IFP") : d.modelId === "site.switch" ? label("\u4EA4\u6362\u673A", "Network switch") : audioText(getDeviceModel(d.modelId).label), 20)),
+          /* @__PURE__ */ React.createElement("text", { x: "56", y: "44", fill: "#4c6571", fontSize: "12" }, short(cameraLabel(d, label) || audioText(d.legacyId || d.instanceId), 26)),
           banks.get(d.instanceId).map((cell, i) => cell.port ? portChip(d, cell.port, i, cell.key) : /* @__PURE__ */ React.createElement("g", { key: cell.key + "-" + i, transform: "translate(0 " + (chipY(i) + 15) + ")" }, /* @__PURE__ */ React.createElement("path", { d: i % 2 ? "M188 0H230" : "M0 0H42", stroke: inks.node, strokeDasharray: "3 2" }), /* @__PURE__ */ React.createElement("text", { x: i % 2 ? 183 : 47, y: "4", textAnchor: i % 2 ? "end" : "start", fill: inks.node, fontSize: "11" }, cell.key + " " + short(cell.label, 10)))),
           !banks.get(d.instanceId).length && /* @__PURE__ */ React.createElement("text", { x: "14", y: "65", fill: "#536a73", fontSize: "12" }, short(ports || label("\u53EF\u5728\u5DE5\u7A0B\u5E03\u7EBF\u4E2D\u6DFB\u52A0\u7AEF\u53E3", "Add ports in engineering"), 32))
         );
@@ -7922,7 +8176,7 @@
         fontFamily: "Segoe UI, Microsoft YaHei, sans-serif"
       },
       /* @__PURE__ */ React.createElement("use", { href: "#topology-drawing" })
-    ), connections.length > 0 && /* @__PURE__ */ React.createElement("section", { className: "topo-paper-list" }, /* @__PURE__ */ React.createElement("h2", null, project.source.snapshot.projectTitle + " \xB7 " + label("\u63A5\u7EBF\u660E\u7EC6", "Connection list")), /* @__PURE__ */ React.createElement("table", null, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, [label("\u7F16\u53F7", "ID"), label("\u7C7B\u578B", "Type"), label("\u8D77\u70B9\u7AEF\u53E3", "From"), label("\u7EC8\u70B9\u7AEF\u53E3", "To"), label("\u73B0\u573A\u8DEF\u5F84", "Site route")].map((h) => /* @__PURE__ */ React.createElement("th", { key: h }, h)))), /* @__PURE__ */ React.createElement("tbody", null, connections.map(({ key, record, logical }) => /* @__PURE__ */ React.createElement("tr", { key }, /* @__PURE__ */ React.createElement("th", null, key), /* @__PURE__ */ React.createElement("td", null, logical ? record.signalType : cableStyle(record.medium).label), /* @__PURE__ */ React.createElement("td", null, endpointName(record.from)), /* @__PURE__ */ React.createElement("td", null, endpointName(record.to)), /* @__PURE__ */ React.createElement("td", null, logical ? "\u2014" : estimatedLength(record)))))))), device && /* @__PURE__ */ React.createElement("details", { className: "topo-inspector" }, /* @__PURE__ */ React.createElement("summary", null, label("\u8BBE\u5907\u8BE6\u60C5", "Device details")), /* @__PURE__ */ React.createElement("label", null, label("\u8BBE\u5907\u5B9E\u4F8B", "Device instance"), /* @__PURE__ */ React.createElement(
+    ), connections.length > 0 && /* @__PURE__ */ React.createElement("section", { className: "topo-paper-list" }, /* @__PURE__ */ React.createElement("h2", null, project.source.snapshot.projectTitle + " \xB7 " + label("\u63A5\u7EBF\u660E\u7EC6", "Connection list")), /* @__PURE__ */ React.createElement("table", null, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, [label("\u7F16\u53F7", "ID"), label("\u7C7B\u578B", "Type"), label("\u8D77\u70B9\u7AEF\u53E3", "From"), label("\u7EC8\u70B9\u7AEF\u53E3", "To"), label("\u73B0\u573A\u8DEF\u5F84", "Site route")].map((h) => /* @__PURE__ */ React.createElement("th", { key: h }, h)))), /* @__PURE__ */ React.createElement("tbody", null, connections.map(({ key: key2, record, logical }) => /* @__PURE__ */ React.createElement("tr", { key: key2 }, /* @__PURE__ */ React.createElement("th", null, key2), /* @__PURE__ */ React.createElement("td", null, logical ? record.signalType : cableStyle(record.medium).label), /* @__PURE__ */ React.createElement("td", null, endpointName(record.from)), /* @__PURE__ */ React.createElement("td", null, endpointName(record.to)), /* @__PURE__ */ React.createElement("td", null, logical ? "\u2014" : estimatedLength(record)))))))), device && /* @__PURE__ */ React.createElement("details", { className: "topo-inspector" }, /* @__PURE__ */ React.createElement("summary", null, label("\u8BBE\u5907\u8BE6\u60C5", "Device details")), /* @__PURE__ */ React.createElement("label", null, label("\u8BBE\u5907\u5B9E\u4F8B", "Device instance"), /* @__PURE__ */ React.createElement(
       "select",
       {
         id: "topology-device",
@@ -7937,7 +8191,7 @@
   }
 
   // src/components/TopologySignals.jsx
-  var idOf = (d) => d.legacyId || d.instanceId;
+  var idOf = (d) => audioText(d.legacyId || d.instanceId);
   function portLabel(project, end) {
     const device = project.devices.find((d) => d.instanceId === end.instanceId);
     return (device ? idOf(device) : end.instanceId) + " / " + (end.portKey || "\u2014");
@@ -8060,7 +8314,7 @@
         r.status = "needs-review";
       });
     }
-    return /* @__PURE__ */ React.createElement("section", { className: "eng-stack" }, /* @__PURE__ */ React.createElement("h2", null, label("\u8DEF\u5F84\u4E0E\u9884\u7559", "Path and reserve")), /* @__PURE__ */ React.createElement("output", { id: "route-status", "data-state": route.status }, route.status === "planned" && report.confirmed ? label("\u5DF2\u786E\u8BA4", "Confirmed") : route.status === "unplanned" ? label("\u672A\u89C4\u5212", "Unplanned") : label("\u5F85\u590D\u6838", "Needs review")), report.issues.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "eng-note" }, report.issues.map((key) => issuesText[key][zh ? 0 : 1]).join(" \xB7 ")), report.repeated && /* @__PURE__ */ React.createElement("p", { className: "eng-note" }, label("\u6709\u91CD\u5408\u8282\u70B9\uFF0C\u76F8\u5E94\u6BB5\u6309 0 \u8BA1\u3002", "Coincident nodes contribute zero to their segment.")), /* @__PURE__ */ React.createElement("div", { className: "eng-inline" }, /* @__PURE__ */ React.createElement("button", { id: "align-route", disabled: !canAlign, onClick: () => modify((r, p) => alignRoute(p, r)) }, hasPath ? label("\u6309\u5F53\u524D\u7AEF\u53E3\u66F4\u65B0\u7AEF\u70B9", "Realign endpoints") : label("\u5B9A\u4F4D\u4E24\u7AEF\uFF0C\u5F00\u59CB\u5E03\u7EBF", "Locate endpoints and start")), hasPath && /* @__PURE__ */ React.createElement("button", { id: "clear-route", onClick: () => {
+    return /* @__PURE__ */ React.createElement("section", { className: "eng-stack" }, /* @__PURE__ */ React.createElement("h2", null, label("\u8DEF\u5F84\u4E0E\u9884\u7559", "Path and reserve")), /* @__PURE__ */ React.createElement("output", { id: "route-status", "data-state": route.status }, route.status === "planned" && report.confirmed ? label("\u5DF2\u786E\u8BA4", "Confirmed") : route.status === "unplanned" ? label("\u672A\u89C4\u5212", "Unplanned") : label("\u5F85\u590D\u6838", "Needs review")), report.issues.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "eng-note" }, report.issues.map((key2) => issuesText[key2][zh ? 0 : 1]).join(" \xB7 ")), report.repeated && /* @__PURE__ */ React.createElement("p", { className: "eng-note" }, label("\u6709\u91CD\u5408\u8282\u70B9\uFF0C\u76F8\u5E94\u6BB5\u6309 0 \u8BA1\u3002", "Coincident nodes contribute zero to their segment.")), /* @__PURE__ */ React.createElement("div", { className: "eng-inline" }, /* @__PURE__ */ React.createElement("button", { id: "align-route", disabled: !canAlign, onClick: () => modify((r, p) => alignRoute(p, r)) }, hasPath ? label("\u6309\u5F53\u524D\u7AEF\u53E3\u66F4\u65B0\u7AEF\u70B9", "Realign endpoints") : label("\u5B9A\u4F4D\u4E24\u7AEF\uFF0C\u5F00\u59CB\u5E03\u7EBF", "Locate endpoints and start")), hasPath && /* @__PURE__ */ React.createElement("button", { id: "clear-route", onClick: () => {
       if (modify((r) => {
         r.nodesM = [];
         r.status = "unplanned";
@@ -8382,7 +8636,7 @@
       }
     ), /* @__PURE__ */ React.createElement("div", { className: "eng-summary", id: "engineering-summary" }, label("\u5DF2\u786E\u8BA4\u7EBF\u7F06", "Confirmed cables"), "\u3000", confirmed.length, " / ", reports.length, label("\u542B\u9884\u7559\u5408\u8BA1", "Total including reserve"), "\u3000", confirmed.length ? Number((total * (unit === "mm" ? 1e3 : 1)).toFixed(3)) + " " + unit : "\u2014"), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h2", null, label("\u8BBE\u5907\u4E0E\u7AEF\u53E3", "Devices and ports")), /* @__PURE__ */ React.createElement("div", { className: "eng-inline" }, /* @__PURE__ */ React.createElement("label", null, label("\u8BBE\u5907\u5B9E\u4F8B", "Device instance"), /* @__PURE__ */ React.createElement("select", { id: "engineering-device", value: device?.instanceId || "", onChange: (e) => setDeviceId(e.target.value) }, project.devices.map((d) => /* @__PURE__ */ React.createElement("option", { key: d.instanceId, value: d.instanceId }, deviceName(d))))), /* @__PURE__ */ React.createElement("button", { id: "add-switch", onClick: addSwitch }, label("\u6DFB\u52A0\u73B0\u573A\u4EA4\u6362\u673A", "Add site switch"))), device && /* @__PURE__ */ React.createElement(DeviceInstallation, { key: device.instanceId + "-" + unit, device, room, mutate, zh, unit })))), /* @__PURE__ */ React.createElement("div", { className: "eng-right", hidden: topology && !showDetails }, /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h2", null, label("\u7269\u7406\u7EBF\u7F06", "Physical cables")), /* @__PURE__ */ React.createElement("select", { id: "engineering-route", "aria-label": label("\u9009\u62E9\u7EBF\u7F06", "Select cable"), value: routeId, onChange: (e) => selectRoute(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "" }, label("\u65B0\u5EFA\u7EBF\u7F06\u2026", "New cable\u2026")), project.cableRoutes.map((r) => {
       const c = project.physicalConnections.find((c2) => c2.connectionId === r.connectionId);
-      const name = (end) => project.devices.find((d) => d.instanceId === end.instanceId)?.legacyId || end.instanceId;
+      const name = (end) => audioText(project.devices.find((d) => d.instanceId === end.instanceId)?.legacyId || end.instanceId);
       return /* @__PURE__ */ React.createElement("option", { key: r.routeId, value: r.routeId }, name(c.from), " \u2192 ", name(c.to), " \xB7 ", c.medium, " \xB7 ", r.routeId);
     })), !connection && /* @__PURE__ */ React.createElement("p", { className: "eng-help" }, label("\u9009\u62E9\u4E24\u4E2A\u53EF\u8FDE\u63A5\u7684\u7AEF\u53E3\u3002\u73B0\u573A\u81EA\u5B9A\u4E49\u63A5\u53E3\u53EF\u5728\u300C\u8BBE\u5907\u4E0E\u7AEF\u53E3\u300D\u4E2D\u767B\u8BB0\u3002", "Choose compatible ports. Register additional site ports under Devices and ports.")), /* @__PURE__ */ React.createElement(ConnectionForm, { key: routeId + JSON.stringify(connection?.from) + JSON.stringify(connection?.to), project, connection, submit: connect, zh }), connection && /* @__PURE__ */ React.createElement("button", { id: "delete-cable", onClick: deleteCable }, label("\u5220\u9664\u7EBF\u7F06", "Delete cable"))), topology ? /* @__PURE__ */ React.createElement(
       TopologySignals,

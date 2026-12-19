@@ -21,7 +21,7 @@
       <button id="recalculate" class="primary" data-i18n="recalculate">Recalculate</button>
       <button id="reset-plan" type="button" class="reset-button">Reset</button>
     </div>
-    <div class="top-actions"><select id="language" class="language-select" aria-label="Language"><option value="en">English</option></select><button id="export" data-i18n="export">Export PNG</button></div>
+    <div class="top-actions"><div id="dante-views"></div><select id="language" class="language-select" aria-label="Language"><option value="en">English</option></select><button id="export" data-i18n="export">Export PNG</button></div>
   </header>
   <main class="workspace">
     <section class="scene-panel" aria-label="3D room">
@@ -104,7 +104,7 @@
               <label><input type="checkbox" id="volume-animation"><span id="volume-animation-label">Animate waves</span></label>
             </div><p class="microcopy" id="volume-note"></p>
           </section>
-          <section class="coverage-section metrics"><div class="section-heading"><h2 data-i18n="coverage">Ground projection</h2><label class="model-toggle"><input id="floor-projection" type="checkbox"><span data-i18n="projection">2D rule</span></label></div><div id="coverage-stats"></div><p class="microcopy" data-i18n="coverageNote">Projection of the 2D rules, not a validated 3D acoustic simulation.</p></section>
+          <section class="coverage-section metrics"><div class="section-heading"><h2 data-i18n="coverage">Ground projection</h2><label class="model-toggle" hidden><input id="floor-projection" type="checkbox"><span data-i18n="projection">2D rule</span></label></div><div id="coverage-stats"></div><p class="microcopy" data-i18n="coverageNote">Projection of the 2D rules, not a validated 3D acoustic simulation.</p></section>
           <div class="check-grid"><label data-i18n-label="remote"><input type="checkbox" data-kind="remote">Remote pickup</label><label data-i18n-label="pa"><input type="checkbox" data-kind="pa">Local PA pickup</label><label data-i18n-label="speaker"><input type="checkbox" data-kind="speaker">Speaker projection</label></div>
           <p class="microcopy" data-i18n="paNote">M100/M40 do not produce sound. Local PA requires DC20.</p>
           <details class="settings">
@@ -137,9 +137,9 @@
         <section class="card">
           <button id="hall-gallery" type="button" class="reset-demo" hidden>Proposal images</button>
           <label id="proposal-light-option" class="model-toggle" hidden><input id="proposal-light" type="checkbox" checked><span>Proposal lighting</span></label>
-          <label class="model-toggle"><input id="show-models" type="checkbox"><span id="model-caption">Show model numbers</span></label>
+          <label class="model-toggle" hidden><input id="show-models" type="checkbox"><span id="model-caption">Show model numbers</span></label>
           <div class="check-grid"><label><input type="checkbox" data-kind="ifp" checked><span data-i18n="main">IFP</span></label><label><input type="checkbox" data-kind="podium" checked><span data-i18n="podium">Podium</span></label><label><input type="checkbox" data-kind="station" checked><span data-i18n="station">Recording Station</span></label></div>
-          <label class="model-toggle"><input type="checkbox" id="show-recording-cameras" data-kind="camera" checked><span id="recording-camera-label">Recording cameras</span></label>
+          <label class="model-toggle" hidden><input type="checkbox" id="show-recording-cameras" data-kind="camera" checked><span id="recording-camera-label">Recording cameras</span></label>
           <h3 data-i18n="visibility">Visibility</h3><div id="visibility-controls" class="check-grid">
           <label id="feed-option" hidden><input type="checkbox" id="show-student-feed"><span>Student camera preview</span></label>
           <label><input type="checkbox" id="show-labels" checked><span data-i18n="showLabels">Device names</span></label>

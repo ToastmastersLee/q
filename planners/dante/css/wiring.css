@@ -1,5 +1,5 @@
 /* The fixed Smart Classroom preset and its 2D workspace share one live inventory. */
-.workspace-rail .wiring-entry { display:block; padding:7px 3px; border:1px solid var(--border); border-radius:6px; color:var(--text); font-size:12px; text-align:center; line-height:1.4; text-decoration:none; }
+.workspace-more .wiring-entry { display:block; padding:7px 3px; border:1px solid var(--border); border-radius:6px; color:var(--text); font-size:12px; text-align:center; line-height:1.4; text-decoration:none; }
 body.wiring-open { display:block; height:auto; min-height:100vh; overflow:auto; margin:0; padding:0; color:#203747; background:#edf2f3; }
 body.wiring-open > :not(.dante-wiring) { display:none !important; }
 .dante-wiring { width:min(1140px,100%); margin:auto; padding:20px clamp(12px,3vw,40px) 40px; box-sizing:border-box; font:15px/1.45 system-ui,"Microsoft YaHei",sans-serif; color:#203747; }

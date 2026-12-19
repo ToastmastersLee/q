@@ -4,7 +4,7 @@
     async function capture3D(plan) {
         if(!['lcs','dante'].includes(plan.sceneKind)||typeof plan.sceneHash!=='function')throw new Error('Missing 3D plan');
         const packaged=runtimeBase.pathname.includes('/planners/');
-        const path=packaged?`../../demos/${plan.sceneKind}/index.html`:`../${plan.sceneKind==='lcs'?'LCS':'AISpeech'}/three-demo/index.html`;
+        const path=packaged?`../../demos/${plan.sceneKind}/index.html`:`../../${plan.sceneKind==='lcs'?'LCS':'AISpeech'}/three-demo/index.html`;
         const url=new URL(path,runtimeBase);url.searchParams.set('lang','en');url.searchParams.set('quote','ifp86');url.hash=plan.sceneHash();
         const frame=document.createElement('iframe');frame.title='Quotation 3D render';
         frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
@@ -83,7 +83,7 @@
         for (const {title,headers,rows} of tables) {
             const sheet=wb.addWorksheet(title);
             sheet.addRow(headers);
-            sheet.addRows(rows);
+            sheet.addRows(rows.map(row=>row.map(customerText)));
             sheet.getRow(1).font={bold:true};
             headers.forEach((header,i)=>{
                 sheet.getColumn(i+1).width=Math.min(62,Math.max(15,header.length*2+2,...rows.slice(0,100).map(row=>String(row[i] ?? '').length+3)));
@@ -104,7 +104,7 @@
         CPL50:'Q-NEX Room Scheduler', D90:'Q-NEX Dual-Channel Wireless Microphone System',
         '4-Channel Mini Line Mixer':'Four-Channel Audio Mixer', S210:'Ceiling Microphone for Recording',
         A3006:'Recording Audio Processor and Mixer', PS610:'Q-NEX Wall Speaker',
-        'EBS-630':'Takstar Ceiling Speaker', 'EKA-415':'Takstar Four-Channel Power Amplifier',
+        'EBS-630':'Ceiling speaker', 'EKA-415':'4-channel amplifier',
         'External PoE switch':'Network Switch for Cameras', 'Laser projector':'Presentation Projector',
         '200-inch motorized projection screen':'200-inch Motorized Screen',
         M100:'Dante Ceiling Microphone', M40:'Dante Ceiling Microphone', DU11:'Dante Audio Interface',
@@ -112,6 +112,28 @@
         'AIVIS-MT200':'Voice Tracking Controller', 'IRQK-60C':'IQBoard Smart Memo Board Set',
         'E4521 GEN2':'Document Camera', 'SPM-6000F':'Power Sequencer', 'H3C ZX200P-24T2MS-400':'Network Switch'
     };
+    // Reference SKUs stay in project/price data. A vendor photo can contain printed branding.
+    const neutral = {
+        'EBS-630':'Ceiling speaker', 'EKA-415':'4-channel amplifier','FE-224N':'Feedback suppressor',
+        M100:'Dante ceiling microphone A',M40:'Dante ceiling microphone B',DC20:'Dante ceiling speaker',
+        DU11:'Dante audio interface',DP44:'4-channel Dante processor',DP88:'8-channel Dante processor',
+        'H3C ZX200P-24T2MS-400':'Network switch','SPM-6000F':'Power sequencer','AIVIS-MT200':'Voice tracking controller'
+    };
+    function customerText(value) {
+        if (typeof value!=='string') return value;
+        return value.replace(/(?:qnex[.])?EBS-?630|EKA-?415|FE-?224N/gi,
+                m=>neutral[m.replace(/^qnex[.]/i,'').toUpperCase().replace(/^([A-Z]+)-?/,'$1-')])
+            .replace(/\b(?:M100|M40|DC20|DU11|DP44|DP88|SPM-6000F|AIVIS-MT200|H3C ZX200P-24T2MS-400)\b/gi,m=>neutral[m.toUpperCase()])
+            .replace(/(?:takstar|得胜|aispeech)[. ]*/gi,'');
+    }
+    function customerLine(l) {
+        const product = l.customerProduct || productName(l);
+        const model = l.customerModel || customerText(l.model);
+        const masked = model!==l.model || Object.hasOwn(neutral,l.model) || Object.hasOwn(neutral,l.imageKey);
+        return {...l,model:customerText(model),product:customerText(product),
+            description:customerText(l.customerDescription || l.description),
+            imageKey:masked?null:l.imageKey,omitPhoto:masked};
+    }
     function productName(item) {
         if (item.product) return item.product;
         const model=item.model;
@@ -192,7 +214,7 @@
                 if (j===4||j===7) cell.numFmt=currencyFormat;
             });
             salesQuantity(ws,r,l);
-            const asset=productPhoto(l.model);
+            const asset=l.omitPhoto ? null : productPhoto(l.model);
             if (asset) {
                 const pic=new Image(); pic.src=asset; await pic.decode();
                 const scale=Math.min(150/pic.width,92/pic.height);
@@ -200,6 +222,8 @@
                 const offset=(x,y)=>({nativeCol:2,nativeRow:r-1,nativeColOff:Math.round(x*9525),nativeRowOff:Math.round(y*9525)});
                 const x=(px[2]-width)/2, y=(height*4/3-heightPx)/2;
                 ws.addImage(wb.addImage({base64:asset,extension:'png'}),{tl:offset(x,y),br:offset(x+width,y+heightPx),editAs:'oneCell'});
+            } else if (l.omitPhoto) {
+                ws.getCell(r,3).value='—';
             } else {
                 missing.add(l.model);
                 Object.assign(ws.getCell(r,3),{value:'Image pending',font:font(10,false,'62798A')});
@@ -300,6 +324,8 @@
         const engineering=plan?.engineering;
         if (!plan || ![plan.width,plan.depth].every(n=>Number.isFinite(n)&&n>0) ||
             plan.lines.some(l=>!(engineering && l.quantity===null) && (!Number.isFinite(l.quantity)||l.quantity<0))) throw new Error('Invalid plan');
+        plan={...plan,summary:customerText(plan.summary),detail:customerText(plan.detail),
+            scope:customerText(plan.scope),notes:plan.notes?.map(customerText),lines:plan.lines.map(customerLine)};
         const proposalTitle = plan.projectTitle || plan.title;
         const wb = new ExcelJS.Workbook(); wb.calcProperties.fullCalcOnLoad = true;
         const ws = wb.addWorksheet(plan.title.slice(0,31), {views:[{state:'normal',showGridLines:false}]});
@@ -319,5 +345,5 @@
         if(button.disabled)return;const t=words(document.documentElement.lang);button.disabled=true;button.textContent=t[1];
         try { await exportPlan(plan);button.textContent=t[0]; } catch(e) {console.error(e);button.textContent=t[2];} finally{button.disabled=false;}
     }
-    window.Quotation={line,words,pricedTotals,exportPlan,download,qnexModels,qnexLines,scenarioDetail};
+    window.Quotation={line,words,customerLine,pricedTotals,exportPlan,download,qnexModels,qnexLines,scenarioDetail};
 })();

@@ -103,14 +103,14 @@
         return {
             frontWall: s.tracking?.hall === 'small',
             plan: s.displayPlan || App.seedScreens(s.roomLength, teaching, s.auxDisplays),
-            room: App.displayRoom(
+            room: {...App.displayRoom(
                 s.roomLength,
                 s.roomWidth,
                 s.heightProfile.front,
                 s.teachingDevices,
-                'right',
+                s.doorSide || 'right',
                 s.heightProfile,
-            ),
+            ),mainHeight:s.mainHeight??1.5},
             lang: document.getElementById('langSelect').value,
         };
     };
@@ -135,6 +135,7 @@
             document.getElementById('handoff-error').hidden = true;
             App.applyScreenEntries();
             App.renderRoom();
+            App.link?.changed();
         });
     };
     App.checkDisplayMove = function (device, x, y) {

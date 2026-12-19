@@ -5,7 +5,7 @@
             title:'Smart Classroom',width:s.roomLength,depth:s.roomWidth,ifpCount:1,qnexModel:'NDP200',
             lines:App.smartRoom.schedule.map(row=>line(App.smartRoom.label(row,'en'),row.quantity,row.devices.map(d=>d.id).join(' / '))),
             summary:'Single classroom · 24 seats · teacher and student recording cameras',detail:'NDP200 / LCS810 GEN 2 / Dante'};
-        const stand = TeachingStandCatalog[e.standId];
+        const stand = TeachingStandCatalog[e.standId || 'hanyang-1600'];
         const lines = Quotation.qnexLines(e.qnexModel, stand).map(l => ({ ...l, quantity: l.quantity * e.qnexCount }));
         if (s.displayPlan) for (const {screen,count} of App.selectedScreenGroups()) {
             lines.push(line(DisplayFit.quotationName(screen),count,`${screen.widthMm} × ${screen.heightMm} × ${screen.depthMm} mm`));
@@ -30,7 +30,11 @@
         const snapshot = App.snapshotFromState(s, 'en');
         return { sceneKind: 'dante', ifpCount: s.showIFP ? e.ifpCount : 0, qnexModel: e.qnexModel,
             sceneHash: () => App.shareSnapshot(snapshot), title: s.tracking ? (hall.small ? 'Small Lecture Hall' : 'Large Lecture Hall')+' · Student Voice Tracking'+(hall.small && s.tracking.count !== hall.defaultCount ? ' (Trial)' : '') : 'Dante Classroom', width: s.roomLength, depth: s.roomWidth,
-            lines: lines.filter(l => l.quantity > 0), summary: s.tracking ? `Student voice tracking with ${s.tracking.count} CV870 close-up cameras, one independent CV210 panorama and an AIVIS-MT200 controller.` : `Teaching, hybrid learning and unified classroom control with ${e.qnexModel} and Dante audio.`,
+            lines: lines.filter(l => l.quantity > 0).map(item => {
+                if (!/^(M100|M40|DU11|DC20|DP44|DP88)$/i.test(item.model)) return item;
+                const name=App.audioName(item.model,'en') + ({M100:' A', M40:' B'}[item.model]||'');
+                return {...item,customerModel:name,customerProduct:name,customerDescription:item.description};
+            }), summary: s.tracking ? `Student voice tracking with ${s.tracking.count} CV870 close-up cameras, one independent CV210 panorama and a voice tracking controller.` : `Teaching, hybrid learning and unified classroom control with ${e.qnexModel} and Dante audio.`,
             detail: Quotation.scenarioDetail(e.qnexModel, e.lcsEnabled) };
     };
     window.addEventListener('DOMContentLoaded', () => {
@@ -38,8 +42,7 @@
         sidebar.id = 'dante-options'; sidebar.hidden = true;
         const toggle = document.createElement('button'); toggle.id = 'dante-options-toggle'; toggle.className = 'theme-toggle';
         toggle.setAttribute('aria-controls', sidebar.id); toggle.setAttribute('aria-expanded', 'false');
-        function open(value) { sidebar.hidden = !value; toggle.setAttribute('aria-expanded', String(value)); }
-        toggle.onclick = () => open(sidebar.hidden); nav.prepend(toggle);
+        nav.prepend(toggle);
         const back = document.createElement('a'); back.href = new URLSearchParams(location.search).get('home') || '../../index.html'; back.className = 'theme-toggle'; nav.prepend(back);
         const exportButton = document.createElement('button'); exportButton.id = 'export-quotation'; exportButton.className = 'action-btn';
         exportButton.onclick = () => Quotation.download(exportButton, App.quotationForPlan()); sidebar.prepend(exportButton);
@@ -58,8 +61,6 @@
         const lcs = checkbox('include-lcs', '', false, v => App.setStationOption('lcsEnabled',v));
         const ifp = checkbox('include-ifp', 'QA1400 Pro 86″ IFP', true, v => { s.showIFP = v; if (v && !s.displayPlan && !s.equipment.ifpCount) s.equipment.ifpCount = 1; });
         const aux = checkbox('include-aux-displays', '', true, v => { s.showAuxDisplays = v; });
-        const shortcut = document.createElement('button'); shortcut.id = 'bom-shortcut'; shortcut.className = 'theme-toggle'; shortcut.textContent = 'BOM';
-        shortcut.onclick = () => { open(true); bom.scrollIntoView({ block: 'start' }); }; document.querySelector('.main-area').append(shortcut);
         App.refreshConfigurationUI = () => {
             const lang = document.getElementById('langSelect').value, t = Quotation.words(lang), c = App.configurationCopy(lang);
             document.documentElement.lang = lang; exportButton.textContent = t[0]; back.textContent = t[3];
@@ -71,8 +72,6 @@
             App.refreshWorkspace?.();
         };
         document.getElementById('langSelect').addEventListener('change', () => { App.refreshConfigurationUI(); App.updateBOM(); });
-        const q = new URLSearchParams(location.search);
-        if (q.get('theme') === 'light' && !document.body.classList.contains('light-mode')) App.toggleTheme();
         document.getElementById('langSelect').value = 'en';
         App.refreshConfigurationUI(); App.renderRoom();
     });

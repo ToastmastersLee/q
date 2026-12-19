@@ -10,6 +10,15 @@
         if (state.audioDraft) return { mode: 'fixed', counts: { ...state.audioDraft } };
         return appliedAudioRequest(state);
     }
+    // Work in progress travels alongside the linked deployment. Legacy handoffs
+    // and quotations still consume the applied counts from the validated snapshot.
+    App.linkedAudioDraft = function (draft,devices) {
+        if (!draft) return null;
+        const applied=countsFor(devices);
+        if (!types.every(k=>Number.isInteger(draft[k]) && draft[k]>=0 &&
+            (draft[k]<=limits[k] || draft[k]===applied[k]))) throw Error('Invalid draft quantities');
+        return Object.fromEntries(types.map(k=>[k,draft[k]]));
+    };
     function commitAudioLayout(state, request) {
         state.audioLayout = { mode: request.mode, counts: countsFor(state.devices) };
         state.manualAudio = request.mode === 'fixed';

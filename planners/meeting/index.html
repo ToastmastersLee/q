@@ -4,21 +4,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Meeting room</title>
-    <link rel="stylesheet" href="styles.css?v=20261217-camera" />
+    <link rel="stylesheet" href="styles.css?v=20261219-sync" />
     <script defer src="coverage.js?v=20261217-camera"></script>
     <script defer src="coverage-ui.js?v=20261217-camera"></script>
     <script defer src="catalog-furniture.js"></script>
     <script defer src="../shared-planning/handoff.js"></script>
     <script defer src="presenter.js?v=20261217-camera"></script>
-    <script defer src="common.js?v=20261218-english"></script>
+    <script defer src="../shared/sync/session.js"></script>
+    <script defer src="common.js?v=20261219-sync"></script>
     <script defer src="catalog-displays.js?v=20261217-camera"></script>
-    <script defer src="plan-svg.js?v=20261217-camera"></script>
-    <script defer src="planner.js?v=20261217-camera"></script>
+    <script defer src="plan-svg.js?v=20261219-sync"></script>
+    <script defer src="planner.js?v=20261219-sync"></script>
     <script defer src="sidebar.js?v=20261217-camera"></script>
   </head>
   <body>
     <header>
       <h1 data-t="title"></h1>
+      <div id="view-switch"></div>
       <label class="field">
         <span data-t="preset"> </span>
         <select id="preset">
@@ -48,14 +50,18 @@
         <span data-t="language"> </span>
         <select id="language"></select>
       </label>
-      <button id="open3d" data-t="open3d"></button>
+      <button id="export" class="primary" data-t="export"></button>
     </header>
-    <main>
-      <section class="view">
+    <main id="main">
+      <section class="view" id="view">
         <span class="badge" id="dimensions"> </span>
+        <div class="tools">
+          <button type="button" id="open3d"><span data-t="open3d"></span> ↗</button>
+          <button type="button" id="collapse" data-t="hideSidebar" aria-controls="sidebar" aria-expanded="true"></button>
+        </div>
         <svg id="plan" role="img"></svg>
       </section>
-      <aside class="side">
+      <aside class="side" id="sidebar">
         <h2 id="side-heading" data-t="controls"></h2>
         <div class="tabs" role="tablist" aria-labelledby="side-heading">
           <button type="button" role="tab" id="tab-setup" aria-controls="pane-setup" aria-selected="true" tabindex="0" data-t="setupTab"></button>
@@ -64,14 +70,23 @@
           <button type="button" role="tab" id="tab-display" aria-controls="pane-display" aria-selected="false" tabindex="-1" data-t="displayTab"></button>
         </div>
         <section class="pane" role="tabpanel" id="pane-setup" aria-labelledby="tab-setup" tabindex="0">
-          <label>
+          <label class="field">
+            <span data-t="displayLayout"></span>
+            <select id="display-layout">
+              <option value="single" data-t="singleScreen"></option>
+              <option value="front" data-t="frontScreens"></option>
+              <option value="frontRear" data-t="frontRearScreens"></option>
+              <option value="side" data-t="sideScreens"></option>
+            </select>
+          </label>
+          <label class="field">
             <span data-t="door"> </span>
             <select id="door">
               <option value="right" data-t="right"></option>
               <option value="left" data-t="left"></option>
             </select>
           </label>
-          <label>
+          <label class="field">
             <span data-t="doorCount"> </span>
             <select id="doorCount">
               <option value="1" data-t="oneDoor"></option>
@@ -110,6 +125,7 @@
               <option>2</option>
             </select>
           </label>
+          <label class="field"><span data-t="penCount"></span><select id="pen-count"></select></label>
           <p class="hint" data-t="drag"></p>
           <button id="reset-table" data-t="resetTable" type="button"></button>
         </section>

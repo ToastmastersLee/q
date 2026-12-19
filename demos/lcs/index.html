@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css?v=20261218-recording">
   <link rel="stylesheet" href="styles-presentation.css?v=20261122-studio">
   <link rel="stylesheet" href="styles-camera-field.css">
-  <script defer src="dist/app.js?v=20261218-ps610"></script>
+  <script defer src="dist/app.js?v=20261219-linked"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -28,6 +28,7 @@
         <span id="input-error" role="alert" hidden></span>
       </div>
       <div class="topbar-actions">
+        <div id="lcs-sync"></div>
         <div id="classroom-mode" class="classroom-mode" role="group" aria-label="Classroom mode" hidden>
           <button type="button" data-classroom-mode="planning" aria-pressed="true">Planning</button>
           <button type="button" data-classroom-mode="simulation" aria-pressed="false">Simulation</button>
@@ -73,7 +74,8 @@
           <div class="metric-row"><div><span data-i18n="width">WIDTH</span><strong id="width-metric">8.0 <small>m</small></strong></div><div><span data-i18n="depth">DEPTH</span><strong id="depth-metric">10.0 <small>m</small></strong></div><div><span data-i18n="height">HEIGHT</span><strong id="height-metric">3.0 <small>m</small></strong></div></div>
           <section id="projection-control" class="sidebar-section selected-section" hidden></section>
           <section id="reinforcement-config" class="sidebar-section">
-            <label class="select-row"><span id="speaker-model-label">Loudspeakers</span><select id="speaker-model"><option value="PS610">PS610</option><option value="EBS-630">Takstar EBS-630</option></select></label>
+            <label class="select-row"><span id="speaker-model-label">Loudspeakers</span><select id="speaker-model"><option value="PS610">PS610</option><option value="EBS-630">Ceiling speaker system</option></select></label>
+            <div id="ceiling-spec" hidden></div>
             <label class="select-row"><span id="pickup-mode-label">Microphones</span><select id="pickup-mode"><option value="distributed">Distributed S210 recording</option><option value="wireless">D90 PA + S210 recording</option></select></label>
           </section>
           <section id="s210-controls" class="sidebar-section selected-section">

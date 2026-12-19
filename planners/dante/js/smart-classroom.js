@@ -31,7 +31,12 @@
     item('H3C ZX200P-24T2MS-400','switch',[['N01',1.78,1.65,.62,'P01']]);
     Object.assign(devices.find(d=>d.type==='ifp'),{size:86,panel:DisplayFit.bind({name:'QA1400 Pro',size:86},'qa1400-pro/86-aviation')});
     const roomName=lang=>lang==='zh'?'某航空培训大楼 · 智慧教室':'Aviation Training Building · Smart Classroom';
-    const label=(item,lang)=>item.model + (item.role==='teacher'?(lang==='zh'?' · 教师':' · Teacher'):item.role==='student'?(lang==='zh'?' · 学生':' · Student'):'');
+    const customerName=(model,lang)=>{
+        if(model.startsWith('H3C '))return lang==='zh'?'网络交换机':'Network switch';
+        if(model==='SPM-6000F')return lang==='zh'?'电源时序器':'Power sequencer';
+        return App.presentText(model,lang);
+    };
+    const label=(item,lang)=>customerName(item.model,lang) + (item.role==='teacher'?(lang==='zh'?' · 教师':' · Teacher'):item.role==='student'?(lang==='zh'?' · 学生':' · Student'):'');
     const key='smart-classroom';
     const equipment=()=>({...App.defaultEquipment(),qnexModel:'NDP200',lcsEnabled:true,du11Count:1,processorCount:1});
     function route(choice,lang) {
@@ -46,7 +51,7 @@
         location.assign(url.href);
     }
     App.smartRoom={key,equipment,roomName,label,route,width,depth,height,door,windows,desks,teacherDesk:[4,1.295],schedule,devices,
-        active:()=>location.hash==='#room='+key || (!location.hash && new URLSearchParams(location.search).get('room')===key),
+        active:()=>globalThis.QnexSync?.current('dante')?.smart || location.hash==='#room='+key || (!location.hash && new URLSearchParams(location.search).get('room')===key),
         audio:devices.filter(d=>d.type==='m100'||d.type==='dc20'),
         visible:devices.filter(d=>!d.parent)};
 })(window.AISpeech);

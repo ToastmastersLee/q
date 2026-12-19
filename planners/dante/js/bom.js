@@ -4,6 +4,9 @@
         if (!list || !window.Quotation) return;
         const s = App.state, e = s.equipment, b = App.configuredBOM();
         const lang = document.getElementById('langSelect').value;
+        // Reuse the mounted display editor across list redraws, including the fixed smart room.
+        const editor=document.getElementById('display-layout');
+        if (editor && list.contains(editor)) list.before(editor);
         if (s.smart) { App.renderSmartBOM(list,lang); return; }
         const copy = App.configurationCopy(lang);
         const display = App.getDisplayCopy(lang);
@@ -39,10 +42,11 @@
         if (e.qnexModel === 'NDP600') {
             const desks = TeachingStandCatalog;
             const label = id => id ? (zh && desks[id].labelZh) || desks[id].label :
-                (zh ? '按产品配套 · ' : 'Product pairing · ') + desks['jy-d03a'].label;
+                (zh?desks['hanyang-1600'].labelZh:desks['hanyang-1600'].label) + (zh?'（默认）':' (default)');
             row('stand', e.standId || '', e.qnexCount, ['', ...Object.keys(desks)],
                 id => set('standId',id || undefined), null, copy.linked, label, zh ? '讲桌' : 'Teaching desk');
         }
+        if (editor) list.append(editor);
         const podiumQuantity=list.querySelector('[data-bom-key="qnex"] input');
         const caption=document.createElement('label'); caption.textContent=zh?'讲台数量':'Podium count'; podiumQuantity.before(caption); caption.append(podiumQuantity);
         for (const {screen,count} of App.selectedScreenGroups()) row('screen-'+screen.id,
@@ -51,8 +55,8 @@
             row(type, App.audioName(type, document.getElementById('langSelect').value, s.showModels) +
                 (type === 'm100' ? ' · A' : type === 'm40' ? ' · B' : ''), b.counts[type], null, null, null);
         }
-        row('du11', 'DU11', b.du11, null, null, v => set('du11Count', v));
-        row('processor', e.processorModel, b.processor?.count || 0, ['DP88', 'DP44'], v => set('processorModel', v), v => set('processorCount', v));
+        row('du11', App.audioName('du11',lang), b.du11, null, null, v => set('du11Count', v));
+        row('processor', e.processorModel, b.processor?.count || 0, ['DP88', 'DP44'], v => set('processorModel', v), v => set('processorCount', v),null,v=>App.audioName(v,lang));
         if (!App.displayEditor && !s.displayPlan) for (const size of [55, 65, 75]) row(`aux-${size}`, size, b.counts[size],
             [55,65,75], value => {
                 const nextSize = Number(value);

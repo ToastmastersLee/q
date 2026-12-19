@@ -117,7 +117,7 @@
         const status=element('p','wiring-selection');status.setAttribute('role','status');
         const scroll=element('div','wiring-canvas');
         const diagram=svg('svg',{xmlns:ns,viewBox,role:'group','aria-label':sheet.title},scroll);
-        const name=end=>end.id+' · '+nodes.get(end.id).device.model+' / '+end.port;
+        const name=end=>end.id+' · '+App.smartRoom.label(nodes.get(end.id).device,document.getElementById('langSelect').value)+' / '+end.port;
         for(const c of sheet.cables) {
             const group=svg('g',{'data-edge':c.key,'aria-label':c.key+' · '+name(c.from)+' ↔ '+name(c.to)},diagram);
             attachTrace(group,c.key,true);
@@ -132,7 +132,7 @@
             const g=svg('g',{'data-device':n.device.id,transform:'translate('+n.x+' '+n.y+')'},diagram);
             svg('rect',{width:n.width,height:n.height,rx:8,class:'wiring-card'},g);
             svg('text',{x:14,y:21,class:'wiring-device-id'},g,n.device.id+'  ·  '+role(n.device));
-            svg('text',{x:14,y:43,class:'wiring-model'},g,n.device.model);
+            svg('text',{x:14,y:43,class:'wiring-model'},g,App.smartRoom.label(n.device,document.getElementById('langSelect').value));
             for(const pin of [...n.left,...n.right]) {
                 const left=pin.side===-1, x=left?0:n.width;
                 const port=svg('g',{'data-port':pin.end.port,'aria-label':name(pin.end)+' · '+pin.key},g);
@@ -177,7 +177,7 @@
             entry.textContent=active?label('端口接线图','Port wiring'):label('智慧教室接线示例','Smart classroom wiring');
         }
         updateLink();language.addEventListener('change',updateLink);
-        document.querySelector('.workspace-rail').append(entry);
+        document.querySelector('.workspace-more .dropdown').append(entry);
         if(!active){entry.target='_blank';entry.rel='noopener';return;}
         const root=element('main','dante-wiring');root.hidden=true;document.body.append(root);
         function open() {

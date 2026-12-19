@@ -1,13 +1,13 @@
 (function(){
 const texts={
-en:['Meeting room','Width','Depth','Height','Apply','Open 3D','Door side','Right','Left','Device names','Theme','Overview','Top','Front','Audience','Export PNG','From 2D','Drag tabletop devices to move them. The connected button follows the laptop.','Invalid room dimensions: width 4–20 m, depth 5–30 m, height 2.4–4.5 m.','The table or devices do not fit. Restore dimensions or reposition devices first.','Invalid or unsupported 2D snapshot. Open 3D again from 2D.','Laptop','S330 speakerphone','IFP','Camera','Booking panel','Reference illustration; verify actual equipment and installation.','Language','Room dimensions','Meeting table','Controls','Independent 3D','Light','Dark'],
-zh:['会议室','宽度','深度','高度','应用','打开 3D','门的位置','右侧','左侧','设备名称','主题','全景','俯视','前方','观众方向','导出 PNG','来自 2D','可直接拖动桌面设备。已连接的投屏按键随笔记本移动。','房间尺寸无效：宽 4–20 米、深 5–30 米、高 2.4–4.5 米。','会议桌或设备无法放入，请恢复尺寸或先调整设备位置。','二维快照损坏或版本不支持，请从 2D 重新打开。','笔记本','S330 会议扬声麦克风','交互平板','摄像头','会议预约面板','示意配置；实际设备与安装请以项目为准。','语言','房间尺寸','会议桌','显示设置','独立 3D','明亮','深色'],
-ko:['회의실','너비','깊이','높이','적용','3D 열기','문 위치','오른쪽','왼쪽','장치 이름','테마','전체','위에서','전면','후면','PNG 내보내기','2D에서 가져옴','테이블에서 노트북과 S330을 이동하세요.','방 크기 오류: 너비 4–20m, 깊이 5–30m, 높이 2.4–4.5m.','테이블이나 장치가 맞지 않습니다. 크기 또는 위치를 조정하세요.','2D 데이터가 손상되었거나 지원되지 않습니다.','노트북','S330 스피커폰','IFP','카메라','회의 예약 패널','참고용 구성입니다. 실제 설치를 확인하세요.','언어','방 크기','회의 테이블','표시 설정','독립 3D','밝게','어둡게'],
-mn:['Хурлын өрөө','Өргөн','Гүн','Өндөр','Хэрэглэх','3D нээх','Хаалганы тал','Баруун','Зүүн','Төхөөрөмжийн нэр','Загвар','Ерөнхий','Дээрээс','Урд','Арын талаас','PNG татах','2D-ээс','Зөөврийн компьютер болон S330-г ширээн дээр чирнэ үү.','Өрөөний хэмжээ буруу: өргөн 4–20м, гүн 5–30м, өндөр 2.4–4.5м.','Ширээ эсвэл төхөөрөмж багтахгүй байна.','2D өгөгдөл буруу эсвэл дэмжигдэхгүй.','Зөөврийн компьютер','S330 чанга яригч','IFP','Камер','Захиалгын самбар','Жишиг зураг; бодит суурилуулалтыг шалгана уу.','Хэл','Өрөөний хэмжээ','Хурлын ширээ','Тохиргоо','Бие даасан 3D','Гэгээтэй','Харанхуй'],
-ja:['会議室','幅','奥行き','高さ','適用','3D を開く','ドアの位置','右','左','機器名','テーマ','全体','上面','前方','後方','PNG 出力','2D から','ノート PC と S330 をテーブル上で移動できます。','部屋の寸法が無効です：幅 4–20m、奥行き 5–30m、高さ 2.4–4.5m。','テーブルまたは機器が収まりません。寸法か位置を調整してください。','2D データが無効か未対応です。','ノート PC','S330 スピーカーフォン','IFP','カメラ','会議予約パネル','参考構成です。実際の機器と設置をご確認ください。','言語','部屋の寸法','会議テーブル','表示設定','独立 3D','ライト','ダーク'],
-es:['Sala de reuniones','Ancho','Fondo','Altura','Aplicar','Abrir 3D','Lado de puerta','Derecha','Izquierda','Nombres de equipos','Tema','Vista general','Superior','Frontal','Audiencia','Exportar PNG','Desde 2D','Arrastre el portátil y S330 sobre la mesa.','Dimensiones inválidas: ancho 4–20 m, fondo 5–30 m, altura 2,4–4,5 m.','La mesa o los equipos no caben; ajuste el tamaño o posición.','Datos 2D inválidos o incompatibles.','Portátil','Altavoz S330','IFP','Cámara','Panel de reservas','Configuración ilustrativa; verifique la instalación real.','Idioma','Dimensiones','Mesa de reuniones','Opciones','3D independiente','Claro','Oscuro'],
-fr:['Salle de réunion','Largeur','Profondeur','Hauteur','Appliquer','Ouvrir 3D','Côté de porte','Droite','Gauche','Noms des appareils','Thème','Vue générale','Dessus','Avant','Public','Exporter PNG','Depuis la 2D','Déplacez le portable et le S330 sur la table.','Dimensions invalides : largeur 4–20 m, profondeur 5–30 m, hauteur 2,4–4,5 m.','La table ou les appareils ne tiennent pas ; ajustez les dimensions ou positions.','Données 2D invalides ou non prises en charge.','Ordinateur portable','Téléphone S330','IFP','Caméra','Panneau de réservation','Configuration indicative ; vérifiez le matériel et son installation.','Langue','Dimensions','Table de réunion','Affichage','3D indépendant','Clair','Sombre'],
-ar:['غرفة الاجتماعات','العرض','العمق','الارتفاع','تطبيق','فتح 3D','جانب الباب','يمين','يسار','أسماء الأجهزة','السمة','نظرة عامة','من الأعلى','الأمام','الجمهور','تصدير PNG','من 2D','اسحب الحاسوب وS330 فوق الطاولة.','أبعاد غير صالحة: العرض 4–20 م والعمق 5–30 م والارتفاع 2.4–4.5 م.','الطاولة أو الأجهزة لا تتسع. عدّل الأبعاد أو المواقع.','بيانات 2D تالفة أو غير مدعومة.','حاسوب محمول','مكبر صوت S330','IFP','كاميرا','لوحة الحجز','تصور مرجعي؛ تحقق من الأجهزة والتركيب الفعلي.','اللغة','أبعاد الغرفة','طاولة الاجتماعات','العرض','3D مستقل','فاتح','داكن']};
+en:['Meeting room','Width','Depth','Height','Apply','3D snapshot','Door side','Right','Left','Device names','Theme','Overview','Top','Front','Audience','Export PNG','From 2D','Drag tabletop devices to move them. The connected button follows the laptop.','Invalid room dimensions: width 4–20 m, depth 5–30 m, height 2.4–4.5 m.','The table or devices do not fit. Restore dimensions or reposition devices first.','Invalid or unsupported 2D snapshot. Open 3D again from 2D.','Laptop','S330 speakerphone','IFP','Camera','Booking panel','Reference illustration; verify actual equipment and installation.','Language','Room dimensions','Meeting table','Controls','Independent 3D','Light','Dark'],
+zh:['会议室','宽度','深度','高度','应用','3D 快照','门的位置','右侧','左侧','设备名称','主题','全景','俯视','前方','观众方向','导出 PNG','来自 2D','可直接拖动桌面设备。已连接的投屏按键随笔记本移动。','房间尺寸无效：宽 4–20 米、深 5–30 米、高 2.4–4.5 米。','会议桌或设备无法放入，请恢复尺寸或先调整设备位置。','二维快照损坏或版本不支持，请从 2D 重新打开。','笔记本','S330 会议扬声麦克风','交互平板','摄像头','会议预约面板','示意配置；实际设备与安装请以项目为准。','语言','房间尺寸','会议桌','显示设置','独立 3D','明亮','深色'],
+ko:['회의실','너비','깊이','높이','적용','3D 스냅샷','문 위치','오른쪽','왼쪽','장치 이름','테마','전체','위에서','전면','후면','PNG 내보내기','2D에서 가져옴','테이블에서 노트북과 S330을 이동하세요.','방 크기 오류: 너비 4–20m, 깊이 5–30m, 높이 2.4–4.5m.','테이블이나 장치가 맞지 않습니다. 크기 또는 위치를 조정하세요.','2D 데이터가 손상되었거나 지원되지 않습니다.','노트북','S330 스피커폰','IFP','카메라','회의 예약 패널','참고용 구성입니다. 실제 설치를 확인하세요.','언어','방 크기','회의 테이블','표시 설정','독립 3D','밝게','어둡게'],
+mn:['Хурлын өрөө','Өргөн','Гүн','Өндөр','Хэрэглэх','3D агшин зураг','Хаалганы тал','Баруун','Зүүн','Төхөөрөмжийн нэр','Загвар','Ерөнхий','Дээрээс','Урд','Арын талаас','PNG татах','2D-ээс','Зөөврийн компьютер болон S330-г ширээн дээр чирнэ үү.','Өрөөний хэмжээ буруу: өргөн 4–20м, гүн 5–30м, өндөр 2.4–4.5м.','Ширээ эсвэл төхөөрөмж багтахгүй байна.','2D өгөгдөл буруу эсвэл дэмжигдэхгүй.','Зөөврийн компьютер','S330 чанга яригч','IFP','Камер','Захиалгын самбар','Жишиг зураг; бодит суурилуулалтыг шалгана уу.','Хэл','Өрөөний хэмжээ','Хурлын ширээ','Тохиргоо','Бие даасан 3D','Гэгээтэй','Харанхуй'],
+ja:['会議室','幅','奥行き','高さ','適用','3D スナップショット','ドアの位置','右','左','機器名','テーマ','全体','上面','前方','後方','PNG 出力','2D から','ノート PC と S330 をテーブル上で移動できます。','部屋の寸法が無効です：幅 4–20m、奥行き 5–30m、高さ 2.4–4.5m。','テーブルまたは機器が収まりません。寸法か位置を調整してください。','2D データが無効か未対応です。','ノート PC','S330 スピーカーフォン','IFP','カメラ','会議予約パネル','参考構成です。実際の機器と設置をご確認ください。','言語','部屋の寸法','会議テーブル','表示設定','独立 3D','ライト','ダーク'],
+es:['Sala de reuniones','Ancho','Fondo','Altura','Aplicar','Captura 3D','Lado de puerta','Derecha','Izquierda','Nombres de equipos','Tema','Vista general','Superior','Frontal','Audiencia','Exportar PNG','Desde 2D','Arrastre el portátil y S330 sobre la mesa.','Dimensiones inválidas: ancho 4–20 m, fondo 5–30 m, altura 2,4–4,5 m.','La mesa o los equipos no caben; ajuste el tamaño o posición.','Datos 2D inválidos o incompatibles.','Portátil','Altavoz S330','IFP','Cámara','Panel de reservas','Configuración ilustrativa; verifique la instalación real.','Idioma','Dimensiones','Mesa de reuniones','Opciones','3D independiente','Claro','Oscuro'],
+fr:['Salle de réunion','Largeur','Profondeur','Hauteur','Appliquer','Aperçu 3D','Côté de porte','Droite','Gauche','Noms des appareils','Thème','Vue générale','Dessus','Avant','Public','Exporter PNG','Depuis la 2D','Déplacez le portable et le S330 sur la table.','Dimensions invalides : largeur 4–20 m, profondeur 5–30 m, hauteur 2,4–4,5 m.','La table ou les appareils ne tiennent pas ; ajustez les dimensions ou positions.','Données 2D invalides ou non prises en charge.','Ordinateur portable','Téléphone S330','IFP','Caméra','Panneau de réservation','Configuration indicative ; vérifiez le matériel et son installation.','Langue','Dimensions','Table de réunion','Affichage','3D indépendant','Clair','Sombre'],
+ar:['غرفة الاجتماعات','العرض','العمق','الارتفاع','تطبيق','لقطة 3D','جانب الباب','يمين','يسار','أسماء الأجهزة','السمة','نظرة عامة','من الأعلى','الأمام','الجمهور','تصدير PNG','من 2D','اسحب الحاسوب وS330 فوق الطاولة.','أبعاد غير صالحة: العرض 4–20 م والعمق 5–30 م والارتفاع 2.4–4.5 م.','الطاولة أو الأجهزة لا تتسع. عدّل الأبعاد أو المواقع.','بيانات 2D تالفة أو غير مدعومة.','حاسوب محمول','مكبر صوت S330','IFP','كاميرا','لوحة الحجز','تصور مرجعي؛ تحقق من الأجهزة والتركيب الفعلي.','اللغة','أبعاد الغرفة','طاولة الاجتماعات','العرض','3D مستقل','فاتح','داكن']};
 const keys=['title','width','depth','height','apply','open3d','door','right','left','labels','theme','overview','top','front','audience','export','imported','drag','invalid','fit','snapshot','laptop','s330','ifp','camera','booking','note','language','dimensions','table','controls','independent','light','dark'];
 const extra={en:['Room preset','Custom','Door count','1 door','2 doors','Dongle','Recalculate'],zh:['房间预设','自定义','门的数量','1 扇','2 扇','投屏按键','重新计算'],ko:['방 사전 설정','사용자 지정','문 수','문 1개','문 2개','동글','다시 계산'],mn:['Өрөөний загвар','Өөрчлөх','Хаалганы тоо','1 хаалга','2 хаалга','Донгл','Дахин тооцоолох'],ja:['部屋のプリセット','カスタム','ドアの数','1 枚','2 枚','ドングル','再計算'],es:['Plantilla de sala','Personalizado','Número de puertas','1 puerta','2 puertas','Dongle','Recalcular'],fr:['Modèle de salle','Personnalisé','Nombre de portes','1 porte','2 portes','Dongle','Recalculer'],ar:['إعداد الغرفة','مخصص','عدد الأبواب','باب واحد','بابان','دونغل','إعادة الحساب']};
 const extraKeys=['preset','custom','doorCount','oneDoor','twoDoors','dongle','recalculate'];
@@ -30,7 +30,8 @@ const qualityCopy={
  fr:['Qualité du rendu','Standard','Haute fidélité','La haute fidélité est indisponible. Le mode standard est actif.'],
  ar:['جودة العرض','قياسي','عالية الدقة','وضع الدقة العالية غير متاح. تم تفعيل الوضع القياسي.']
 };
-const langs=['en','zh','ko','mn','ja','es','fr','ar']; let lang='en';
+const langs=['en','zh','ko','mn','ja','es','fr','ar']; const requested=location.hash.startsWith('#session=meeting.') && new URLSearchParams(location.search).get('lang');
+let lang=langs.includes(requested)?requested:'en';
 const sidebarKeys=['setupTab','coverageTab','displayTab','tableSize','resetTable'];
 const sidebarCopy = {
   en: ["Setup", "Coverage", "Display", "Table dimensions", "Reset tabletop devices"],
@@ -53,11 +54,50 @@ function t(k){if(k==='windowFront'||k==='windowOblique')return windowViewLabels[
 function roomTable(r){return FurnitureCatalog.roomTable(r)}
 const buttonLimit = 12;
 const looseIds = Array.from({length:buttonLimit-1}, (_,i) => 'dongle'+(i+2));
-const tableIds = ['laptop','s330','s330b','wp50',...looseIds];
+const penIds = ['smartpen-1','smartpen-2'];
+const tableIds = ['laptop','s330','s330b','wp50',...looseIds,...penIds];
 function displaySpec(plan) { return DisplayAssets.models[plan.displayModel+'/86']; }
+const layouts=['single','front','frontRear','side'];
+function frontFits(plan) {
+  return plan.room.width >= displaySpec(plan).widthMm/500 + .15;
+}
+// Metres from the front left of the room. Only wall devices need a vertical coordinate.
+function screens(plan) {
+  const {width:w, depth:d, height:h}=plan.room;
+  const spec=displaySpec(plan), half=spec.widthMm/2000, gap=half+.075;
+  const inset=.0075+spec.depthMm/2000, mode=plan.displayLayout;
+  const sides=mode==='side', rear=mode==='frontRear';
+  return ['ifp1','ifp2'].map((id,i)=>{
+    const kind=sides ? (i?'right':'left') : i && rear ? 'rear' : 'front';
+    const saved=plan.positions3d?.[id];
+    const bound=(v,min,max)=>Math.max(min,Math.min(max,v));
+    const low=mode==='front' && i ? w/2+gap : half;
+    const high=mode==='front' && !i ? w/2-gap : w-half;
+    const x=sides ? (i?w-inset:inset)
+      : bound(saved?.[0]??(w/2+(mode==='front'?(i?gap:-gap):0)),low,high);
+    const z=sides ? bound(saved?.[2]??d/2,half,d-half) : kind==='rear'?d-inset:inset;
+    const y=bound(saved?.[1]??1.65,spec.heightMm/2000,h-spec.heightMm/2000-(spec.camera?.heightAboveTop||0)-.04);
+    const yaw=sides ? (i?-1:1)*Math.PI/2 : kind==='rear'?Math.PI:0;
+    return {id,kind,x,y,z,yaw,visible:i===0||mode!=='single'};
+  });
+}
+function cameraMount(plan) {
+  const lens=MeetingCoverage.mount(plan.room);
+  const pos=plan.positions3d?.camera;
+  return pos ? {...lens,x:pos[0],y:pos[1]} : lens;
+}
+function penOptions(plan) {
+  const max=plan.displayLayout==='single'?1:2;
+  plan.penCount=Math.min(max,plan.penCount);
+  const select=document.querySelector('#pen-count');
+  if(select.options.length!==max+1)select.replaceChildren(...Array.from({length:max+1},(_,i)=>new Option(i,i)));
+  select.value=String(plan.penCount);
+}
 function accessories(plan) {
   const b=roomTable(plan.room), p=plan.devices;
   p.wp50 ??= {x:b.x, z:b.z-b.d/2+.25};
+  const penOffset=Math.min(.35,b.w/2-.25);
+  penIds.forEach((id,i)=>{p[id] ??= {x:b.x+(i ? 1 : -1)*penOffset,z:b.z+.45}});
   // Start with a spare on each side. Extra buttons occupy pairs of seats.
   looseIds.forEach((id,i)=>{
     const row=[.68,.32,.84,.16,.95,.05][Math.floor(i/2)];
@@ -79,6 +119,8 @@ function upgrade(raw) {
   plan.showPodium ??= plan.showNdp600 ?? false;
   plan.s330Count ??= plan.s350Count ?? 1;
   plan.dongleCount ??= 3;
+  plan.displayLayout ??= 'single';
+  plan.penCount ??= 1;
   p.s330 ??= p.s350;
   if(p.s350b) p.s330b ??= p.s350b;
   delete p.s350; delete p.s350b; delete plan.s350Count; delete plan.showNdp600;
@@ -90,13 +132,21 @@ function bindEquipment(getPlan, changed) {
   count.replaceChildren(...Array.from({length:buttonLimit+1},(_,i)=>new Option(i,i)));
   display.value=getPlan().displayModel;
   count.value=getPlan().dongleCount;
-  display.onchange=()=>{getPlan().displayModel=display.value; changed('display')};
+  display.onchange=()=>{
+    const plan=getPlan();
+    const error=plan.displayLayout==='front' && !frontFits({...plan,displayModel:display.value});
+    document.querySelector('#error').textContent=error?t('screenFit'):'';
+    if(error){display.value=plan.displayModel;return;}
+    plan.displayModel=display.value;
+    changed('display');
+  };
   count.onchange=()=>{getPlan().dongleCount=Number(count.value); changed('buttons')};
 }
 function resizeLayout(s, room) {
   const next = structuredClone(s);
   const old = roomTable(s.room), table = roomTable(room);
   next.room = room;
+  if (Object.keys(room).some(k=>room[k]!==s.room[k])) delete next.positions3d;
   if (s.devices.presenter) next.devices.presenter = MeetingPresenter.position(next, {
     x: s.devices.presenter.x * room.width / s.room.width,
     z: s.devices.presenter.z * room.depth / s.room.depth,
@@ -116,10 +166,18 @@ function resizeLayout(s, room) {
   return next;
 }
 function resetLayout(s){const next=structuredClone(s),b=roomTable(s.room);next.devices={...next.devices,laptop:{x:b.x-.4*(b.w-.5)/1.7,z:b.z-.25*(b.d-.5)/4.5},s330:{x:b.x,z:b.z-b.d*.25}};delete next.devices.presenter;
-for(const id of ['wp50',...looseIds])delete next.devices[id];
+delete next.positions3d;
+for(const id of ['wp50',...looseIds,...penIds])delete next.devices[id];
 accessories(next);if(next.devices.s330b)next.devices.s330b=MeetingCoverage.secondMic(s.room,next.devices.s330);return next}
 function validate(s){if(!s||s.version!==1||!s.room||!s.devices||!['left','right'].includes(s.door))return 'snapshot';if(s.doorCount!==undefined&&![1,2].includes(s.doorCount))return 'snapshot';let r=s.room;if(![r.width,r.depth,r.height].every(Number.isFinite)||r.width<4||r.width>20||r.depth<5||r.depth>30||r.height<2.4||r.height>4.5)return 'invalid';if(!s.devices.laptop||!s.devices.s330)return 'snapshot';
 if(!['hn1000-pro','qa1400-pro'].includes(s.displayModel) || !['NDP600','NDP200','SL100'].includes(s.podiumModel))return 'snapshot';
+if(!layouts.includes(s.displayLayout)||!Number.isInteger(s.penCount)||s.penCount<0||s.penCount>(s.displayLayout==='single'?1:2))return 'snapshot';
+if(s.displayLayout==='front'&&!frontFits(s))return 'screenFit';
+if(s.positions3d)for(const [id,pos] of Object.entries(s.positions3d)){
+    const margin=id==='booking' ? .1 : 0;
+    if(!Array.isArray(pos)||pos.length!==3||!pos.every(Number.isFinite)||
+      pos[0]<-margin||pos[0]>r.width+margin||pos[1]<0||pos[1]>r.height||pos[2]<0||pos[2]>r.depth)return 'snapshot';
+}
 if(!Number.isInteger(s.dongleCount)||s.dongleCount<0||s.dongleCount>buttonLimit)return 'snapshot';
 if(s.s330Count!==undefined&&![0,1,2].includes(s.s330Count))return 'snapshot';
 if(s.showPodium!==undefined && typeof s.showPodium!=='boolean')return 'snapshot';
@@ -139,5 +197,41 @@ const b=roomTable(r);
 function defaults(){return upgrade({version:1,displayModel:'hn1000-pro',showPodium:false,room:{width:8,depth:10,height:2.8},door:'right',doorCount:2,devices:{laptop:{x:3.6,z:5},s330:{x:4,z:4}}})}
 function read(){if(!location.hash||location.hash.startsWith('#draft=meeting-scene.'))return {snapshot:null};try{const hash=location.hash,ref=QnexHandoff.referenced(hash);if(!ref&&(!hash.startsWith('#plan=')||hash.length>10000))throw 0;const s=upgrade(JSON.parse(ref?QnexHandoff.read(hash,'meeting-plan'):decodeURIComponent(hash.slice(6)))),err=validate(s);if(err)return {error:err};try{QnexHandoff.retain('meeting-plan',JSON.stringify(s));}catch{}return {snapshot:s}}catch{return {error:'snapshot'}}}
 function theme(value){document.documentElement.dataset.theme=value;try{localStorage.setItem('meeting-theme',value)}catch{}}function initTheme(){let v;try{v=localStorage.getItem('meeting-theme')}catch{}theme(v==='dark'?'dark':'light')}
-window.Meeting={upgrade,displaySpec,looseIds,attachedButton,bindEquipment,t,setLang,presets,resizeLayout,resetLayout,get lang(){return lang},langs,roomTable,validate,defaults,read,theme,initTheme};
+function linkedPlan(data,localCoverage) {
+  const plan=upgrade(data);
+  const issue=validate(plan);
+  if(issue)throw new Error(t(issue));
+  plan.coverage={...MeetingCoverage.defaults(),...plan.coverage};
+  if(localCoverage) {
+    plan.coverage.camera=localCoverage.camera;
+    plan.coverage.mic=localCoverage.mic;
+  }
+  return plan;
+}
+function sessionData(plan) {
+  // Device settings travel with the meeting. Each window controls its own overlays.
+  const data=linkedPlan(plan,MeetingCoverage.defaults());
+  data.devices.s330b ??= MeetingCoverage.secondMic(data.room,data.devices.s330);
+  const {width,depth}=data.room;
+  const camera=cameraMount(data), door=data.door==='left'?-.04:width+.04;
+  const [front,second]=screens(data);
+  data.positions3d={
+    camera:[camera.x,camera.y,camera.z],
+    booking:data.positions3d?.booking??[door,1.5,depth-2.45],
+    ifp1:[front.x,front.y,front.z],ifp2:[second.x,second.y,second.z],
+  };
+  return data;
+}
+function bindSidebar(resized) {
+  const main=document.querySelector('#main'), toggle=document.querySelector('#collapse');
+  toggle.onclick=()=>{
+    const hidden=main.classList.toggle('sidebar-collapsed');
+    toggle.dataset.t=hidden?'showSidebar':'hideSidebar';
+    toggle.textContent=t(toggle.dataset.t);
+    toggle.setAttribute('aria-expanded',String(!hidden));
+    if(resized)requestAnimationFrame(resized);
+  };
+}
+window.Meeting={upgrade,displaySpec,looseIds,penIds,penOptions,screens,cameraMount,linkedPlan,
+  attachedButton,bindEquipment,bindSidebar,sessionData,t,setLang,presets,resizeLayout,resetLayout,get lang(){return lang},langs,roomTable,validate,defaults,read,theme,initTheme};
 })();

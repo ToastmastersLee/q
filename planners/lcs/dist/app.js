@@ -606,6 +606,7 @@
 
   // ../shared/interiors/projection-case.js
   var caseId = "hall26x15";
+  var caseSize = [26, 15, 3.5];
   var width = 200 * 0.0254 * 16 / Math.sqrt(337);
   var height = width * 9 / 16;
   var caseStudentCameraX = (roomWidth) => roomWidth / 2 + width / 2 + 0.65;
@@ -6057,6 +6058,7 @@
 
   // src/App.jsx
   var { useState, useRef, useEffect } = React;
+  var defaultRoomHeight = 3;
   var defaultProjectTitle = "Auditorium LCS Simulation";
   var studentExample = new URLSearchParams(location.search).get("example") === "student8x16";
   var standardCameraSeed = { ...getPresetLayout("standard"), ...studentExample && { length: 16 } };
@@ -6081,7 +6083,7 @@
     const th = themes[themeKey];
     const [roomWidth, setRoomWidth] = useState(standardCameraSeed.width);
     const [roomLength, setRoomLength] = useState(standardCameraSeed.length);
-    const [roomHeight, setRoomHeight] = useState(3);
+    const [roomHeight, setRoomHeight] = useState(defaultRoomHeight);
     const [displaySize, setDisplaySize] = useState("55");
     const [furnitureStyle, setFurnitureStyle] = useState(FurnitureCatalog.standard.id);
     const [qnexModel, setQnexModel] = useState("NDP600");
@@ -6141,7 +6143,7 @@
     const [wallSpeakers, setSpeakers] = useState(initialLayout.speakers);
     const [wallDisplays, setDisplays] = useState(initialLayout.displays);
     const [interactiveScreen, setLargeScreen] = useState(initialLayout.largeScreen);
-    const isProjectionCase = preset === "hall26x15";
+    const isProjectionCase = preset === caseId;
     const displays = isProjectionCase ? caseCeilingDisplays(roomWidth, roomLength, displaySize) : wallDisplays;
     const largeScreen = isProjectionCase ? { x: roomWidth / 2, y: 0.22, width: 200 * 0.0254 * 16 / Math.sqrt(337) } : interactiveScreen;
     const room = { width: roomWidth, depth: roomLength, height: roomHeight, furnitureStyle };
@@ -6525,17 +6527,18 @@
         setPreset(p);
         return;
       }
-      if (!admitRoom(lcsRoom(layout.width, layout.length, roomHeight, layout.hub))) return;
+      const nextHeight = p === caseId ? caseSize[2] : isProjectionCase ? defaultRoomHeight : roomHeight;
+      if (!admitRoom(lcsRoom(layout.width, layout.length, nextHeight, layout.hub))) return;
+      setRoomHeight(nextHeight);
       setPreset(p);
       setS210Draft(null);
       setManualSpeakers(null);
       setNamedHall(p === "lecture");
       setAudioConfig((current) => ({ ...current, pickupMode: void 0, d90: void 0, studentPickup: false, studentCount: null }));
       setStudentEdits(null);
-      if (p === "hall26x15") {
+      if (p === caseId) {
         setDisplayPlan(null);
         setQnexModel("NDP200");
-        setRoomHeight(3.5);
       }
       setS210Request({ mode: "auto" });
       setRoomWidth(layout.width);

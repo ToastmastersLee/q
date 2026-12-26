@@ -1,0 +1,1 @@
+import{a5 as s}from"./saved-layout-CPRWHVM9.js";import{i as o,s as a}from"./floor-plan-BVnnSXI8.js";import{s as e,a as t}from"./scene-BDN3ejOm.js";import"./layout-edits-CfgkJu9M.js";o({key:s,title:"西班牙 ISE 展平面图",event:"ISE BARCELONA 2027 · 1C500",initial:a(e),load:n=>{const i=a(e,n);return t(i),i}});

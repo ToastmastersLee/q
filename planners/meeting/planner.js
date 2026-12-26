@@ -38,6 +38,7 @@
     $('#display-layout').value = s.displayLayout;
     $('#display-model').value = s.displayModel;
     $('#dongle-count').value = s.dongleCount;
+    $('#dongle-model').value = s.dongleModel;
     M.penOptions(s);
     syncPresenter();
   }

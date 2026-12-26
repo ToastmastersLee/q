@@ -92,20 +92,25 @@ window.drawMeetingPlan = function (s, svg, showTableSize) {
       + caption(p.x,p.z+.39,'S330'+(micIds.length>1?' '+(micIds.indexOf(id)+1):''));
   }
   const laptop=s.devices.laptop;
-  const button=`<path d="M-.115 0H0" stroke="#15222a" stroke-width=".026"/>
-    <circle r=".067" fill="#162629"/><circle r=".042" fill="none" stroke="#36dfc5" stroke-width=".012"/>`;
+  function button(attached) {
+    const usb=s.dongleModel==='H5'
+      ? `<path d="M-.044 .02 Q-.063 .066 -.087 .066 H${attached?'-.115':'-.18'}" fill="none" stroke="#15222a" stroke-width=".016"/>`
+      : '';
+    return `<path d="M-.115 0H0" stroke="#15222a" stroke-width=".026"/>${usb}
+      <circle r=".067" fill="#162629"/><circle r=".042" fill="none" stroke="#36dfc5" stroke-width=".012"/>`;
+  }
   const plug=M.attachedButton(s);
-  const attached=s.dongleCount ? `<g data-button="1" transform="translate(${plug.x-laptop.x} 0) scale(${plug.side} 1)">${button}</g>` : '';
+  const attached=s.dongleCount ? `<g data-button="1" transform="translate(${plug.x-laptop.x} 0) scale(${plug.side})">${button(true)}</g>` : '';
   out+=symbol('laptop',`<rect x="-.19" y="-.135" width=".38" height=".27" rx=".028" fill="#305d82"/>
     <path d="M-.18 .105H.18" stroke="#9acded" stroke-width=".03"/>${attached}`)
     +caption(laptop.x,laptop.z+.33,M.t('laptop'));
   for (const [i,id] of M.looseIds.slice(0,Math.max(0,s.dongleCount-1)).entries()) {
-    out+=symbol(id,`<g data-button="${i+2}"><circle r=".10" fill="transparent"/>${button}</g>`);
+    out+=symbol(id,`<g data-button="${i+2}"><circle r=".10" fill="transparent"/>${button(false)}</g>`);
   }
   for(const id of M.penIds.slice(0,s.penCount)) {
     out+=symbol(id,'<g transform="rotate(20)"><rect x="-.14" y="-.10" width=".28" height=".20" fill="transparent"/><path d="M-.11 0H.08" stroke="#374454" stroke-width=".042" stroke-linecap="round"/><path d="M.08 -.02L.13 0 .08 .02Z" fill="#202d32"/></g>');
   }
-  if(s.dongleCount) out+=text(b.x,b.z+b.d/2+.31,M.t('dongle')+' × '+s.dongleCount,.18);
+  if(s.dongleCount) out+=text(b.x,b.z+b.d/2+.31,M.t('dongle')+' '+s.dongleModel+' × '+s.dongleCount,.18);
   if (showTableSize) {
     const x = b.x, y = b.z - b.d / 2 - 0.12;
     out += `<text x="${x}" y="${y}" text-anchor="middle" fill="var(--text)" stroke="var(--surface)" stroke-width=".06" paint-order="stroke" font-size=".21">${b.w.toFixed(2)} × ${b.d.toFixed(2)} m</text>`;

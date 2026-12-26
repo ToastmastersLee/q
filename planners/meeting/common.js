@@ -16,6 +16,7 @@ const uiExtra={en:{reset:'Reset',hideSidebar:'Hide sidebar',showSidebar:'Show si
 const penCopy={en:'IQ SmartPen quantity',zh:'IQ SmartPen 数量',ko:'IQ SmartPen 수량',mn:'IQ SmartPen тоо',ja:'IQ SmartPen の本数',es:'Cantidad de IQ SmartPen',fr:'Nombre de IQ SmartPen',ar:'عدد أقلام IQ SmartPen'};
 const podiumNames={en:'Podium model',zh:'讲台型号',ko:'강의대 모델',mn:'Индрийн загвар',ja:'演台モデル',es:'Modelo de podio',fr:'Modèle de pupitre',ar:'طراز المنصة'};
 const buttonNames={en:'IQShare button quantity',zh:'投屏按键数量',ko:'IQShare 버튼 수량',mn:'IQShare товчлуурын тоо',ja:'IQShare ボタンの数',es:'Cantidad de botones IQShare',fr:'Nombre de boutons IQShare',ar:'عدد أزرار IQShare'};
+const buttonModels={en:'IQShare button model',zh:'投屏按键型号',ko:'IQShare 버튼 모델',mn:'IQShare товчлуурын загвар',ja:'IQShare ボタンの機種',es:'Modelo de botón IQShare',fr:'Modèle de bouton IQShare',ar:'طراز زر IQShare'};
 const quantityCopy={en:'S330 quantity',zh:'S330 数量',ko:'S330 수량',mn:'S330 тоо',ja:'S330 の台数',es:'Cantidad de S330',fr:'Nombre de S330',ar:'عدد أجهزة S330'};
 const editorCopy={en:['Display layout','Single screen','Two on front wall','Front and rear walls','Left and right walls','Devices','Select a device, then Ctrl + drag in the scene.','The two front screens do not fit this wall.'],zh:['屏幕布局','单屏','前墙双屏','前后墙双屏','左右墙双屏','设备列表','选择设备后，按住 Ctrl 并拖动鼠标调整位置。','前墙放不下两块屏幕，请扩大房间或选择其他布局。'],ko:['화면 배치','단일 화면','전면 두 화면','전면 및 후면','왼쪽 및 오른쪽','장치 목록','장치를 선택하고 Ctrl을 누른 채 드래그하세요.','전면 벽에 두 화면이 맞지 않습니다.'],mn:['Дэлгэцийн байрлал','Нэг дэлгэц','Урд хоёр дэлгэц','Урд ба хойд','Зүүн ба баруун','Төхөөрөмж','Төхөөрөмж сонгоод Ctrl дарж чирнэ үү.','Урд хананд хоёр дэлгэц багтахгүй.'],ja:['画面配置','1 画面','前壁に 2 画面','前後の壁','左右の壁','機器一覧','機器を選択し Ctrl を押しながらドラッグします。','前壁に 2 画面を設置できません。'],es:['Distribución de pantallas','Una pantalla','Dos en pared frontal','Pared frontal y trasera','Paredes izquierda y derecha','Dispositivos','Seleccione un dispositivo y arrastre con Ctrl.','Las dos pantallas no caben en la pared frontal.'],fr:['Disposition des écrans','Un écran','Deux à l’avant','Avant et arrière','Murs gauche et droit','Appareils','Sélectionnez un appareil puis faites glisser avec Ctrl.','Les deux écrans ne tiennent pas sur le mur avant.'],ar:['توزيع الشاشات','شاشة واحدة','شاشتان في الأمام','الأمام والخلف','الجدار الأيسر والأيمن','الأجهزة','اختر جهازاً ثم اسحب مع الضغط على Ctrl.','لا تتسع الجهة الأمامية للشاشتين.']};
 const editorKeys=['displayLayout','singleScreen','frontScreens','frontRearScreens','sideScreens','devices','dragDevice','screenFit'];
@@ -50,7 +51,7 @@ const windowViewLabels={
     ja:['窓の正面','窓柱の斜め方向'],es:['Ventanal de frente','Pilares en perspectiva'],
     fr:['Baie de face','Piliers en perspective'],ar:['واجهة النوافذ','منظر مائل لأعمدة النوافذ']
 };
-function t(k){if(k==='windowFront'||k==='windowOblique')return windowViewLabels[lang][k==='windowFront'?0:1];if(k==='tableEnd')return tableEndLabels[lang];if(sidebarKeys.includes(k))return sidebarCopy[lang][sidebarKeys.indexOf(k)];if(k==='podiumModel')return podiumNames[lang];if(k==='buttonCount')return buttonNames[lang];let i=keys.indexOf(k);return i<0?((editorKeys.includes(k)?editorCopy[lang][editorKeys.indexOf(k)]:null)||(k==='s330Count'?quantityCopy[lang]:null)||(k==='penCount'?penCopy[lang]:null)||(k==='smartpen'?'IQ SmartPen':null)||(uiExtra[lang]||uiExtra.en)[k]||qualityCopy[lang][qualityKeys.indexOf(k)]||(extra[lang]||extra.en)[extraKeys.indexOf(k)]||k):(texts[lang]||texts.en)[i]||k} function setLang(l){lang=langs.includes(l)?l:'en'; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr'; document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t)); document.title=t('title'); const sel=document.querySelector('#language');if(sel)sel.value=lang;}
+function t(k){if(k==='windowFront'||k==='windowOblique')return windowViewLabels[lang][k==='windowFront'?0:1];if(k==='tableEnd')return tableEndLabels[lang];if(sidebarKeys.includes(k))return sidebarCopy[lang][sidebarKeys.indexOf(k)];if(k==='podiumModel')return podiumNames[lang];if(k==='buttonModel')return buttonModels[lang];if(k==='buttonCount')return buttonNames[lang];let i=keys.indexOf(k);return i<0?((editorKeys.includes(k)?editorCopy[lang][editorKeys.indexOf(k)]:null)||(k==='s330Count'?quantityCopy[lang]:null)||(k==='penCount'?penCopy[lang]:null)||(k==='smartpen'?'IQ SmartPen':null)||(uiExtra[lang]||uiExtra.en)[k]||qualityCopy[lang][qualityKeys.indexOf(k)]||(extra[lang]||extra.en)[extraKeys.indexOf(k)]||k):(texts[lang]||texts.en)[i]||k} function setLang(l){lang=langs.includes(l)?l:'en'; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr'; document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t)); document.title=t('title'); const sel=document.querySelector('#language');if(sel)sel.value=lang;}
 function roomTable(r){return FurnitureCatalog.roomTable(r)}
 const buttonLimit = 12;
 const looseIds = Array.from({length:buttonLimit-1}, (_,i) => 'dongle'+(i+2));
@@ -119,6 +120,7 @@ function upgrade(raw) {
   plan.showPodium ??= plan.showNdp600 ?? false;
   plan.s330Count ??= plan.s350Count ?? 1;
   plan.dongleCount ??= 3;
+  plan.dongleModel ??= 'C5';
   plan.displayLayout ??= 'single';
   plan.penCount ??= 1;
   p.s330 ??= p.s350;
@@ -129,6 +131,9 @@ function upgrade(raw) {
 }
 function bindEquipment(getPlan, changed) {
   const display=document.querySelector('#display-model'), count=document.querySelector('#dongle-count');
+  const model=document.querySelector('#dongle-model');
+  model.value=getPlan().dongleModel;
+  model.onchange=()=>{getPlan().dongleModel=model.value; changed('buttons')};
   count.replaceChildren(...Array.from({length:buttonLimit+1},(_,i)=>new Option(i,i)));
   display.value=getPlan().displayModel;
   count.value=getPlan().dongleCount;
@@ -179,6 +184,7 @@ if(s.positions3d)for(const [id,pos] of Object.entries(s.positions3d)){
       pos[0]<-margin||pos[0]>r.width+margin||pos[1]<0||pos[1]>r.height||pos[2]<0||pos[2]>r.depth)return 'snapshot';
 }
 if(!Number.isInteger(s.dongleCount)||s.dongleCount<0||s.dongleCount>buttonLimit)return 'snapshot';
+if(!['C5','H5'].includes(s.dongleModel))return 'snapshot';
 if(s.s330Count!==undefined&&![0,1,2].includes(s.s330Count))return 'snapshot';
 if(s.showPodium!==undefined && typeof s.showPodium!=='boolean')return 'snapshot';
 if(s.devices.presenter!==undefined && ![s.devices.presenter?.x,s.devices.presenter?.z].every(Number.isFinite))return 'snapshot';

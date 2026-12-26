@@ -183,6 +183,65 @@
     portDefs: []
   };
 
+  // ../shared/planning/catalog/devices/nmp311-panel.js
+  var sl100Panel = {
+    width: 465,
+    height: 56,
+    reset: -213,
+    indicators: -203.4,
+    lan: -180.5,
+    card: -149.3,
+    ir: [-134.5, -126.8],
+    video: ["1", "2", "3", "A", "B", "C"].map((id, i) => ({ id, input: i < 3, x: -145.6 + 24.25 * i })),
+    control: [
+      { label: "PANEL", x: -110.1, pins: ["+", "-", "R", "T"] },
+      { label: "RS232", x: -87.7, pins: ["R1", "T1", "-", "R2", "T2", "-"] },
+      { label: "RS485", x: -61.2, pins: ["A1", "B1", "-", "A2", "B2", "-"] }
+    ],
+    audio: [
+      { label: "AUDIO IN", x: -41.1, bore: 3.5, labelOffset: 0.42, labelWidth: 12.7 },
+      { label: "MIC IN", x: -25.9, bore: 6.35, labelOffset: 0, labelWidth: 14.28 },
+      { label: "MIC OUT", x: -2.1, bore: 3.5, labelOffset: -0.42, labelWidth: 11.25 },
+      { label: "AUDIO OUT", x: 11.5, bore: 3.5, labelOffset: 0.68, labelWidth: 14.28 }
+    ],
+    trim: { x: -12, y: -11.1, label: "MIC VOL." },
+    speaker: 37.2,
+    polarity: ["L+", "L\u2212", "R\u2212", "R+"],
+    topHoles: [11.5, 59.7, 76.8, 93.9],
+    lock: 66.3,
+    lockPins: ["12V", "G", "X1", "X2", "C", "O"],
+    fuse: 93.9,
+    power: 141.1,
+    entry: 198.5
+  };
+  var shift = 16.15;
+  var rackPanel = {
+    ...sl100Panel,
+    width: 440,
+    height: 48,
+    reset: -203.5,
+    indicators: -188,
+    lan: -165.3,
+    card: -134,
+    ir: [-119, -111],
+    video: sl100Panel.video.map((v) => ({ ...v, x: v.x + 15.6 })),
+    control: sl100Panel.control.map((t) => ({ ...t, x: t.x + shift })),
+    audio: sl100Panel.audio.map((a) => ({ ...a, x: a.x + shift })),
+    trim: { ...sl100Panel.trim, x: sl100Panel.trim.x + shift },
+    speaker: 53.5,
+    topHoles: [93.5, 110.6],
+    lock: 82.8,
+    fuse: 110.6,
+    mains: [
+      { name: "Display", x: 137.3, y: 10.4 },
+      { name: "Up-Down", x: 167.65, y: 10.4 },
+      { name: "External", x: 137.3, y: -10.4 },
+      { name: "Power", x: 167.65, y: -10.4 }
+    ],
+    power: 196.2
+  };
+  var rackDrawingPanel = { ...rackPanel, auxHoles: [27.8, 75.8] };
+
   // ../shared/planning/catalog/devices/sl100.json
   var sl100_default = {
     modelId: "qnex.sl100",
@@ -280,29 +339,29 @@
     const legacyAux = { 55: "1226/699/63", 65: "1447/823/63", 75: "1668/948/67" };
     const legacyLed = { le163md: "3620/2030/62.5", le110ml: "2440/1370/100" };
     const matchesStamp = (values, savedStamp) => stamp(values) === savedStamp;
-    function bind(screen, assetId) {
+    function bind(screen2, assetId) {
       const values = dimensions(models2[assetId]);
-      return { ...screen, ...values, ...models2[assetId].name && { name: models2[assetId].name }, assetId, assetStamp: stamp(values) };
+      return { ...screen2, ...values, ...models2[assetId].name && { name: models2[assetId].name }, assetId, assetStamp: stamp(values) };
     }
-    function resolve(screen) {
-      if (!screen) return screen;
-      if (screen.size === null) {
-        const led = ledByName[screen.name];
-        if (!led || screen.zone !== "front" || screen.customDimensions) return screen;
-        const inherited = screen.assetId ? screen.assetId === led && matchesStamp(screen, screen.assetStamp) : matchesStamp(screen, legacyLed[led]);
-        return inherited ? bind(screen, led) : screen;
+    function resolve(screen2) {
+      if (!screen2) return screen2;
+      if (screen2.size === null) {
+        const led = ledByName[screen2.name];
+        if (!led || screen2.zone !== "front" || screen2.customDimensions) return screen2;
+        const inherited = screen2.assetId ? screen2.assetId === led && matchesStamp(screen2, screen2.assetStamp) : matchesStamp(screen2, legacyLed[led]);
+        return inherited ? bind(screen2, led) : screen2;
       }
-      const key2 = standardId(screen.zone, screen.size);
-      if (!models2[key2]) return screen;
+      const key2 = standardId(screen2.zone, screen2.size);
+      if (!models2[key2]) return screen2;
       const aviation = "qa1400-pro/86-aviation";
-      if (screen.assetId) {
-        const allowed = screen.assetId === key2 || key2 === "qa1400-pro/86" && screen.assetId === aviation;
-        return allowed && screen.assetStamp === stamp(screen) ? bind(screen, screen.assetId) : screen;
+      if (screen2.assetId) {
+        const allowed = screen2.assetId === key2 || key2 === "qa1400-pro/86" && screen2.assetId === aviation;
+        return allowed && screen2.assetStamp === stamp(screen2) ? bind(screen2, screen2.assetId) : screen2;
       }
-      const saved = stamp(screen);
-      if (key2 === "qa1400-pro/86" && saved === "1968/1194/87") return bind(screen, aviation);
-      if (saved === stamp(models2[key2]) || saved === (screen.zone === "front" ? legacyFront : legacyAux)[screen.size]) return bind(screen, key2);
-      return screen;
+      const saved = stamp(screen2);
+      if (key2 === "qa1400-pro/86" && saved === "1968/1194/87") return bind(screen2, aviation);
+      if (saved === stamp(models2[key2]) || saved === (screen2.zone === "front" ? legacyFront : legacyAux)[screen2.size]) return bind(screen2, key2);
+      return screen2;
     }
     function resolvePlan(plan) {
       return Array.isArray(plan?.screens) ? { ...plan, screens: plan.screens.map(resolve) } : plan;
@@ -340,10 +399,10 @@
     function label(s) {
       return s.size ? s.name + " " + s.size + "\u2033" : s.name;
     }
-    function quotationName(screen) {
-      if (screen.size === null) return screen.name;
-      const model = screen.zone === "front" ? screen.name : "Auxiliary Display / TV";
-      return model + " " + screen.size + "-inch";
+    function quotationName(screen2) {
+      if (screen2.size === null) return screen2.name;
+      const model = screen2.zone === "front" ? screen2.name : "Auxiliary Display / TV";
+      return model + " " + screen2.size + "-inch";
     }
     function viewingGuide(depth2) {
       return depth2 <= 5 ? [[1, 65]] : depth2 <= 6 ? [[1, 75]] : depth2 <= 8 ? [[1, 86]] : depth2 <= 10 ? [
@@ -357,16 +416,16 @@
     const viewingHeight = { 65: 0.8, 75: 0.93, 86: 1.07, 98: 1.22, 110: 1.37 };
     function groups(screens) {
       const grouped = /* @__PURE__ */ new Map();
-      for (const screen of screens) {
+      for (const screen2 of screens) {
         const key2 = JSON.stringify([
-          screen.zone === "front",
-          screen.name,
-          screen.size,
-          screen.widthMm,
-          screen.heightMm,
-          screen.depthMm
+          screen2.zone === "front",
+          screen2.name,
+          screen2.size,
+          screen2.widthMm,
+          screen2.heightMm,
+          screen2.depthMm
         ]);
-        if (!grouped.has(key2)) grouped.set(key2, { screen, count: 0 });
+        if (!grouped.has(key2)) grouped.set(key2, { screen: screen2, count: 0 });
         grouped.get(key2).count++;
       }
       return [...grouped.values()];
@@ -839,7 +898,7 @@
           let feedback = "";
           if (next.replacedBecause) {
             const describe = (screens) => F2.groups(screens.filter((s) => s.zone === "front")).map(
-              ({ screen, count }) => count + " \xD7 " + (screen.size ? screen.size + "\u2033" : screen.name)
+              ({ screen: screen2, count }) => count + " \xD7 " + (screen2.size ? screen2.size + "\u2033" : screen2.name)
             ).join(" + ");
             const from = describe(base.screens);
             const to = describe(next.plan.screens);
@@ -1053,7 +1112,7 @@
           inputs[key3] = field(w[i], input, form);
         }
         function candidate() {
-          const screen = {
+          const screen2 = {
             id: old?.id || F2.nextId(base.screens),
             zone,
             size: null,
@@ -1068,7 +1127,7 @@
           };
           return {
             ...base,
-            screens: old ? base.screens.map((s) => s.id === old.id ? screen : s) : [...base.screens, screen]
+            screens: old ? base.screens.map((s) => s.id === old.id ? screen2 : s) : [...base.screens, screen2]
           };
         }
         const applyButton = button(w[14], () => commit(candidate()), form);
@@ -1111,10 +1170,10 @@
   function legacyDisplays(width3, panel, enabled, displays, size) {
     const screens = [];
     if (enabled && panel) {
-      const screen = F.standard("front", 86, "ifp-1", panel.x, panel.y);
+      const screen2 = F.standard("front", 86, "ifp-1", panel.x, panel.y);
       const nominal = 86 * 0.0254 * 16 / Math.sqrt(337);
       if (Math.abs(panel.width - nominal) > 0.015) {
-        Object.assign(screen, {
+        Object.assign(screen2, {
           size: null,
           assetId: void 0,
           assetStamp: void 0,
@@ -1123,7 +1182,7 @@
           heightMm: Math.round(panel.width * 9e3 / 16)
         });
       }
-      screens.push(screen);
+      screens.push(screen2);
     }
     for (const d of displays) {
       const zone = String(d.id).startsWith("L") ? "left" : "right";
@@ -3259,9 +3318,38 @@
   };
 
   // ../shared/planning/catalog/devices/meeting/tabletop.js
-  var s330 = { modelId: "iqmeet.s330", label: "S330", dimensions: null, portDefs: [] };
-  var wp50 = { modelId: "iqshare.wp50", label: "WP50", dimensions: null, portDefs: [] };
-  var shareButton = { modelId: "iqshare.button", label: "IQShare Button", dimensions: null, portDefs: [] };
+  var s330 = {
+    modelId: "iqmeet.s330",
+    label: "S330",
+    dimensions: { widthMm: 180, depthMm: 180, heightMm: 42 },
+    dimensionSource: "IQSpeakerphone S330 User Manual 20221206, pp. 4, 6, 10",
+    portDefs: []
+  };
+  var wp50 = {
+    modelId: "iqshare.wp50",
+    label: "WP50",
+    dimensions: { widthMm: 187, depthMm: 123, heightMm: 28 },
+    dimensionSource: "IQShare WP50 brochure 20260803, p. 16; housing excluding antennas",
+    portDefs: []
+  };
+  var shareButton = {
+    modelId: "iqshare.button",
+    label: "IQShare Button",
+    dimensions: { widthMm: 63, depthMm: 78, heightMm: 17 },
+    totalLengthMm: 175,
+    dimensionSource: "42-button, USB-C version (C5)",
+    portDefs: []
+  };
+
+  // ../shared/planning/catalog/devices/meeting/share-button-h5.js
+  var shareButtonH5 = {
+    modelId: "iqshare.button-h5",
+    label: "IQShare Button H5",
+    dimensions: { ...shareButton.dimensions },
+    totalLengthMm: 175,
+    dimensionSource: "IQShare Button brochure 20260803 pp. 15, 17; housing depth from C5, extended USB lead from H5 photo",
+    portDefs: []
+  };
 
   // ../shared/planning/catalog/devices/meeting/s350.js
   var s350 = { modelId: "iqmeet.s350", label: "S350", dimensions: null, portDefs: [] };
@@ -3287,9 +3375,9 @@
 
   // ../shared/planning/catalog/devices/recording-cameras.js
   var cv870 = { modelId: "qnex.cv870", label: "CV870 Pro", dimensions: { widthMm: 245, heightMm: 165, depthMm: 145 }, measurement: "specified" };
-  var cv210 = { modelId: "qnex.cv210", label: "CV210", dimensions: { widthMm: 196, heightMm: 52, depthMm: 82 }, measurement: "estimated" };
+  var cv210 = { modelId: "qnex.cv210", label: "CV210", dimensions: { widthMm: 190, heightMm: 46, depthMm: 60 }, measurement: "specified" };
   var pvc = { widthMm: 205, heightMm: 160, depthMm: 160 };
-  var cameraProducts = [cv870, cv210, ...["PVC-G530P", "PVC-G520P", "PVC-G512P"].map((label) => ({
+  var cameraProducts = /* @__PURE__ */ [cv870, cv210, ...["PVC-G530P", "PVC-G520P", "PVC-G512P"].map((label) => ({
     modelId: "qnex." + label.toLowerCase(),
     label,
     dimensions: pvc,
@@ -3448,6 +3536,7 @@
       operatorUpperMm: [160.775, 85.967],
       operatorLowerMm: [157.607, 68]
     },
+    sideInput: { "line-in": "LINE IN", "mic-in-2": "MIC IN 2" },
     portDefs: []
   };
 
@@ -3477,7 +3566,7 @@
     depthMm: ceiling_audio_default.DC20.diameterMm,
     heightMm: ceiling_audio_default.DC20.heightMm
   } };
-  for (const product of [irqk_60c_default, ceiling_audio_default.M100, dc20, ...cameraProducts, s210, s350, s330, wp50, shareButton, cv810Gen2, sl100_default, ndp200_default, lcs810_gen2_default, ndp600_default, cpl50_default, ps610_default, ebs630_default, wp55_default, pd150_gen2_default, ndp300_default, pd300_default]) models.set(product.modelId, product);
+  for (const product of [irqk_60c_default, ceiling_audio_default.M100, dc20, ...cameraProducts, s210, s350, s330, wp50, shareButton, shareButtonH5, cv810Gen2, sl100_default, ndp200_default, lcs810_gen2_default, ndp600_default, cpl50_default, ps610_default, ebs630_default, wp55_default, pd150_gen2_default, ndp300_default, pd300_default]) models.set(product.modelId, product);
   function getDeviceModel(modelId) {
     return models.get(modelId);
   }
@@ -4365,17 +4454,17 @@
     }
     return validateProject(project);
   }
-  function restoreProjectScreen(screen, panel) {
-    const current = DisplayFit.resolve(screen);
+  function restoreProjectScreen(screen2, panel) {
+    const current = DisplayFit.resolve(screen2);
     if (!panel) return current;
     const mm = (metres) => Number((metres * 1e3).toFixed(6));
     const cached = { widthMm: mm(panel.widthM), heightMm: mm(panel.heightM), depthMm: mm(panel.depthM) };
     const matches = (spec) => Object.keys(cached).every((key2) => cached[key2] === spec[key2]);
-    const inherited = panel.assetId ? panel.assetId === current.assetId && DisplayFit.matchesStamp(cached, panel.assetStamp) : matches(screen) || matches(current);
-    if (current.assetId && panel.diagonalInches === screen.size && inherited) {
+    const inherited = panel.assetId ? panel.assetId === current.assetId && DisplayFit.matchesStamp(cached, panel.assetStamp) : matches(screen2) || matches(current);
+    if (current.assetId && panel.diagonalInches === screen2.size && inherited) {
       return { ...current, offsetMm: mm(panel.offsetM) };
     }
-    const { assetId, assetStamp, ...custom } = screen;
+    const { assetId, assetStamp, ...custom } = screen2;
     return { ...custom, ...cached, offsetMm: mm(panel.offsetM), size: panel.diagonalInches };
   }
   function openLcsProject(project) {
@@ -4390,7 +4479,7 @@
       snapshot.displayPlan = {
         ...snapshot.displayPlan,
         stageMm: room.stageWidthM === void 0 ? snapshot.displayPlan.stageMm : mm(room.stageWidthM),
-        screens: snapshot.displayPlan.screens.map((screen) => restoreProjectScreen(screen, panelById.get(screen.id)))
+        screens: snapshot.displayPlan.screens.map((screen2) => restoreProjectScreen(screen2, panelById.get(screen2.id)))
       };
     }
     const legacyController = snapshot.qnexModel === "NDP600" && !snapshot.standId && !snapshot.audioConfig?.pickupMode && project.devices.some((device) => device.role === "controller" && device.modelId === "qnex.ndp600" && device.legacyId === "system-controller");
@@ -4463,9 +4552,9 @@
     if (v.needsCameraPoEExpansion) lines.push(line("External PoE switch", 1, "Camera network expansion; select model, PoE budget, VLAN and control path."));
     if (v.audioPlan.purchaseAmplifiers) lines.push({ ...line("EKA-415", v.audioPlan.purchaseAmplifiers, `Required external amplifier. Q-NEX serves ${v.audioPlan.builtInSpeakers} speakers; external amplifier(s) serve ${v.audioPlan.externalSpeakers}. One speaker per channel; confirm limiter/gain commissioning and AC220V/50Hz supply.`), ...audioQuoteFields("EKA-415") });
     if (v.displayPlan) {
-      const included = v.displayPlan.screens.filter((screen) => screen.zone === "front" ? v.showLargeScreen : v.showDisplays);
-      for (const { screen, count } of DisplayFit.groups(included)) {
-        lines.push(line(DisplayFit.quotationName(screen), count, `${screen.widthMm} \xD7 ${screen.heightMm} \xD7 ${screen.depthMm} mm`));
+      const included = v.displayPlan.screens.filter((screen2) => screen2.zone === "front" ? v.showLargeScreen : v.showDisplays);
+      for (const { screen: screen2, count } of DisplayFit.groups(included)) {
+        lines.push(line(DisplayFit.quotationName(screen2), count, `${screen2.widthMm} \xD7 ${screen2.heightMm} \xD7 ${screen2.depthMm} mm`));
       }
     } else if (v.showLargeScreen && v.preset === "hall26x15") {
       lines.push(line("200-inch motorized projection screen", 1, "Stage presentation screen."), line("Laser projector", 1, "Ceiling projector for the stage screen. Confirm throw and light output."));
@@ -4543,7 +4632,7 @@
         setS210s(newS210s);
       }
     } else if (isDragging === "hub") setHub({ x: nx, y: ny });
-    else if (isDragging === "largeScreen") setLargeScreen((screen) => ({ ...screen, x: nx, y: ny }));
+    else if (isDragging === "largeScreen") setLargeScreen((screen2) => ({ ...screen2, x: nx, y: ny }));
     else if (isDragging.startsWith("spk-")) {
       const idx = speakers.findIndex((p) => String(p.id) === isDragging.slice(4));
       if (idx < 0) return;
@@ -6463,7 +6552,7 @@
             };
             setS210s((mics) => mics.map((m) => ({ ...m, x: scaleX(m.x) })));
             setSpeakers((spks) => spks.map((s) => ({ ...s, x: scaleX(s.x) })));
-            setLargeScreen((screen) => ({ ...screen, x: scaleX(screen.x) }));
+            setLargeScreen((screen2) => ({ ...screen2, x: scaleX(screen2.x) }));
           }
           if (oldL > 0 && roomLength > 0 && oldL !== roomLength) {
             const scaleY = (y) => {
@@ -6472,7 +6561,7 @@
             };
             setS210s((mics) => mics.map((m) => ({ ...m, y: scaleY(m.y) })));
             setSpeakers((spks) => spks.map((s) => ({ ...s, y: scaleY(s.y) })));
-            setLargeScreen((screen) => ({ ...screen, y: clamp2(screen.y, 0.2, Math.max(0.2, roomLength - 0.2)) }));
+            setLargeScreen((screen2) => ({ ...screen2, y: clamp2(screen2.y, 0.2, Math.max(0.2, roomLength - 0.2)) }));
           }
         }
         if (roomWidth > 0) prevWidthRef.current = roomWidth;
@@ -7131,8 +7220,8 @@
         if (p.diagonalInches && ["interactive", "television"].includes(asset.style)) {
           const zone = asset.style === "interactive" ? "front" : "right";
           if (globalThis.DisplayFit.catalog(zone)[p.diagonalInches]) {
-            const screen = globalThis.DisplayFit.standard(zone, p.diagonalInches, device.instanceId, 0, 0);
-            return globalThis.DisplayFit.quotationName(screen);
+            const screen2 = globalThis.DisplayFit.standard(zone, p.diagonalInches, device.instanceId, 0, 0);
+            return globalThis.DisplayFit.quotationName(screen2);
           }
         }
       }
